@@ -157,6 +157,8 @@ export class AppBarBottomView extends ContentView {}
 
 export class AppBarBase extends ActionBar {
     static bottomItemTapEvent = 'bottomItemTap';
+    /** raised when the title or the subtitle is tapped */
+    static titleTapEvent = 'titleTap';
     /** actions of a bar at the bottom of the page: iOS the bottom toolbar, Android a `BottomAppBar` */
     bottomItems: AppBarBottomItem[];
     /** Android: the look of the `bottomItems`, a `floating` toolbar (default) or a `bottomAppBar` (badges are only shown by the bottomAppBar) */

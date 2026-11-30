@@ -59,6 +59,8 @@ export class AppBar extends ActionBar {
     bottomBarColor: string | Color;
     /** raised when a bottom item is tapped (`item`) */
     static bottomItemTapEvent: string;
+    /** raised when the title or the subtitle is tapped. iOS: only a `small` bar, the title is then drawn by the plugin (a custom title view) instead of the system one */
+    static titleTapEvent: string;
     /** the scrolling view the bar follows. iOS: `setContentScrollView`. By default the first scrolling view found */
     scrollTarget: View;
     /** @platform android the view holding the text field of an `inline` search, in place of the built-in `EditText`: an `AppBarSearchField` or directly a `TextField` (core or `@nativescript-community/ui-textfield`). The bar wires `searchChange`, `searchSubmit` and the clear button to it */

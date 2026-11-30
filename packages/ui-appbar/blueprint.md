@@ -40,6 +40,7 @@ Register the svelte elements once (`registerElement` of svelte-native): `import 
 | `size` | `small` (default), `medium`, `large`: title that collapses with the scroll |
 | `scrollBehavior` (Android notes: the surface of the bar is the AppBarLayout, the toolbar is flat and transparent; the icons follow the css `color`, the surface the css `background-color`, else the theme colors; `lift` changes the surface color and the status bar area follows) | `none`, `lift` (elevation / separator only when content scrolls under the bar), `hide` (the whole bar, also a large one, leaves the screen when scrolling down and comes back when scrolling up) |
 | `subtitle`, `formattedTitle` | subtitle, title with spans |
+| `titleTap` event | raised when the title or the subtitle is tapped. iOS: only a `small` bar, the title is then drawn by the plugin (custom title view, `color`, `titleFont*` and `subtitleFont*` apply) instead of the system one; large titles are not tappable. Android: the tap on the toolbar (or the collapsing layout) |
 | `transitionDuration` | duration in ms of the cross dissolve (iOS) / fade (Android) of the title, the subtitle and the buttons when their text, color or font change while the bar is shown. 0 (default): the change is immediate |
 | `titleFontFamily`, `titleFontSize`, `titleFontWeight` | the font of the title, inline and large / expanded (the css font of the bar is the fallback on iOS) |
 | `subtitleFontFamily`, `subtitleFontSize`, `subtitleFontWeight` | the font of the subtitle |

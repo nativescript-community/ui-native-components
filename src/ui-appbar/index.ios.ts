@@ -76,6 +76,23 @@ class BottomItemHandler extends NSObject {
     }
 }
 
+@NativeClass
+class TitleTapHandler extends NSObject {
+    static ObjCExposedMethods = {
+        tap: { returns: interop.types.void, params: [interop.types.id] }
+    };
+    owner: WeakRef<AppBar>;
+    static initWithOwner(owner: AppBar) {
+        const handler = TitleTapHandler.new() as TitleTapHandler;
+        handler.owner = new WeakRef(owner);
+        return handler;
+    }
+    tap(sender: any) {
+        const bar = this.owner?.deref();
+        bar?.notify({ eventName: AppBarBase.titleTapEvent, object: bar });
+    }
+}
+
 declare const UIBarButtonItemBadge: any;
 
 /** iOS 26: the badge of a bar button item (a count, a text, or a dot) */
@@ -164,6 +181,8 @@ class SearchDelegate extends NSObject implements UISearchResultsUpdating, UISear
 export class AppBar extends AppBarBase {
     private _scrollTargetLoadedHandler: () => void;
     private _hadFormattedTitle = false;
+    private _hadTapTitle = false;
+    private _titleTapHandler: TitleTapHandler;
     private _searchController: UISearchController;
     private _searchDelegate: SearchDelegate;
 
@@ -384,12 +403,46 @@ export class AppBar extends AppBarBase {
         if (navigationItem.respondsToSelector('setSubtitle:')) {
             (navigationItem as any).subtitle = this.subtitle ?? null;
         }
+        // the system title is not tappable: a tappable one is drawn by the plugin
+        if (size === 'small' && !this.titleView && this.hasListeners(AppBarBase.titleTapEvent)) {
+            navigationItem.titleView = this.createTappableTitleView();
+            this._hadTapTitle = true;
+        } else if (this._hadTapTitle) {
+            this._hadTapTitle = false;
+            navigationItem.titleView = this.titleView?.ios ?? null;
+        }
 
         this.applyOverflowSafeArea();
         this.applyToolbarAppearance(navController, tinted);
         this.applyBottomItems(viewController, navController);
         this.applySearch(navigationItem, behavior);
         this.applyScrollTarget(viewController);
+    }
+
+    private createTappableTitleView() {
+        const leading = this.titleAlignment === 'leading';
+        const titleLabel = UILabel.new();
+        if (this.formattedTitle) {
+            titleLabel.attributedText = createNativeFormattedText(this.formattedTitle) as NSAttributedString;
+        } else {
+            titleLabel.text = this.title ?? '';
+            titleLabel.font = createFont(this.titleFontFamily, this.titleFontSize, this.titleFontWeight ?? '600', 17);
+            titleLabel.textColor = this.color ? (this.color instanceof Color ? this.color : new Color(this.color)).ios : UIColor.labelColor;
+        }
+        const stack = UIStackView.alloc().initWithArrangedSubviews([titleLabel]);
+        stack.axis = UILayoutConstraintAxis.Vertical;
+        stack.alignment = leading ? UIStackViewAlignment.Leading : UIStackViewAlignment.Center;
+        if (this.subtitle) {
+            const subtitleLabel = UILabel.new();
+            subtitleLabel.text = this.subtitle;
+            subtitleLabel.font = createFont(this.subtitleFontFamily, this.subtitleFontSize, this.subtitleFontWeight, 12);
+            subtitleLabel.textColor = UIColor.secondaryLabelColor;
+            stack.addArrangedSubview(subtitleLabel);
+        }
+        this._titleTapHandler = TitleTapHandler.initWithOwner(this);
+        stack.addGestureRecognizer(UITapGestureRecognizer.alloc().initWithTargetAction(this._titleTapHandler, 'tap'));
+        stack.userInteractionEnabled = true;
+        return stack;
     }
 
     private _bottomHandlers: BottomItemHandler[] = [];
