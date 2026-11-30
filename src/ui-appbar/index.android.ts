@@ -15,7 +15,9 @@ import {
     AppBarSize,
     AppPageOverlay,
     AppPageSearchContent,
-    notifyBottomItemTap
+    hasMenu,
+    notifyBottomItemTap,
+    resolveMenu
 } from './index-common';
 export { AppBarBottomItem, AppBarBottomView, AppBarItem, AppBarScrollBehavior, AppBarSearchField, AppBarSearchMode, AppBarSearchPlacement, AppBarSize, AppPageOverlay, AppPageSearchContent };
 
@@ -1457,8 +1459,8 @@ export class AppPage extends Page {
                 onMenuItemClick: (menuItem: android.view.MenuItem) => {
                     const target = owner.get();
                     const item = items[menuItem.getItemId()];
-                    if (target && item?.menu?.length) {
-                        showMenu({ anchor: { nativeViewProtected: bar } as any, items: item.menu, placement: { horizontal: 'end', vertical: 'above' } });
+                    if (target && hasMenu(item?.menu)) {
+                        resolveMenu(item.menu).then((items) => showMenu({ anchor: { nativeViewProtected: bar } as any, items, placement: { horizontal: 'end', vertical: 'above' } }));
                     } else if (target) {
                         notifyBottomItemTap(target, item);
                     }
@@ -1540,8 +1542,8 @@ export class AppPage extends Page {
                 new android.view.View.OnClickListener({
                     onClick: () => {
                         const target = owner.get();
-                        if (target && item.menu?.length) {
-                            showMenu({ anchor: { nativeViewProtected: button } as any, items: item.menu, placement: { horizontal: 'end', vertical: 'above' } });
+                        if (target && hasMenu(item.menu)) {
+                            resolveMenu(item.menu).then((items) => showMenu({ anchor: { nativeViewProtected: button } as any, items, placement: { horizontal: 'end', vertical: 'above' } }));
                         } else if (target) {
                             notifyBottomItemTap(target, item);
                         }

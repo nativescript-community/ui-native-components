@@ -45,21 +45,29 @@ function itemChanged(target: AppBarItem) {
     (target.actionBar as AppBarBase)?.update?.();
 }
 export const badgeProperty = new Property<AppBarItem, string | number | boolean>({ name: 'badge', valueChanged: itemChanged });
-export const menuProperty = new Property<AppBarItem, MenuItem[]>({ name: 'menu', valueChanged: itemChanged });
+/** the items of a menu, or a function returning them each time the menu opens: for items which are costly to compute or depend on data loaded then */
+export type AppBarMenu = MenuItem[] | (() => MenuItem[] | Promise<MenuItem[]>);
+export function hasMenu(menu?: AppBarMenu) {
+    return typeof menu === 'function' || !!menu?.length;
+}
+export function resolveMenu(menu: AppBarMenu): Promise<MenuItem[]> {
+    return Promise.resolve(typeof menu === 'function' ? menu() : menu);
+}
+export const menuProperty = new Property<AppBarItem, AppBarMenu>({ name: 'menu', valueChanged: itemChanged });
 export const prominentProperty = new Property<AppBarItem, boolean>({ name: 'prominent', defaultValue: false, valueConverter: (v: any) => v === true || v === 'true' || v === '', valueChanged: itemChanged });
 export const glassProperty = new Property<AppBarItem, boolean>({ name: 'glass', defaultValue: true, valueConverter: (v: any) => v !== false && v !== 'false', valueChanged: itemChanged });
 export const isEnabledProperty = new Property<AppBarItem, boolean>({ name: 'isEnabled', defaultValue: true, valueConverter: (v: any) => v !== false && v !== 'false', valueChanged: itemChanged });
 
 /**
  * An action of the bar. In addition to the core `ActionItem` (text, icon, `actionView`, `android.position`...):
- * - `menu`: items of a menu shown when the action is tapped (iOS: native menu of the bar button, Android: popup menu)
+ * - `menu`: items of a menu shown when the action is tapped (iOS: native menu of the bar button, Android: popup menu), or a function returning them when it opens
  * - `prominent`: iOS 26 tinted Liquid Glass button
  * - `glass`: `false` removes the Liquid Glass capsule the system draws behind the item on iOS 26 (a logo, a view which has its own background)
  * - `isEnabled`: `false` greys the action out and ignores the taps
  */
 export class AppBarItem extends ActionItem {
     isEnabled: boolean;
-    menu: MenuItem[];
+    menu: AppBarMenu;
     prominent: boolean;
     glass: boolean;
     /** a badge on the action: a number, a text, or `true` for a dot. iOS 26 and Android */
@@ -82,8 +90,9 @@ export class AppBarItem extends ActionItem {
             // the core takes the touches of the action view (Android click listener, iOS tap recognizer) for the tap of the item: the view gets its own `tap` event
             this.actionView.notify({ eventName: 'tap', object: this.actionView });
         }
-        if (isAndroid && this.menu?.length && this.actionBar) {
-            showMenu({ anchor: (this.actionBar as AppBarBase).getMenuAnchor(), items: this.menu, placement: { horizontal: 'end', vertical: 'below' } });
+        if (isAndroid && hasMenu(this.menu) && this.actionBar) {
+            const anchor = (this.actionBar as AppBarBase).getMenuAnchor();
+            resolveMenu(this.menu).then((items) => showMenu({ anchor, items, placement: { horizontal: 'end', vertical: 'below' } }));
             return;
         }
         super._raiseTap();
@@ -114,8 +123,8 @@ export interface AppBarBottomItem {
     badge?: string | number | boolean;
     /** iOS 26: the tinted Liquid Glass button of the main action. Android: ignored */
     prominent?: boolean;
-    /** items of a menu shown when the button is tapped (no `onTap`): iOS native menu, Android popup menu above the bar */
-    menu?: MenuItem[];
+    /** items of a menu shown when the button is tapped (no `onTap`): iOS native menu, Android popup menu above the bar. A function returns them when the menu opens */
+    menu?: AppBarMenu;
     /** the tint of the button (a destructive action in red, an accent...): its icon and text, on both platforms. Default: the color of the bar */
     color?: string | Color;
     /** `false` greys the button out and ignores the taps. Default: true */
