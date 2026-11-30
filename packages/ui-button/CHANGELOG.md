@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0](https://github.com/nativescript-community/ui-native-components/compare/v1.7.0...v1.8.0) (2026-11-30)
+
+**Note:** Version bump only for package @nativescript-community/ui-button
+
 ## [1.7.0](https://github.com/nativescript-community/ui-native-components/compare/v1.6.8...v1.7.0) (2026-11-26)
 
 **Note:** Version bump only for package @nativescript-community/ui-button

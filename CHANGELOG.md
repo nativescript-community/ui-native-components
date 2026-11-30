@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0](https://github.com/nativescript-community/ui-native-components/compare/v1.7.0...v1.8.0) (2026-11-30)
+
+### Features
+
+* **ui-appbar:** add the titleTap event ([8463cf0](https://github.com/nativescript-community/ui-native-components/commit/8463cf0125992db37c5e87b4fd0b7ad835c77766))
+
+### Bug Fixes
+
+* **release:** stage package READMEs in commit_readme_doc_changes ([f179c87](https://github.com/nativescript-community/ui-native-components/commit/f179c878b862f2e260fd62a3538711c1e4e8c4ac))
+* **ui-appbar:** tap the collapsed large title, hideWhenTitleCollapsed ([7611675](https://github.com/nativescript-community/ui-native-components/commit/7611675881c80196936c2d268c5434ea9581e171))
+* **ui-textview:** make touches, selection and blur work on Android ([008301b](https://github.com/nativescript-community/ui-native-components/commit/008301b5bb600209a9e6420d7e5cf1a13a43d710))
+
 ## [1.7.0](https://github.com/nativescript-community/ui-native-components/compare/v1.6.8...v1.7.0) (2026-11-26)
 
 ### Features

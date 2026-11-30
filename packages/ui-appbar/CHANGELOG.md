@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/compare/v1.7.0...v1.8.0) (2026-11-30)
+
+### Features
+
+* **ui-appbar:** add the titleTap event ([8463cf0](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/commit/8463cf0125992db37c5e87b4fd0b7ad835c77766))
+
 ## [1.7.0](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/compare/v1.6.8...v1.7.0) (2026-11-26)
 
 ### Features

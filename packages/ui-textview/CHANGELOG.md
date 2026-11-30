@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.0](https://github.com/nativescript-community/ui-native-components/compare/v1.7.0...v1.8.0) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-textview:** make touches, selection and blur work on Android ([008301b](https://github.com/nativescript-community/ui-native-components/commit/008301b5bb600209a9e6420d7e5cf1a13a43d710))
+
 ## [1.7.0](https://github.com/nativescript-community/ui-native-components/compare/v1.6.8...v1.7.0) (2026-11-26)
 
 **Note:** Version bump only for package @nativescript-community/ui-textview
