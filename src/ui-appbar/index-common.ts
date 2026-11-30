@@ -64,6 +64,8 @@ export class AppBarItem extends ActionItem {
     glass: boolean;
     /** a badge on the action: a number, a text, or `true` for a dot. iOS 26 and Android */
     badge: string | number | boolean;
+    /** iOS: hide the item while the large title of the bar is collapsed (its small title needs the room) */
+    hideWhenTitleCollapsed: boolean;
 
     // a view inside the item is its `actionView`: <appBarItem><uibutton .../></appBarItem>
     _addChildFromBuilder(name: string, value: any) {
@@ -157,6 +159,8 @@ export class AppBarBottomView extends ContentView {}
 
 export class AppBarBase extends ActionBar {
     static bottomItemTapEvent = 'bottomItemTap';
+    /** raised when the title or the subtitle is tapped */
+    static titleTapEvent = 'titleTap';
     /** actions of a bar at the bottom of the page: iOS the bottom toolbar, Android a `BottomAppBar` */
     bottomItems: AppBarBottomItem[];
     /** Android: the look of the `bottomItems`, a `floating` toolbar (default) or a `bottomAppBar` (badges are only shown by the bottomAppBar) */

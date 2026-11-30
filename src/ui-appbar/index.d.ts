@@ -59,6 +59,8 @@ export class AppBar extends ActionBar {
     bottomBarColor: string | Color;
     /** raised when a bottom item is tapped (`item`) */
     static bottomItemTapEvent: string;
+    /** raised when the title or the subtitle is tapped. iOS: the system title is not tappable, a `small` bar (or the collapsed title of a `medium` / `large` one) is then drawn by the plugin (a custom title view): the expanded large title is not tappable */
+    static titleTapEvent: string;
     /** the scrolling view the bar follows. iOS: `setContentScrollView`. By default the first scrolling view found */
     scrollTarget: View;
     /** @platform android the view holding the text field of an `inline` search, in place of the built-in `EditText`: an `AppBarSearchField` or directly a `TextField` (core or `@nativescript-community/ui-textfield`). The bar wires `searchChange`, `searchSubmit` and the clear button to it */
@@ -83,6 +85,8 @@ export class AppBarItem extends ActionItem {
     glass: boolean;
     /** a badge on the action: a number, a text, or `true` for a dot (iOS 26 and Android) */
     badge: string | number | boolean;
+    /** @platform ios hide the item while the large title of the bar is collapsed (its small title needs the room) */
+    hideWhenTitleCollapsed: boolean;
     /** `false` greys the action out and ignores the taps. Can change at runtime
      * @default true
      */

@@ -62,7 +62,7 @@
 </script>
 
 <appPage>
-    <appBar bind:this={bar} title="App bar" subtitle="{size} / {behavior}{translucent ? " / translucent" : ""}" {size} scrollBehavior={behavior} {translucent} {bottomItems} bottomBarBackgroundColor="#0E0E10" bottomBarColor="#ffffff" formattedTitle={spans ? formatted : null} searchable searchHint="Filter rows" {searchMode} {searchPlacement} on:searchChange={(e) => (query = e.text)} on:searchCancel={() => (query = '')}>
+    <appBar bind:this={bar} title="App bar" subtitle="{size} / {behavior}{translucent ? " / translucent" : ""}" {size} scrollBehavior={behavior} {translucent} {bottomItems} bottomBarBackgroundColor="#0E0E10" bottomBarColor="#ffffff" formattedTitle={spans ? formatted : null} searchable searchHint="Filter rows" {searchMode} {searchPlacement} on:searchChange={(e) => (query = e.text)} on:searchCancel={() => (query = '')} on:titleTap={() => (log = 'title tapped')}>
         <navigationButton text="Back" android.systemIcon="ic_menu_back" on:tap={() => Frame.topmost().goBack()} />
         <appBarItem text="More" badge={3} icon={icon('ellipsis', 'ic_add')} ios.position="right" android.position="actionBar" {menu} />
         <appBarItem ios.position="right" android.position="actionBar">

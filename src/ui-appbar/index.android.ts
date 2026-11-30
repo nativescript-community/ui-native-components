@@ -427,10 +427,20 @@ export class AppBar extends AppBarBase {
         item.setActionView(searchView);
     }
 
+    // the title views are not clickable: the taps on them reach the toolbar (or the collapsing layout, which draws the expanded title)
+    private applyTitleTap(toolbar: androidx.appcompat.widget.Toolbar, collapsing: com.google.android.material.appbar.CollapsingToolbarLayout) {
+        const listener = new android.view.View.OnClickListener({
+            onClick: () => this.notify({ eventName: AppBarBase.titleTapEvent, object: this })
+        });
+        toolbar.setOnClickListener(listener);
+        collapsing?.setOnClickListener(listener);
+    }
+
     _updateTitleAndTitleView() {
         const page = this.page;
         const collapsing = page instanceof AppPage ? page.collapsingLayout : null;
         const toolbar = this.nativeViewProtected as androidx.appcompat.widget.Toolbar;
+        this.applyTitleTap(toolbar, collapsing);
         if (this.titleView || (!this.formattedTitle && !this.subtitle && !collapsing)) {
             // @ts-ignore
             super._updateTitleAndTitleView();
