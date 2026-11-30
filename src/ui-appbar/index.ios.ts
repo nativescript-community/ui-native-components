@@ -220,6 +220,7 @@ export class AppBar extends AppBarBase {
     }
 
     update() {
+        this.applyCollapsedItems();
         this.applyWithTransition(() => {
             super.update();
             this.applyAppBar();
@@ -403,13 +404,22 @@ export class AppBar extends AppBarBase {
         if (navigationItem.respondsToSelector('setSubtitle:')) {
             (navigationItem as any).subtitle = this.subtitle ?? null;
         }
-        // the system title is not tappable: a tappable one is drawn by the plugin
+        // the system title is not tappable: a tappable one is drawn by the plugin (a large title is not, the collapsed one is: see updateInlineTitle)
+        const wasCollapsed = this._inlineTitleShown;
+        if (size === 'small') {
+            this.setInlineTitleShown(false);
+        }
         if (size === 'small' && !this.titleView && this.hasListeners(AppBarBase.titleTapEvent)) {
-            navigationItem.titleView = this.createTappableTitleView();
+            navigationItem.titleView = this.createTappableTitleView(navigationItem);
             this._hadTapTitle = true;
-        } else if (this._hadTapTitle) {
+        } else if (this._hadTapTitle || (wasCollapsed && size === 'small')) {
             this._hadTapTitle = false;
             navigationItem.titleView = this.titleView?.ios ?? null;
+        }
+
+        // the core clears the title view on each update: the one of the collapsed title is put back
+        if (size !== 'small' && this._inlineTitleShown && !this.titleView && navigationItem.largeTitleDisplayMode === UINavigationItemLargeTitleDisplayMode.Always) {
+            this.showInlineTitle(navigationItem, navigationBar);
         }
 
         this.applyOverflowSafeArea();
@@ -419,20 +429,19 @@ export class AppBar extends AppBarBase {
         this.applyScrollTarget(viewController);
     }
 
-    private createTappableTitleView() {
+    /** the title (and the subtitle where UIKit has none, before iOS 26) in a view with a tap recognizer */
+    private createTappableTitleView(navigationItem: UINavigationItem) {
         const leading = this.titleAlignment === 'leading';
+        const attributes = navigationItem.standardAppearance?.titleTextAttributes;
         const titleLabel = UILabel.new();
-        if (this.formattedTitle) {
-            titleLabel.attributedText = createNativeFormattedText(this.formattedTitle) as NSAttributedString;
-        } else {
-            titleLabel.text = this.title ?? '';
-            titleLabel.font = createFont(this.titleFontFamily, this.titleFontSize, this.titleFontWeight ?? '600', 17);
-            titleLabel.textColor = this.color ? (this.color instanceof Color ? this.color : new Color(this.color)).ios : UIColor.labelColor;
-        }
+        titleLabel.font = createFont(this.titleFontFamily, this.titleFontSize, this.titleFontWeight ?? '600', 17);
+        titleLabel.attributedText = this.formattedTitle
+            ? (createNativeFormattedText(this.formattedTitle) as NSAttributedString)
+            : NSAttributedString.alloc().initWithStringAttributes(this.title ?? '', attributes);
         const stack = UIStackView.alloc().initWithArrangedSubviews([titleLabel]);
         stack.axis = UILayoutConstraintAxis.Vertical;
         stack.alignment = leading ? UIStackViewAlignment.Leading : UIStackViewAlignment.Center;
-        if (this.subtitle) {
+        if (this.subtitle && !navigationItem.respondsToSelector('setSubtitle:')) {
             const subtitleLabel = UILabel.new();
             subtitleLabel.text = this.subtitle;
             subtitleLabel.font = createFont(this.subtitleFontFamily, this.subtitleFontSize, this.subtitleFontWeight, 12);
@@ -698,6 +707,22 @@ export class AppBar extends AppBarBase {
     private _inlineTitleListener: () => void;
     private _inlineTitleShown = false;
 
+    private setInlineTitleShown(shown: boolean) {
+        if (this._inlineTitleShown !== shown) {
+            this._inlineTitleShown = shown;
+            this.applyCollapsedItems();
+        }
+    }
+    /** the items which leave their place to the small title: set here, not by the app, so that it is done with the title */
+    private applyCollapsedItems() {
+        const visibility = this._inlineTitleShown ? 'collapse' : 'visible';
+        for (const item of (this.actionItems?.getItems() ?? []) as AppBarItem[]) {
+            if (item.hideWhenTitleCollapsed && item.visibility !== visibility) {
+                item.visibility = visibility;
+            }
+        }
+    }
+
     /**
      * A large title on a pushed page uses the UIKit `Always` mode, which never shows the inline title once collapsed:
      * a title view is shown while the bar is collapsed (the height of the bar tells).
@@ -729,9 +754,17 @@ export class AppBar extends AppBarBase {
         if (collapsed === this._inlineTitleShown) {
             return;
         }
-        this._inlineTitleShown = collapsed;
+        this.setInlineTitleShown(collapsed);
         if (!collapsed) {
             navigationItem.titleView = null;
+            return;
+        }
+        this.showInlineTitle(navigationItem, navigationBar);
+    }
+
+    private showInlineTitle(navigationItem: UINavigationItem, navigationBar: UINavigationBar) {
+        if (this.hasListeners(AppBarBase.titleTapEvent)) {
+            navigationItem.titleView = this.createTappableTitleView(navigationItem);
             return;
         }
         const label = UILabel.new();
