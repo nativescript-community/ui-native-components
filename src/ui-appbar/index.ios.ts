@@ -9,15 +9,35 @@ import {
     AppBarBottomView,
     AppBarFontWeight,
     AppBarItem,
+    AppBarMenu,
     AppBarScrollBehavior,
     AppBarSearchField,
     AppBarSearchMode,
     AppBarSearchPlacement,
     AppBarSize,
     AppPageSearchContent,
-    notifyBottomItemTap
+    hasMenu,
+    notifyBottomItemTap,
+    resolveMenu
 } from './index-common';
 export { AppBarBottomItem, AppBarBottomView, AppBarItem, AppBarScrollBehavior, AppBarSearchField, AppBarSearchMode, AppBarSearchPlacement, AppBarSize, AppPageSearchContent };
+
+/** a function menu is computed each time the menu opens: the system shows it once the items are given */
+function createBarMenu(menu: AppBarMenu): UIMenu {
+    if (typeof menu !== 'function') {
+        return createNativeMenu(menu);
+    }
+    const provider = (completion: (elements: NSArray<UIMenuElement>) => void) => {
+        resolveMenu(menu).then(
+            (items) => completion(createNativeMenu(items).children),
+            (error) => {
+                console.error(error);
+                completion(NSArray.new());
+            }
+        );
+    };
+    return UIMenu.menuWithChildren([UIDeferredMenuElement.elementWithUncachedProvider(provider)]);
+}
 
 /** the font of a title: the system font where the family is not set, the default size where the size is not set */
 function createFont(family: string, size: number, weight: AppBarFontWeight, defaultSize: number) {
@@ -247,9 +267,9 @@ export class AppBar extends AppBarBase {
 
     createBarButtonItem(item: AppBarItem): UIBarButtonItem {
         let barButtonItem: UIBarButtonItem;
-        if (item instanceof AppBarItem && item.menu?.length && !item.actionView) {
+        if (item instanceof AppBarItem && hasMenu(item.menu) && !item.actionView) {
             // the bar button shows a native menu when tapped
-            const menu = createNativeMenu(item.menu);
+            const menu = createBarMenu(item.menu);
             const image = item.icon ? getNativeIcon(item.icon) : null;
             barButtonItem = image ? UIBarButtonItem.alloc().initWithImageMenu(image, menu) : UIBarButtonItem.alloc().initWithTitleMenu(item.text + '', menu);
             barButtonItem.accessibilityLabel = item.text;
@@ -496,8 +516,8 @@ export class AppBar extends AppBarBase {
             let barButtonItem: UIBarButtonItem;
             if (Utils.SDK_VERSION < 26) {
                 barButtonItem = this.createLegacyBottomButton(item, image, handler);
-            } else if (item.menu?.length) {
-                const menu = createNativeMenu(item.menu);
+            } else if (hasMenu(item.menu)) {
+                const menu = createBarMenu(item.menu);
                 barButtonItem = image ? UIBarButtonItem.alloc().initWithImageMenu(image, menu) : UIBarButtonItem.alloc().initWithTitleMenu(item.text + '', menu);
             } else {
                 barButtonItem = image
@@ -556,8 +576,8 @@ export class AppBar extends AppBarBase {
             configuration.background.visualEffect = UIBlurEffect.effectWithStyle(UIBlurEffectStyle.SystemThinMaterial);
         }
         const button = UIButton.buttonWithConfigurationPrimaryAction(configuration, null);
-        if (item.menu?.length) {
-            button.menu = createNativeMenu(item.menu);
+        if (hasMenu(item.menu)) {
+            button.menu = createBarMenu(item.menu);
             button.showsMenuAsPrimaryAction = true;
         } else {
             button.addTargetActionForControlEvents(handler, 'tap', UIControlEvents.TouchUpInside);

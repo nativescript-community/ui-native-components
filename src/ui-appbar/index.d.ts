@@ -6,9 +6,8 @@
  */
 
 import { ActionBar, Color, ActionItem, ContentView, FormattedString, GridLayout, Page, View } from '@nativescript/core';
-import { MenuItem } from '@nativescript-community/ui-menu';
-import { AppBarBottomBarStyle, AppBarBottomItem, AppBarFontWeight, AppBarScrollBehavior, AppBarSearchMode, AppBarSearchPlacement, AppBarSize, AppBarTitleAlignment } from './index-common';
-export { AppBarBottomBarStyle, AppBarBottomItem, AppBarFontWeight, AppBarScrollBehavior, AppBarSearchMode, AppBarSearchPlacement, AppBarSize, AppBarTitleAlignment };
+import { AppBarBottomBarStyle, AppBarBottomItem, AppBarMenu, AppBarFontWeight, AppBarScrollBehavior, AppBarSearchMode, AppBarSearchPlacement, AppBarSize, AppBarTitleAlignment } from './index-common';
+export { AppBarBottomBarStyle, AppBarBottomItem, AppBarMenu, AppBarFontWeight, AppBarScrollBehavior, AppBarSearchMode, AppBarSearchPlacement, AppBarSize, AppBarTitleAlignment };
 
 /**
  * An ActionBar with scroll behaviors. Use it as the `actionBar` of an `AppPage` (Android needs the AppPage: it hosts the AppBarLayout).
@@ -75,8 +74,8 @@ export class AppBar extends ActionBar {
  * An action of the bar: the core `ActionItem` plus a menu and the prominent style.
  */
 export class AppBarItem extends ActionItem {
-    /** items of a menu shown when the action is tapped (iOS: the native menu of the bar button, Android: popup menu) */
-    menu: MenuItem[];
+    /** items of a menu shown when the action is tapped (iOS: the native menu of the bar button, Android: popup menu), or a function returning them when it opens */
+    menu: AppBarMenu;
     /** iOS 26: tinted Liquid Glass button */
     prominent: boolean;
     /** iOS 26: `false` removes the Liquid Glass capsule behind the item (a logo, a view with its own background)
