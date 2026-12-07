@@ -19,6 +19,7 @@ import {
     Color,
     CoreTypes,
     Font,
+    Property,
     Utils,
     backgroundInternalProperty,
     borderBottomLeftRadiusProperty,
@@ -27,12 +28,15 @@ import {
     placeholderColorProperty,
     textAlignmentProperty
 } from '@nativescript/core';
+import * as editableTextBase from '@nativescript/core/ui/editable-text-base';
 import { editableProperty } from '@nativescript/core/ui/editable-text-base';
 import { TextViewBase } from './index-common';
 
 import { accessibilityIdentifierProperty } from '@nativescript/core/accessibility/accessibility-properties';
 import { testIDProperty } from '@nativescript/core/ui/core/view/view-common';
 
+// only the Akylas fork of core has `selectable`
+const selectableProperty: Property<TextView, boolean> | undefined = Reflect.get(editableTextBase, 'selectableProperty');
 let FrameLayoutLayoutParams: typeof android.widget.FrameLayout.LayoutParams;
 let filledId;
 let outlineId;
@@ -179,16 +183,25 @@ export class TextView extends TextViewBase {
         this.dismissSoftInput();
     }
 
-    // core turns focus, click and long click off with `editable`: read-only text could not be selected. `selectable` only exists in the Akylas fork of core
-    [editableProperty.setNative](value: boolean) {
-        super[editableProperty.setNative](value);
+    // core turns focus, click and long click off with `editable`: read-only text could not be selected
+    private updateInteractive(editable: boolean) {
         const editText = this.editText;
-        const interactive = value || (this as { selectable?: boolean }).selectable !== false;
+        const interactive = editable || (this as { selectable?: boolean }).selectable !== false;
         editText.setFocusable(interactive);
         editText.setFocusableInTouchMode(interactive);
         editText.setLongClickable(interactive);
         editText.setClickable(interactive);
-        editText.setShowSoftInputOnFocus(value);
+    }
+
+    [editableProperty.setNative](value: boolean) {
+        super[editableProperty.setNative](value);
+        this.updateInteractive(value);
+        this.editText.setShowSoftInputOnFocus(value);
+    }
+
+    // core of the fork calls `setTextIsSelectable` on the TextInputLayout, which has no such method
+    [selectableProperty?.setNative ?? Symbol('selectable')]() {
+        this.updateInteractive(this.editable);
     }
 
     private _isScrollEnabled = true;
