@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.1](https://github.com/nativescript-community/ui-native-components/compare/v1.8.0...v1.8.1) (2026-12-07)
+
+### Bug Fixes
+
+* **ui-textview:** apply selectable on Android without calling the TextInputLayout ([7964a8e](https://github.com/nativescript-community/ui-native-components/commit/7964a8e52036859cf23717276ad34d5740b006d2))
+
 ## [1.8.0](https://github.com/nativescript-community/ui-native-components/compare/v1.7.0...v1.8.0) (2026-11-30)
 
 ### Features
