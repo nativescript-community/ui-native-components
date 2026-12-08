@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.8.2](https://github.com/nativescript-community/ui-native-components/compare/v1.8.1...v1.8.2) (2026-12-08)
+
+### Bug Fixes
+
+* **ui-bottomsheet:** dismiss on outside tap with disableDimBackground on iOS ([c870a72](https://github.com/nativescript-community/ui-native-components/commit/c870a723b26e9e63d2b925b9f2f7c59aff2a41ee))
+
 ## [1.8.1](https://github.com/nativescript-community/ui-native-components/compare/v1.8.0...v1.8.1) (2026-12-07)
 
 ### Bug Fixes
