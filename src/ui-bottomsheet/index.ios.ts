@@ -598,25 +598,28 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         if (options.cornerRadius !== undefined) {
             sheet.preferredCornerRadius = options.cornerRadius;
         }
+        let undimmed = false;
         if (options.largestUndimmedDetentIndex !== undefined && detentIds[options.largestUndimmedDetentIndex]) {
             sheet.largestUndimmedDetentIdentifier = detentIds[options.largestUndimmedDetentIndex];
-            if (options.canTouchBehind !== true && options.dismissOnBackgroundTap !== false) {
-                // tap outside dismisses: a transparent view over the content behind takes the touch, no gesture of the content can win over it
-                const view = parentController?.view;
-                if (view) {
-                    const shield = UIView.alloc().initWithFrame(view.bounds);
-                    shield.autoresizingMask = UIViewAutoresizing.FlexibleWidth | UIViewAutoresizing.FlexibleHeight;
-                    this._outsideTapTarget = OutsideTapTarget.initWithOwner(this);
-                    this._outsideTapRecognizer = UITapGestureRecognizer.alloc().initWithTargetAction(this._outsideTapTarget, 'outsideTapped');
-                    shield.addGestureRecognizer(this._outsideTapRecognizer);
-                    view.addSubview(shield);
-                    this._outsideTapView = shield;
-                    this._outsideTapShield = shield;
-                }
-            }
+            undimmed = true;
         } else if (options.canTouchBehind === true || options.disableDimBackground === true) {
             // no dimming at the biggest detent => touches go through to the content behind
             sheet.largestUndimmedDetentIdentifier = detentIds[detentIds.length - 1];
+            undimmed = true;
+        }
+        if (undimmed && options.canTouchBehind !== true && options.dismissOnBackgroundTap !== false) {
+            // tap outside dismisses: a transparent view over the content behind takes the touch, no gesture of the content can win over it
+            const view = parentController?.view;
+            if (view) {
+                const shield = UIView.alloc().initWithFrame(view.bounds);
+                shield.autoresizingMask = UIViewAutoresizing.FlexibleWidth | UIViewAutoresizing.FlexibleHeight;
+                this._outsideTapTarget = OutsideTapTarget.initWithOwner(this);
+                this._outsideTapRecognizer = UITapGestureRecognizer.alloc().initWithTargetAction(this._outsideTapTarget, 'outsideTapped');
+                shield.addGestureRecognizer(this._outsideTapRecognizer);
+                view.addSubview(shield);
+                this._outsideTapView = shield;
+                this._outsideTapShield = shield;
+            }
         }
         if (options.dismissOnBackgroundTap === false || options.dismissOnDraggingDownSheet === false) {
             controller.modalInPresentation = true;
