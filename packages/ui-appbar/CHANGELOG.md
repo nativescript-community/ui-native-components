@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.0](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/compare/v1.8.2...v1.9.0) (2026-12-10)
+
+### Features
+
+* **ui-appbar:** accept a function as menu, computed when it opens ([064156c](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/commit/064156cb8663dbf50bfefbef85858fe1235dad06))
+
 ## [1.8.2](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/compare/v1.8.1...v1.8.2) (2026-12-08)
 
 **Note:** Version bump only for package @nativescript-community/ui-appbar
