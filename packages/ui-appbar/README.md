@@ -119,7 +119,7 @@ On Android the bar draws under the status bar (edge to edge) and the page handle
 
 ## Items
 
-`<appBarItem>` is the core `ActionItem` with `menu` (items of `@nativescript-community/ui-menu`: iOS native menu of the bar button, Android popup menu) `prominent` (iOS 26 tinted glass, filled with the tint) and `isEnabled` (`false` greys the action out and ignores the taps, can change at runtime).
+`<appBarItem>` is the core `ActionItem` with `menu` (items of `@nativescript-community/ui-menu`: iOS native menu of the bar button, Android popup menu; a function returning the items, or a promise of them, is called each time the menu opens) `prominent` (iOS 26 tinted glass, filled with the tint) and `isEnabled` (`false` greys the action out and ignores the taps, can change at runtime).
 
 ```svelte
 <appBar title="Inbox">
