@@ -382,6 +382,11 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                     }, 0);
                 }
 
+                if (bottomSheetOptions.options?.ignoreBottomSafeArea) {
+                    // the dialog window draws under the navigation bar: the content scrolls under the gesture bar, and pads its own bottom
+                    androidx.core.view.WindowCompat.setDecorFitsSystemWindows(fragment.getDialog().getWindow(), false);
+                }
+
                 const behavior = com.google.android.material.bottomsheet.BottomSheetBehavior.from(view);
                 // prevent hiding the bottom sheet by
                 const dismissOnDraggingDownSheet = bottomSheetOptions.options?.dismissOnDraggingDownSheet !== false;
