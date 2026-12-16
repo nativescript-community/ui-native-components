@@ -67,6 +67,8 @@ export interface BottomSheetOptions {
     onWillDismiss?: () => boolean | void; // called when the user starts to dismiss the sheet (drag down on iOS, tap outside, back button on Android). Return false to prevent it. Android: the drag down can not be prevented, use dismissOnDraggingDownSheet: false
     onDismissAttempt?: () => void; // called when the user tried to dismiss the sheet but it was prevented (dismissOnXXX: false or onWillDismiss returning false). Android: not called for the drag down
     grabber?: boolean; // shows the drag handle. Default: true
+    grabberOverlaysContent?: boolean; // (Android only) the content starts at the top of the sheet and the drag handle is drawn over it, instead of the content starting below the handle. The content keeps its own margins. Default: false
+    clipToShape?: boolean; // (Android only) the content is clipped to the rounded shape of the sheet, so what is scrolled under the corners does not show over the screen behind. Default: false
     userInterfaceStyle?: 'light' | 'dark'; // (iOS only) forces the appearance of the sheet, whatever the one of the window. Default: the one of the window
     cornerRadius?: number; // corner radius of the sheet, in dip
     scrollExpands?: boolean; // (iOS only) scrolling the content to its edge expands/collapses the sheet. Default: true

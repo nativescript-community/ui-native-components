@@ -73,6 +73,7 @@ class ChangeStateBottomSheet extends com.google.android.material.bottomsheet.Bot
 }
 
 const DRAG_HANDLE_MARGIN = 28;
+const GRABBER_TAG = 'ui-bottomsheet-grabber';
 
 /**
  * Android: the detents are the stops of BottomSheetBehavior (collapsed, half expanded, expanded).
@@ -227,9 +228,16 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         sheet.requestLayout();
     }
 
-    applyGrabber(fragment: com.nativescript.ui.bottomsheet.BottomSheetDialogFragment, sheet: android.view.View) {
-        const handle = new com.google.android.material.bottomsheet.BottomSheetDragHandleView(fragment.getActivity());
-        (sheet as android.view.ViewGroup).addView(handle, new android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP));
+    applyGrabber(fragment: com.nativescript.ui.bottomsheet.BottomSheetDialogFragment, sheet: android.view.View, overlaysContent: boolean) {
+        // the fragment starts again when the app comes back: one handle only
+        if (!(sheet as android.view.ViewGroup).findViewWithTag(GRABBER_TAG)) {
+            const handle = new com.google.android.material.bottomsheet.BottomSheetDragHandleView(fragment.getActivity());
+            handle.setTag(GRABBER_TAG);
+            (sheet as android.view.ViewGroup).addView(handle, new android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP));
+        }
+        if (overlaysContent) {
+            return;
+        }
         // the content starts below the handle
         const content = this.nativeViewProtected;
         const params = content?.getLayoutParams();
@@ -446,7 +454,11 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                     );
                 }
                 if (bottomSheetOptions.options?.grabber !== false) {
-                    owner.applyGrabber(fragment, view);
+                    owner.applyGrabber(fragment, view, bottomSheetOptions.options?.grabberOverlaysContent === true);
+                }
+                if (bottomSheetOptions.options?.clipToShape) {
+                    // the outline follows the rounded background of the sheet
+                    view.setClipToOutline(true);
                 }
                 if (bottomSheetOptions.options?.cornerRadius !== undefined) {
                     // the background is set after the start
