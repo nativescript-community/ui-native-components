@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.1](https://github.com/nativescript-community/ui-native-components/compare/v1.9.0...v1.9.1) (2026-12-16)
+
+### Features
+
+* **ui-bottomsheet:** ignoreBottomSafeArea on Android ([85dc20b](https://github.com/nativescript-community/ui-native-components/commit/85dc20ba81c4f9e3b5db5647d131184b87d020fb))
+
 ## [1.9.0](https://github.com/nativescript-community/ui-native-components/compare/v1.8.2...v1.9.0) (2026-12-10)
 
 ### Features
