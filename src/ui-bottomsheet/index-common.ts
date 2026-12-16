@@ -51,7 +51,7 @@ export interface BottomSheetOptions {
     transparent?: boolean; // optional parameter to make the bottomsheet transparent
     backgroundOpacity?: number; // optional parameter to make the bottomsheet background semi transparent
     ignoreTopSafeArea?: boolean; // optional ios parameter to top safe area. Default is true
-    ignoreBottomSafeArea?: boolean; // optional ios parameter to bottom safe area. Default is false
+    ignoreBottomSafeArea?: boolean; // optional parameter to let the content reach under the bottom safe area (the home indicator on iOS, the navigation bar on Android). Default is false
     disableDimBackground?: boolean; // optional parameter to remove the dim background
     skipCollapsedState?: boolean; // optional Android parameter to skip midway state when view is greater than 50%. Default is false
     peekHeight?: number; // optional parameter to set the collapsed sheet height. To work on iOS you need to set trackingScrollView.
