@@ -5,8 +5,11 @@
  * @module @nativescript-community/ui-refreshlayout
  */
 
-import { Color, ContentView } from '@nativescript/core';
+import { ContentView } from '@nativescript/core';
+import { RefreshLayoutProperties } from './index-common';
+export { RefreshLayoutProperties };
 
+export interface RefreshLayout extends RefreshLayoutProperties {}
 export class RefreshLayout extends ContentView {
     /** event of the pull from the top */
     public static refreshEvent: string;
@@ -19,17 +22,4 @@ export class RefreshLayout extends ContentView {
     ios: any;
     /** the native UIRefreshControl, `undefined` when the content has no scroll at the start of its content. iOS only */
     refreshControl?: any;
-
-    /** the top refresh is running. Set it to false when the work is done */
-    refreshing: boolean;
-    /** the bottom refresh is running. Set it to false when the work is done */
-    bottomRefreshing: boolean;
-    /** the pull from the top triggers a refresh. Default: true */
-    topEnabled: boolean;
-    /** the pull from the bottom triggers a bottomRefresh. Default: false */
-    bottomEnabled: boolean;
-    /** color of the spinner */
-    indicatorColor: Color;
-    /** background color of the spinner */
-    indicatorFillColor: Color;
 }

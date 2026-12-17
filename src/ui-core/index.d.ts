@@ -7,39 +7,45 @@
 
 import { Color, CoreTypes, PercentLength } from '@nativescript/core';
 
+/**
+ * The properties {@link installMixins} adds to every View: the JSX typings of the svelte bindings (`@nativescript-community/ui-core/svelte5`)
+ * build the attributes of any element from this interface. Merged into `View` below.
+ */
+export interface ViewMaterialProperties {
+    /**
+     * @nativescript-community/ui-core {@link installMixins}.
+     *
+     * Gets or sets the elevation of the view. Android only.
+     */
+    elevation: number;
+
+    /**
+     * @nativescript-community/ui-core {@link installMixins}.
+     *
+     * Gets or sets the dynamic elevation offset of the view.
+     */
+    dynamicElevationOffset: number;
+
+    /**
+     * @nativescript-community/ui-core {@link installMixins}.
+     *
+     * Gets or sets the ripple-color of the view.
+     */
+    rippleColor: Color;
+
+    /**
+     * @nativescript-community/ui-core {@link installMixins}.
+     *
+     * Gets or sets the ripple-color alpha of the view.
+     */
+    rippleColorAlpha: number;
+}
+
 declare module '@nativescript/core/ui/core/view' {
-    interface View {
+    interface View extends ViewMaterialProperties {
         _getRootFragmentManager(): androidx.fragment.app.FragmentManager;
         clearFocus(): void;
         requestFocus(): void;
-
-        /**
-         * @nativescript-community/ui-core {@link installMixins}.
-         *
-         * Gets or sets the elevation of the view. Android only.
-         */
-        elevation: number;
-
-        /**
-         * @nativescript-community/ui-core {@link installMixins}.
-         *
-         * Gets or sets the dynamic elevation offset of the view.
-         */
-        dynamicElevationOffset: number;
-
-        /**
-         * @nativescript-community/ui-core {@link installMixins}.
-         *
-         * Gets or sets the ripple-color of the view.
-         */
-        rippleColor: Color;
-
-        /**
-         * @nativescript-community/ui-core {@link installMixins}.
-         *
-         * Gets or sets the ripple-color alpha of the view.
-         */
-        rippleColorAlpha: number;
     }
 }
 

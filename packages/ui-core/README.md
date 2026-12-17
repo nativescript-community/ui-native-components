@@ -42,6 +42,7 @@ Shared base classes and helpers of the other `ui-*` packages: it draws nothing i
 * [Installation](#installation)
 * [Usage](#usage)
 * [API](#api)
+* [Svelte 5](#svelte-5)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
 	* [Build](#build)
@@ -91,6 +92,23 @@ installMixins(); // adds the Material only properties to every View: elevation, 
 | `/formatted-text` | `createNativeFormattedText`, `renderFormattedTextToImageSource`: spans to `SpannableString`/`NSAttributedString` and to icons. Uses `@nativescript-community/text` when it is installed (optional) |
 | `/border-background` | `applyBorderBackground`: border and radius for controls whose core discards the background |
 | `/button-variant`, `/ios-button-configuration` | button variants and `UIButton.Configuration` helpers |
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+`installMixins()` adds `elevation`, `dynamicElevationOffset`, `rippleColor` and `rippleColorAlpha` to every view (Android only, ignored on iOS). One import types them as attributes of any element for svelte-check, with nothing to register (no tag, so no `register()`):
+
+```ts
+import '@nativescript-community/ui-core/svelte5';
+```
+
+```svelte
+<stackLayout elevation="4" rippleColor="#ffb82b" />
+```
+
+The attributes type is exported as `ViewMaterialAttributes`. Needs `@nativescript-community/svelte-native` 5 in the app.
 
 
 [](#demos-and-development)
