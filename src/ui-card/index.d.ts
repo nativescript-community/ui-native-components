@@ -6,12 +6,8 @@
  */
 
 import { ContentView } from '@nativescript/core';
-import { CardVariant } from './index-common';
-export { CardVariant };
+import { CardProperties, CardVariant } from './index-common';
+export { CardProperties, CardVariant };
 
-export class Card extends ContentView {
-    /**
-     * `elevated` (default), `filled` or `outlined`
-     */
-    variant: CardVariant;
-}
+export interface Card extends CardProperties {}
+export class Card extends ContentView {}

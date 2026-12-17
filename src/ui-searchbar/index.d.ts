@@ -4,20 +4,9 @@
  * @module @nativescript-community/ui-searchbar
  */
 
-import { FormattedString, SearchBar as CoreSearchBar } from '@nativescript/core';
-import { SearchBarVariant } from './index-common';
-export { SearchBarVariant };
+import { SearchBar as CoreSearchBar } from '@nativescript/core';
+import { SearchBarProperties, SearchBarVariant } from './index-common';
+export { SearchBarProperties, SearchBarVariant };
 
-export class SearchBar extends CoreSearchBar {
-    /**
-     * Android: Material 3 search bar, a filled or outlined pill. iOS: the prominent (glass) or minimal UISearchBar. Default: filled
-     */
-    variant: SearchBarVariant;
-    /**
-     * Rich text (spans) of the hint, it wins over `hint`.
-     * `@nativescript-community/text` is used when installed (optional).
-     */
-    formattedHint: FormattedString;
-    /** Rich text (spans) of the content. It is replaced by the plain text when the user edits it. */
-    formattedText: FormattedString;
-}
+export interface SearchBar extends SearchBarProperties {}
+export class SearchBar extends CoreSearchBar {}

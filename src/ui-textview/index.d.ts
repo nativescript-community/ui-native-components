@@ -4,9 +4,12 @@
  * @module @nativescript-community/ui-textview
  */
 
-import { Color, EditableTextBase } from '@nativescript/core';
+import { EditableTextBase } from '@nativescript/core';
+import { TextViewPluginProperties } from './index-common';
+export { TextViewPluginProperties };
 
 export type TextViewProperties = Partial<Pick<TextView, keyof TextView>>;
+export interface TextView extends TextViewPluginProperties {}
 export class TextView extends EditableTextBase {
     /*
      * nativeView
@@ -14,15 +17,6 @@ export class TextView extends EditableTextBase {
      * @iOS : UITextView
      */
     nativeViewProtected: any;
-
-    helper: string;
-    helperColor: Color;
-    counterMaxLength: number;
-    errorColor: Color;
-    floating: boolean;
-    placeholderColor: Color;
-    variant: string;
-    error: string;
 
     /**
      * Android: when false, the text view ignores the touches: no scroll, no selection. Used by a parent which takes the touch (a sheet dragged from the text).

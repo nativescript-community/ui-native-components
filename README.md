@@ -78,6 +78,8 @@ registerNativeViewElement('uibutton', () => Button);
 registerNativeViewElement('uiswitch', () => Switch);
 ```
 
+With Svelte 5, a package with a `/svelte5` entry (`ui-button`, `ui-textfield`, `ui-textview`, `ui-searchbar`, `ui-floatingactionbutton`, `ui-card`, `ui-surface`, `ui-toolbar`) registers its tags and types their attributes for svelte-check with one import: `import { register } from '@nativescript-community/ui-button/svelte5'; register();`. See the "Svelte 5" section of each package, also for a custom tag name.
+
 ### Optional dependencies
 `@nativescript-community/text` is **optional**. When it is installed the spans (`formattedText`, `formattedHint`...) of the components use it, else the spans of NativeScript core.
 

@@ -1,17 +1,14 @@
 import { Color, Utils } from '@nativescript/core';
 import { LiquidGlass } from '@nativescript/core/ui/layouts/liquid-glass';
 import { supportsGlass } from '@nativescript/core/utils/constants';
-import { SurfaceVariant, interactiveProperty, tintProperty, variantProperty } from './index-common';
+import { SurfaceProperties, SurfaceVariant, interactiveProperty, tintProperty, variantProperty } from './index-common';
 export * from './index-common';
 
 /**
  * iOS: the Liquid Glass layout of core (iOS 26+) with a variant and a capsule shape. Before iOS 26 the glass is a system blur.
  */
+export interface Surface extends SurfaceProperties {}
 export class Surface extends LiquidGlass {
-    variant: SurfaceVariant;
-    interactive: boolean;
-    tint: Color;
-
     nativeViewProtected: UIVisualEffectView;
 
     public createNativeView() {

@@ -47,5 +47,33 @@ A layout (a `GridLayout`): the children are laid out as usual.
 | `background-color`, `border-width`, `border-color`, `border-radius` | apply to the surface. The shape is a capsule by default |
 | `elevation` | Android: 6dp by default (0 for `clear`) |
 
+## Svelte 5
+
+One import registers `<uisurface>` (the surface is only loaded when the tag is used) and types its attributes for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-surface/svelte5';
+register();
+```
+
+For another tag name, register it and type it in any `.ts` file of the app (the types come with the `svelte5` import):
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { UISurfaceAttributes } from '@nativescript-community/ui-surface/svelte5';
+
+registerNativeViewElement('fancysurface', () => require('@nativescript-community/ui-surface').Surface);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            fancysurface: UISurfaceAttributes;
+        }
+    }
+}
+```
+
+Write the tag exactly as the key, in lowercase: registration ignores the case, svelte-check does not (a tag whose case differs from the key is not checked). Needs `@nativescript-community/svelte-native` 5 in the app.
+
 {{ load:../../tools/readme/demos-and-development.md }}
 {{ load:../../tools/readme/questions.md }}

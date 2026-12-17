@@ -28,6 +28,22 @@ export const itemTapEvent = 'itemTap';
 export const navigationTapEvent = 'navigationTap';
 
 /**
+ * The attributes of a `<uitoolbar>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `ToolbarBase` below.
+ */
+export interface ToolbarProperties {
+    title: string;
+    subtitle: string;
+    /** icon at the start of the bar: back, menu, close... */
+    navigationIcon: string | ImageSource | FormattedString;
+    /** the actions */
+    items: ToolbarItem[];
+    /** Android: the title is centered (always centered on iOS) */
+    centerTitle: boolean;
+}
+export interface ToolbarBase extends ToolbarProperties {}
+
+/**
  * Toolbar for a custom action bar: title, navigation icon and actions.
  * Android: Material 3 MaterialToolbar. iOS: a UINavigationBar used as a view (its bar buttons are glass on iOS 26).
  */
@@ -35,12 +51,6 @@ export const navigationTapEvent = 'navigationTap';
 export abstract class ToolbarBase extends View {
     public static itemTapEvent = itemTapEvent;
     public static navigationTapEvent = navigationTapEvent;
-
-    public title: string;
-    public subtitle: string;
-    public navigationIcon: string | ImageSource | FormattedString;
-    public items: ToolbarItem[];
-    public centerTitle: boolean;
 
     protected notifyItemTap(item: ToolbarItem) {
         item.onTap?.(item);

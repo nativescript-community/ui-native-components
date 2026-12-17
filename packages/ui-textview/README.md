@@ -44,6 +44,7 @@
 * [Installation](#installation)
 * [Usage](#usage)
 * [API](#api)
+* [Svelte 5](#svelte-5)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
 	* [Build](#build)
@@ -93,6 +94,37 @@ Also:
 - `isScrollEnabled` (Android): when `false` the text view ignores the touches (no scroll, no selection), for a parent that takes the touch (a sheet dragged from the text).
 - `touch` events and gestures work on the text itself on Android.
 - Read-only text (`editable="false"`) stays selectable. With the Akylas fork of `@nativescript/core`, `selectable="false"` turns it off.
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+One import registers `<textview>` (in place of the core one) and `<uitextview>` (the text view is only loaded when a tag is used) and types their attributes for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-textview/svelte5';
+register();
+```
+
+For another tag name, register it and type it in any `.ts` file of the app (the types come with the `svelte5` import):
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { UITextViewAttributes } from '@nativescript-community/ui-textview/svelte5';
+
+registerNativeViewElement('fancytext', () => require('@nativescript-community/ui-textview').TextView);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            fancytext: UITextViewAttributes;
+        }
+    }
+}
+```
+
+Write the tag exactly as the key, in lowercase: registration ignores the case, svelte-check does not (a tag whose case differs from the key is not checked). Needs `@nativescript-community/svelte-native` 5 in the app.
 
 
 [](#demos-and-development)

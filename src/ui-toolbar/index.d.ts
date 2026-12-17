@@ -5,26 +5,18 @@
  * @module @nativescript-community/ui-toolbar
  */
 
-import { EventData, FormattedString, ImageSource, View } from '@nativescript/core';
-import { ToolbarItem, ToolbarShowAsAction } from './index-common';
-export { ToolbarItem, ToolbarShowAsAction };
+import { EventData, View } from '@nativescript/core';
+import { ToolbarItem, ToolbarProperties, ToolbarShowAsAction } from './index-common';
+export { ToolbarItem, ToolbarProperties, ToolbarShowAsAction };
 
 export interface ToolbarItemTapEventData extends EventData {
     item: ToolbarItem;
 }
 
+export interface Toolbar extends ToolbarProperties {}
 export class Toolbar extends View {
     /** name of the event raised when an action is tapped */
     static itemTapEvent: string;
     /** name of the event raised when the navigation icon is tapped */
     static navigationTapEvent: string;
-
-    title: string;
-    subtitle: string;
-    /** icon at the start of the bar: back, menu, close... */
-    navigationIcon: string | ImageSource | FormattedString;
-    /** the actions */
-    items: ToolbarItem[];
-    /** Android: the title is centered (always centered on iOS) */
-    centerTitle: boolean;
 }
