@@ -25,6 +25,8 @@
         "../../src/references.d.ts"
     ],
     "exclude": [
+        "../../src/ui-segmentedbar/svelte5/**/*",
         "../../src/ui-segmentedbar/angular/**"
-    ]
+    ],
+    "references": [{ "path": "./tsconfig.svelte5.json" }]
 }

@@ -1,14 +1,24 @@
 import { cssProperty } from '@nativescript-community/ui-core';
 import { CoreTypes, CSSType, Color, CssProperty, Length, Progress as NSProgress, Property, Style, booleanConverter } from '@nativescript/core';
 
+/**
+ * The attributes of a `<progress>`: the JSX typings of the svelte 5 binding are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `ProgressBase` below.
+ */
+export interface ProgressProperties {
+    progressColor: Color;
+    progressBackgroundColor: Color;
+    indeterminate: boolean;
+    /** Android (Material 3 Expressive): a wavy indicator */
+    wavy: boolean;
+    busy: boolean;
+}
+export interface ProgressBase extends ProgressProperties {}
+
 @CSSType('Progress')
 export abstract class ProgressBase extends NSProgress {
     @cssProperty progressColor: Color;
     @cssProperty progressBackgroundColor: Color;
-    public indeterminate: boolean;
-    /** Android (Material 3 Expressive): a wavy indicator */
-    public wavy: boolean;
-    public busy: boolean;
     public startAnimating() {
         this.busy = true;
     }

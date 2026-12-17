@@ -5,9 +5,9 @@
  */
 
 import { View, ViewBase } from '@nativescript/core';
-import { BottomSheetDetent, BottomSheetOptions } from './index-common';
+import { BottomSheetDetent, BottomSheetOptions, ShownBottomSheetData } from './index-common';
 
-export { BottomSheetDetent, BottomSheetOptions };
+export { BottomSheetDetent, BottomSheetOptions, ShownBottomSheetData };
 
 export declare abstract class ViewWithBottomSheetBase extends View {
     // used when triggering the closing of the bottomsheet

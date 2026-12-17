@@ -1,11 +1,20 @@
 import { cssProperty } from '@nativescript-community/ui-core';
 import { CSSType, Color, CssProperty, Switch as NSSwitch, Property, Style, booleanConverter } from '@nativescript/core';
 
+/**
+ * The attributes of a `<switch>`: the JSX typings of the svelte 5 binding are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `SwitchBase` below.
+ */
+export interface SwitchProperties {
+    /** color of the track when the switch is on */
+    onBackgroundColor: Color;
+}
+export interface SwitchBase extends SwitchProperties {}
+
 @CSSType('Switch')
 export abstract class SwitchBase extends NSSwitch {
     // @cssProperty progressColor: Color;
     // @cssProperty progressBackgroundColor: Color;
-    onBackgroundColor: Color;
     // public indeterminate: boolean;
     // public busy: boolean;
     // public startAnimating() {

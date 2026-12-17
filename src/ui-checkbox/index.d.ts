@@ -4,17 +4,13 @@
  * @module @nativescript-community/ui-checkbox
  */
 
-import { Color, View } from '@nativescript/core';
+import { View } from '@nativescript/core';
+import { CheckBoxProperties } from './index-common';
 
+export { CheckBoxProperties };
+
+export interface CheckBox extends CheckBoxProperties {}
 export class CheckBox extends View {
     /** name of the event raised when the user toggles the checkbox */
     public static checkedChangeEvent: string;
-    /** label next to the box */
-    text: string;
-    /** the box is checked */
-    checked: boolean;
-    /** the third state (a minus). A tap clears it */
-    indeterminate: boolean;
-    /** color of the box when it is checked, the accent color by default */
-    checkedColor: Color;
 }

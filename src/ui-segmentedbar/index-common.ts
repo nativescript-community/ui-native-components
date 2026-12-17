@@ -5,12 +5,47 @@ import { SegmentedBarBase, SegmentedBarItemBase } from '@nativescript/core/ui/se
 export { SegmentedBarBase, SegmentedBarItemBase };
 
 /**
+ * The attributes of a `<segmentedbar>` added to the core ones: the JSX typings of the svelte 5 binding are built from this
+ * interface, so a property is an element attribute when it is declared here.
+ */
+export interface SegmentedBarProperties {
+    /**
+     * Whether a segment is as wide as its content, or all the segments are as wide as the widest one.
+     * An explicit `width` of the bar or of a segment changes the result: the extra width of the bar is shared between the segments.
+     * @default true
+     */
+    apportionsSegmentWidthsByContent: boolean;
+}
+
+/**
+ * The attributes of a `<segmentedbaritem>` added to the core ones. Merged into `SegmentedBarItem` below.
+ */
+export interface SegmentedBarItemProperties {
+    /**
+     * Icon of the segment: file, resource, url, `sys://` (SF Symbol, iOS) or `font://` (font icon) path, an ImageSource, or a FormattedString (spans drawn into an icon).
+     * On iOS a segment shows either the title or the icon (the title wins).
+     */
+    src: string | ImageSource | FormattedString;
+    /**
+     * Width of the segment in device independent pixels. A segment is as wide as its content when not set, and a stretched bar shares the extra width.
+     * A text wider than the segment is truncated.
+     * @default 0 (automatic)
+     */
+    width: number;
+    /**
+     * Rich text (spans) of the segment, it wins over the title.
+     * `@nativescript-community/text` is used when installed (optional).
+     * On iOS the spans are drawn into an image (UISegmentedControl only shows plain titles).
+     */
+    formattedText: FormattedString;
+}
+export interface SegmentedBarItem extends SegmentedBarItemProperties {}
+
+/**
  * Segment of the bar: a title and/or an icon.
  * `src` is a file, resource, url, `sys://` (SF Symbol, iOS) or `font://` (font icon, uses the font of the item) path, or an ImageSource.
  */
 export class SegmentedBarItem extends SegmentedBarItemBase {
-    src: string | ImageSource | FormattedString;
-    width: number;
     /**
      * @internal true for the icons drawn from spans: they keep their colors
      */
