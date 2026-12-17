@@ -1,13 +1,21 @@
 import { CSSType, CoercibleProperty, ActivityIndicator as NSActivityIndicator, Progress as NSProgress, Property, Utils, booleanConverter } from '@nativescript/core';
 import { applyMixins } from '@nativescript-community/ui-core';
 
+/**
+ * The attributes of an `<activityIndicator>` added to the core ones: the JSX typings of the svelte 5 binding are built from
+ * this interface, so a property is an element attribute when it is declared here. Merged into `ActivityIndicatorBase` below.
+ */
+export interface ActivityIndicatorProperties {
+    indeterminate: boolean;
+    /** Android (Material 3 Expressive): a wavy indicator */
+    wavy: boolean;
+    maxValue: number;
+    value: number;
+}
+export interface ActivityIndicatorBase extends ActivityIndicatorProperties {}
+
 @CSSType('ActivityIndicator')
 export class ActivityIndicatorBase extends NSActivityIndicator {
-    public indeterminate: boolean;
-    /** Android (Material 3 Expressive): a wavy indicator */
-    public wavy: boolean;
-    public maxValue: number;
-    public value: number;
     public startAnimating() {
         this.busy = true;
     }

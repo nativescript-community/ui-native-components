@@ -43,6 +43,7 @@
 
 * [Installation](#installation)
 * [Usage](#usage)
+* [Svelte 5](#svelte-5)
 * [API](#api)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
@@ -79,6 +80,37 @@ The Android components use **Material 3**: see the [repository README](https://g
 ```xml
 <CheckBox text="Select all" checked="true" indeterminate="false" checkedChange="onChange" />
 ```
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+With `@nativescript-community/svelte-native` >= 5 (not a dependency of this package), one import registers `<checkbox>` and brings its typings for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-checkbox/svelte5';
+register(); // the plugin is only loaded when the tag is used
+```
+
+To use another tag name, register it yourself and type it with the exported `CheckBoxAttributes`, in any `.ts` file of the app:
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { CheckBoxAttributes } from '@nativescript-community/ui-checkbox/svelte5';
+
+registerNativeViewElement('mycheckbox', () => require('@nativescript-community/ui-checkbox').CheckBox);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            mycheckbox: CheckBoxAttributes;
+        }
+    }
+}
+```
+
+The registration ignores the case of the name, but the typings are looked up with the name as written in the template: declare the key as you write the tag (`mycheckbox`, a `<myCheckbox>` tag would not be typed).
 
 
 [](#api)

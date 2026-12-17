@@ -43,6 +43,7 @@
 
 * [Installation](#installation)
 * [Usage](#usage)
+* [Svelte 5](#svelte-5)
 * [API](#api)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
@@ -82,6 +83,39 @@ The Android components use **Material 3**: see the [repository README](https://g
     <SegmentedBarItem src="sys://list.bullet" />
 </SegmentedBar>
 ```
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+With `@nativescript-community/svelte-native` >= 5 (not a dependency of this package), one import registers `<segmentedbar>` and `<segmentedbaritem>` and brings their typings for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-segmentedbar/svelte5';
+register(); // the plugin is only loaded when a tag is used
+```
+
+To use other tag names, register them yourself and type them with the exported `SegmentedBarAttributes` and `SegmentedBarItemAttributes`, in any `.ts` file of the app:
+
+```ts
+import { NativeElementPropType, registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { SegmentedBarAttributes, SegmentedBarItemAttributes } from '@nativescript-community/ui-segmentedbar/svelte5';
+
+registerNativeViewElement('mybar', () => require('@nativescript-community/ui-segmentedbar').SegmentedBar, null, { items: NativeElementPropType.Array });
+registerNativeViewElement('mybaritem', () => require('@nativescript-community/ui-segmentedbar').SegmentedBarItem, 'items');
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            mybar: SegmentedBarAttributes;
+            mybaritem: SegmentedBarItemAttributes;
+        }
+    }
+}
+```
+
+The registration ignores the case of the name, but the typings are looked up with the name as written in the template: declare the keys as you write the tags (`mybar`, a `<myBar>` tag would not be typed).
 
 
 [](#api)

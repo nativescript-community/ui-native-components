@@ -1,5 +1,7 @@
 // Svelte 5 binding, for @nativescript-community/svelte-native >= 5. The Svelte 4 one is in ../svelte.
-import { BottomSheetOptions } from '../index';
+// The `reference` brings in the `svelteNative.JSX` types declared below: an `import type {}` would be dropped by the declaration emit.
+/// <reference types="@nativescript-community/svelte-native" preserve="true" />
+import { BottomSheetOptions, type ShownBottomSheetData } from '../index';
 import { Frame, View } from '@nativescript/core';
 import { NativeViewElementNode, resolveComponentElement, type ComponentInstanceInfo, type PageSpec } from '@nativescript-community/svelte-native/dom';
 
@@ -7,6 +9,18 @@ declare module '@nativescript/core/ui/core/view' {
     interface View {
         closeBottomSheet(...args: any): void;
         showBottomSheet(options: BottomSheetOptions): View;
+    }
+}
+
+// the bottom sheet attributes of any view, for svelte-check: the app only has to import this binding to get them.
+declare global {
+    namespace svelteNative.JSX {
+        interface ViewAttributes {
+            /** sets the element as the `bottomSheet` property of its parent (the persistent bottom sheet layout) */
+            'prop:bottomSheet'?: unknown;
+            /** the bottom sheet of this view is closed */
+            'on:closedBottomSheet'?: (args: ShownBottomSheetData) => void;
+        }
     }
 }
 
