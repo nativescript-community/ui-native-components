@@ -43,6 +43,7 @@
 
 * [Installation](#installation)
 * [Usage](#usage)
+* [Svelte 5](#svelte-5)
 * [API](#api)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
@@ -90,6 +91,17 @@ For svelte-native use the helpers of `@nativescript-community/ui-bottomsheet/sve
 ```ts
 import { showBottomSheet, closeBottomSheet } from '@nativescript-community/ui-bottomsheet/svelte';
 const result = await showBottomSheet({ view: MyContent, props: { title: 'Hello' }, detents: [150, 'medium', 'large'] });
+```
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+With `@nativescript-community/svelte-native` >= 5, `@nativescript-community/ui-bottomsheet/svelte5` has the same `showBottomSheet` / `closeBottomSheet` helpers as `/svelte`. It registers no tag: its import also types, for svelte-check, the `prop:bottomSheet` and `on:closedBottomSheet` attributes of every view.
+
+```ts
+import { showBottomSheet, closeBottomSheet } from '@nativescript-community/ui-bottomsheet/svelte5';
 ```
 
 

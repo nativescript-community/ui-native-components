@@ -43,6 +43,7 @@
 
 * [Installation](#installation)
 * [Usage](#usage)
+* [Svelte 5](#svelte-5)
 * [API](#api)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
@@ -79,6 +80,37 @@ The Android components use **Material 3**: see the [repository README](https://g
 ```xml
 <Slider value="40" minValue="0" maxValue="100" stepSize="10" trackFillColor="#6750a4" />
 ```
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+With `@nativescript-community/svelte-native` >= 5 (not a dependency of this package), one import registers `<slider>` (replacing the svelte-native one) and brings its typings for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-slider/svelte5';
+register(); // the plugin is only loaded when the tag is used
+```
+
+To use another tag name, register it yourself and type it with the exported `SliderAttributes`, in any `.ts` file of the app:
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { SliderAttributes } from '@nativescript-community/ui-slider/svelte5';
+
+registerNativeViewElement('myslider', () => require('@nativescript-community/ui-slider').Slider);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            myslider: SliderAttributes;
+        }
+    }
+}
+```
+
+The registration ignores the case of the name, but the typings are looked up with the name as written in the template: declare the key as you write the tag (`myslider`, a `<mySlider>` tag would not be typed).
 
 
 [](#api)

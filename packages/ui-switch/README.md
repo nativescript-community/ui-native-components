@@ -43,6 +43,7 @@
 
 * [Installation](#installation)
 * [Usage](#usage)
+* [Svelte 5](#svelte-5)
 * [API](#api)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
@@ -79,6 +80,39 @@ The Android components use **Material 3**: see the [repository README](https://g
 ```xml
 <Switch checked="true" onBackgroundColor="#6750a4" />
 ```
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+With `@nativescript-community/svelte-native` >= 5 (not a dependency of this package), one import registers `<switch>` and brings its typings for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-switch/svelte5';
+register(); // the plugin is only loaded when the tag is used
+```
+
+To use another tag name, register it yourself and type it with the exported `SwitchAttributes`, in any `.ts` file of the app:
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { SwitchAttributes } from '@nativescript-community/ui-switch/svelte5';
+
+registerNativeViewElement('myswitch', () => require('@nativescript-community/ui-switch').Switch);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            myswitch: SwitchAttributes;
+        }
+    }
+}
+```
+
+The registration ignores the case of the name, but the typings are looked up with the name as written in the template: declare the key as you write the tag (`myswitch`, a `<mySwitch>` tag would not be typed).
+
+Svelte 5 reads an attribute starting with `on` as an event handler: `onBackgroundColor="#6750a4"` is a compile error, set it from the script instead.
 
 
 [](#api)

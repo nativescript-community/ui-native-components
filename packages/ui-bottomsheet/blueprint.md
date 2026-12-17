@@ -39,6 +39,14 @@ import { showBottomSheet, closeBottomSheet } from '@nativescript-community/ui-bo
 const result = await showBottomSheet({ view: MyContent, props: { title: 'Hello' }, detents: [150, 'medium', 'large'] });
 ```
 
+## Svelte 5
+
+With `@nativescript-community/svelte-native` >= 5, `@nativescript-community/ui-bottomsheet/svelte5` has the same `showBottomSheet` / `closeBottomSheet` helpers as `/svelte`. It registers no tag: its import also types, for svelte-check, the `prop:bottomSheet` and `on:closedBottomSheet` attributes of every view.
+
+```ts
+import { showBottomSheet, closeBottomSheet } from '@nativescript-community/ui-bottomsheet/svelte5';
+```
+
 ## API
 
 Options of `showBottomSheet`:

@@ -1,9 +1,9 @@
 // Svelte 5 binding, for @nativescript-community/svelte-native >= 5. The Svelte 4 one is in ../svelte.
+// The `reference` brings in the `svelteNative.JSX` types declared below: an `import type {}` would be dropped by the declaration emit.
+/// <reference types="@nativescript-community/svelte-native" preserve="true" />
 import { BottomSheetOptions, type ShownBottomSheetData } from '../index';
 import { Frame, View } from '@nativescript/core';
 import { NativeViewElementNode, resolveComponentElement, type ComponentInstanceInfo, type PageSpec } from '@nativescript-community/svelte-native/dom';
-// brings in the `svelteNative.JSX` types declared below
-import type {} from '@nativescript-community/svelte-native';
 
 declare module '@nativescript/core/ui/core/view' {
     interface View {
@@ -20,7 +20,6 @@ declare global {
             'prop:bottomSheet'?: unknown;
             /** the bottom sheet of this view is closed */
             'on:closedBottomSheet'?: (args: ShownBottomSheetData) => void;
-            onclosedBottomSheet?: (args: ShownBottomSheetData) => void;
         }
     }
 }
