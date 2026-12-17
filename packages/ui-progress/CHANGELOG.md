@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.10.0](https://github.com/nativescript-community/ui-native-components/compare/v1.9.1...v1.10.0) (2026-12-17)
+
+### Features
+
+* **svelte5:** add a `register()` per package and export the attribute types ([e1abdb8](https://github.com/nativescript-community/ui-native-components/commit/e1abdb869d82dbb25ce94d6aaeb8552b8d732f1e))
+* **svelte5:** type the attributes of progress, slider, switch, checkbox, activityindicator, segmentedbar and bottomsheet ([835b05a](https://github.com/nativescript-community/ui-native-components/commit/835b05acb399af541cdd9052afeea83db3f4654f))
+
 ## [1.9.1](https://github.com/nativescript-community/ui-native-components/compare/v1.9.0...v1.9.1) (2026-12-16)
 
 **Note:** Version bump only for package @nativescript-community/ui-progress

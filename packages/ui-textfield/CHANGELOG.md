@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.10.0](https://github.com/nativescript-community/ui-native-components/compare/v1.9.1...v1.10.0) (2026-12-17)
+
+### Features
+
+* **svelte5:** add a register() to the svelte5 entry of each package and document custom tag names ([7a2dd80](https://github.com/nativescript-community/ui-native-components/commit/7a2dd80021abeb3eaa9fa69893ab42c8fb0e5c17))
+
 ## [1.9.1](https://github.com/nativescript-community/ui-native-components/compare/v1.9.0...v1.9.1) (2026-12-16)
 
 **Note:** Version bump only for package @nativescript-community/ui-textfield

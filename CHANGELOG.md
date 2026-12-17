@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.10.0](https://github.com/nativescript-community/ui-native-components/compare/v1.9.1...v1.10.0) (2026-12-17)
+
+### Features
+
+* **svelte5:** add a `register()` per package and export the attribute types ([e1abdb8](https://github.com/nativescript-community/ui-native-components/commit/e1abdb869d82dbb25ce94d6aaeb8552b8d732f1e))
+* **svelte5:** add a register() to the svelte5 entry of each package and document custom tag names ([7a2dd80](https://github.com/nativescript-community/ui-native-components/commit/7a2dd80021abeb3eaa9fa69893ab42c8fb0e5c17))
+* **svelte5:** type the attributes of progress, slider, switch, checkbox, activityindicator, segmentedbar and bottomsheet ([835b05a](https://github.com/nativescript-community/ui-native-components/commit/835b05acb399af541cdd9052afeea83db3f4654f))
+* **svelte5:** type the attributes of the button, text, search, fab, card, surface, toolbar views ([bbf31f5](https://github.com/nativescript-community/ui-native-components/commit/bbf31f5cdd3c4bbce5bd2584ef886f76fdd10b41))
+* **svelte5:** type the attributes of the core, appbar and refreshlayout views ([6906d9b](https://github.com/nativescript-community/ui-native-components/commit/6906d9bbfab22040ae20346a06ace95606df4815))
+* **ui-bottomsheet:** android: grabberOverlaysContent and clipToShape, one grabber after a restart ([893cbd2](https://github.com/nativescript-community/ui-native-components/commit/893cbd277c43d11c98b9076c83797f6f557eed69))
+
 ## [1.9.1](https://github.com/nativescript-community/ui-native-components/compare/v1.9.0...v1.9.1) (2026-12-16)
 
 ### Features
