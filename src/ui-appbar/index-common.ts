@@ -59,6 +59,30 @@ export const glassProperty = new Property<AppBarItem, boolean>({ name: 'glass', 
 export const isEnabledProperty = new Property<AppBarItem, boolean>({ name: 'isEnabled', defaultValue: true, valueConverter: (v: any) => v !== false && v !== 'false', valueChanged: itemChanged });
 
 /**
+ * The attributes of an `<appBarItem>` (on top of the core `ActionItem` ones): the JSX typings of the svelte bindings are built
+ * from this interface, so a property is an element attribute when it is declared here. Merged into `AppBarItem` below.
+ */
+export interface AppBarItemProperties {
+    /** items of a menu shown when the action is tapped (iOS: the native menu of the bar button, Android: popup menu), or a function returning them when it opens */
+    menu: AppBarMenu;
+    /** iOS 26: tinted Liquid Glass button */
+    prominent: boolean;
+    /** iOS 26: `false` removes the Liquid Glass capsule behind the item (a logo, a view with its own background)
+     * @default true
+     */
+    glass: boolean;
+    /** a badge on the action: a number, a text, or `true` for a dot (iOS 26 and Android) */
+    badge: string | number | boolean;
+    /** @platform ios hide the item while the large title of the bar is collapsed (its small title needs the room) */
+    hideWhenTitleCollapsed: boolean;
+    /** `false` greys the action out and ignores the taps. Can change at runtime
+     * @default true
+     */
+    isEnabled: boolean;
+}
+export interface AppBarItem extends AppBarItemProperties {}
+
+/**
  * An action of the bar. In addition to the core `ActionItem` (text, icon, `actionView`, `android.position`...):
  * - `menu`: items of a menu shown when the action is tapped (iOS: native menu of the bar button, Android: popup menu), or a function returning them when it opens
  * - `prominent`: iOS 26 tinted Liquid Glass button
@@ -66,15 +90,6 @@ export const isEnabledProperty = new Property<AppBarItem, boolean>({ name: 'isEn
  * - `isEnabled`: `false` greys the action out and ignores the taps
  */
 export class AppBarItem extends ActionItem {
-    isEnabled: boolean;
-    menu: AppBarMenu;
-    prominent: boolean;
-    glass: boolean;
-    /** a badge on the action: a number, a text, or `true` for a dot. iOS 26 and Android */
-    badge: string | number | boolean;
-    /** iOS: hide the item while the large title of the bar is collapsed (its small title needs the room) */
-    hideWhenTitleCollapsed: boolean;
-
     // a view inside the item is its `actionView`: <appBarItem><uibutton .../></appBarItem>
     _addChildFromBuilder(name: string, value: any) {
         if (value instanceof View) {
@@ -134,6 +149,20 @@ export interface AppBarBottomItem {
     [key: string]: any;
 }
 
+/** the event of a tap on a bottom item (`bottomItemTap`) */
+export interface AppBarBottomItemTapEventData extends EventData {
+    item: AppBarBottomItem;
+}
+
+/**
+ * The attributes of an `<appPage>` (on top of the core `Page` ones): the JSX typings of the svelte bindings are built
+ * from this interface. Merged into the `AppPage` of `index.d.ts`.
+ */
+export interface AppPageProperties {
+    /** Android: the behavior used when the page `actionBar` is not an AppBar */
+    scrollBehavior: AppBarScrollBehavior;
+}
+
 /**
  * collapsible: a search icon in the bar that expands (Android SearchView action).
  * bar: Android Material 3 `SearchBar` under the title that opens a full screen `SearchView`.
@@ -166,18 +195,64 @@ export class AppBarSearchField extends ContentView {}
  */
 export class AppBarBottomView extends ContentView {}
 
+/**
+ * The attributes of an `<appBar>` (on top of the core `ActionBar` ones): the JSX typings of the svelte bindings are built
+ * from this interface, so a property is an element attribute when it is declared here. Merged into `AppBarBase` below.
+ */
+export interface AppBarProperties {
+    /** small (default), or medium / large: a title that collapses when the content scrolls (M3 collapsing bar / iOS large title) */
+    size: AppBarSize;
+    /** none (default), `lift` (elevation / separator only when content scrolls under the bar) or `hide` (leaves the screen when scrolling down) */
+    scrollBehavior: AppBarScrollBehavior;
+    /** iOS 26 and Android */
+    subtitle: string;
+    /** duration in ms of the cross dissolve (iOS) / fade (Android) of the title, the subtitle and the buttons when their text, color or font change while the bar is shown. 0 (default): immediate */
+    transitionDuration: number;
+    /** the font of the title (inline and large / expanded): wins over the css font of the bar */
+    titleFontFamily: string;
+    titleFontSize: number;
+    titleFontWeight: AppBarFontWeight;
+    /** the font of the subtitle */
+    subtitleFontFamily: string;
+    subtitleFontSize: number;
+    subtitleFontWeight: AppBarFontWeight;
+    /** spans, or a native rich text (`createNativeAttributedString`) used as is. Needs `@nativescript-community/text` for the full support */
+    formattedTitle: FormattedString | object;
+    /** the content goes under the bar: it is see through until the content scrolls (blur on iOS) */
+    translucent: boolean;
+    /** adds a search: iOS `UISearchController` under the title, Android a collapsible `SearchView` action */
+    searchable: boolean;
+    /** the placeholder of the search field */
+    searchHint: string;
+    /** Android search style: `collapsible` (default, a search icon in the bar), `bar` (Material 3 SearchBar under the title opening a full screen search, see `AppPage.searchContent`) or `inline` (the SearchBar turns into an editable field in place, your content is filtered from `searchChange`) */
+    searchMode: AppBarSearchMode;
+    /** iOS 26: where the search bar goes: `stacked` (under the title, default), `integrated` (a field / button in the bar), `integratedButton`, `integratedCentered`, `automatic`. Ignored before iOS 26 */
+    searchPlacement: AppBarSearchPlacement;
+    /** iOS: `leading` aligns the inline title of a small bar to the left. Android: ignored (always at the start) */
+    titleAlignment: AppBarTitleAlignment;
+    /** the scrolling view (collectionview, scrollview...) the bar follows. iOS: `setContentScrollView`. By default the first scrolling view found */
+    scrollTarget: View;
+    /** the `id` of the scrolling view the bar follows, used when `scrollTarget` is not set. Android: spares the search of the first scrolling view of the content, which is the default */
+    scrollTargetId: string;
+    /** actions of a bar at the bottom of the page: iOS the bottom toolbar (Liquid Glass on iOS 26), Android a Material `BottomAppBar` (`scrollBehavior="hide"` hides it on scroll too) */
+    bottomItems: AppBarBottomItem[];
+    /** Android: the look of the `bottomItems`, a Material 3 `floating` toolbar (default) or a full width `bottomAppBar` (badges are only shown by the bottomAppBar). iOS: ignored */
+    bottomBarStyle: AppBarBottomBarStyle;
+    /** Android: the color of the bottom bar container (floating toolbar or `BottomAppBar`), e.g. for a dark screen in a light theme.
+     * @default the theme surface color
+     */
+    bottomBarBackgroundColor: string | Color;
+    /** Android: the default color of the `bottomItems` (an item `color` wins).
+     * @default the color of the bar
+     */
+    bottomBarColor: string | Color;
+}
+export interface AppBarBase extends AppBarProperties {}
+
 export class AppBarBase extends ActionBar {
     static bottomItemTapEvent = 'bottomItemTap';
     /** raised when the title or the subtitle is tapped */
     static titleTapEvent = 'titleTap';
-    /** actions of a bar at the bottom of the page: iOS the bottom toolbar, Android a `BottomAppBar` */
-    bottomItems: AppBarBottomItem[];
-    /** Android: the look of the `bottomItems`, a `floating` toolbar (default) or a `bottomAppBar` (badges are only shown by the bottomAppBar) */
-    bottomBarStyle: AppBarBottomBarStyle;
-    /** Android: the color of the bottom bar container. Default: the theme */
-    bottomBarBackgroundColor: string | Color;
-    /** Android: the default color of the `bottomItems` (an item `color` wins). Default: the color of the bar */
-    bottomBarColor: string | Color;
 
     /** raised when the text of the search changes */
     static searchChangeEvent = 'searchChange';
@@ -185,11 +260,6 @@ export class AppBarBase extends ActionBar {
     static searchSubmitEvent = 'searchSubmit';
     /** raised when the search is closed / cancelled */
     static searchCancelEvent = 'searchCancel';
-    /** adds a search: iOS `UISearchController` under the title, Android a collapsible `SearchView` action */
-    searchable: boolean;
-    searchHint: string;
-    searchMode: AppBarSearchMode;
-    searchPlacement: AppBarSearchPlacement;
     /** the current text of the search (read only) */
     searchText = '';
 
@@ -258,27 +328,6 @@ export class AppBarBase extends ActionBar {
     focusSearch(): boolean {
         return false;
     }
-
-    size: AppBarSize;
-    scrollBehavior: AppBarScrollBehavior;
-    titleAlignment: AppBarTitleAlignment;
-    subtitle: string;
-    transitionDuration: number;
-    titleFontFamily: string;
-    titleFontSize: number;
-    titleFontWeight: AppBarFontWeight;
-    subtitleFontFamily: string;
-    subtitleFontSize: number;
-    subtitleFontWeight: AppBarFontWeight;
-    /** the title with spans (needs `@nativescript-community/text` for the full support) */
-    /** spans, or a native rich text (`createNativeAttributedString`) used as is */
-    formattedTitle: FormattedString | object;
-    /** the content goes under the bar, the bar is see through until the content scrolls */
-    translucent: boolean;
-    /** the scrolling view (collectionview, scrollview...) that drives the bar. By default the first one found */
-    scrollTarget: View;
-    /** same as `scrollTarget`, by `id` in the page: spares the search of the scrolling view */
-    scrollTargetId: string;
 
     /** the scrolling view the bar follows: `scrollTarget`, else the view of the page with the id `scrollTargetId` */
     getScrollTarget(): View {

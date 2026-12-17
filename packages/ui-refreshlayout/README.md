@@ -44,6 +44,7 @@
 * [Installation](#installation)
 * [Usage](#usage)
 * [API](#api)
+* [Svelte 5](#svelte-5)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
 	* [Build](#build)
@@ -97,6 +98,37 @@ The edges are **visual**: with `reverseLayout` the top of the screen shows the o
 | `refreshControl` | the `UIRefreshControl` (iOS) |
 
 Same API as the former `@nativescript-community/ui-pulltorefresh`.
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+One import registers `<uirefreshlayout>` (the plugin is only loaded when the tag is used) and types its attributes and events (`on:refresh`, `on:bottomRefresh`) for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-refreshlayout/svelte5';
+register();
+```
+
+For another tag name, register it and type it in any `.ts` file of the app (the types come with the `svelte5` import):
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { UIRefreshLayoutAttributes } from '@nativescript-community/ui-refreshlayout/svelte5';
+
+registerNativeViewElement('fancyrefresh', () => require('@nativescript-community/ui-refreshlayout').RefreshLayout);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            fancyrefresh: UIRefreshLayoutAttributes;
+        }
+    }
+}
+```
+
+Write the tag exactly as the key, in lowercase: registration ignores the case, svelte-check does not (a tag whose case differs from the key is not checked). Needs `@nativescript-community/svelte-native` 5 in the app.
 
 
 [](#demos-and-development)

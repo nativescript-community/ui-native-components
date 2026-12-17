@@ -36,5 +36,19 @@ installMixins(); // adds the Material only properties to every View: elevation, 
 | `/border-background` | `applyBorderBackground`: border and radius for controls whose core discards the background |
 | `/button-variant`, `/ios-button-configuration` | button variants and `UIButton.Configuration` helpers |
 
+## Svelte 5
+
+`installMixins()` adds `elevation`, `dynamicElevationOffset`, `rippleColor` and `rippleColorAlpha` to every view (Android only, ignored on iOS). One import types them as attributes of any element for svelte-check, with nothing to register (no tag, so no `register()`):
+
+```ts
+import '@nativescript-community/ui-core/svelte5';
+```
+
+```svelte
+<stackLayout elevation="4" rippleColor="#ffb82b" />
+```
+
+The attributes type is exported as `ViewMaterialAttributes`. Needs `@nativescript-community/svelte-native` 5 in the app.
+
 {{ load:../../tools/readme/demos-and-development.md }}
 {{ load:../../tools/readme/questions.md }}

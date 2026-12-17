@@ -49,6 +49,7 @@
 * [Bottom items](#bottom-items)
 * [Custom views (Android)](#custom-views-android)
 * [Overlay](#overlay)
+* [Svelte 5](#svelte-5)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
 	* [Build](#build)
@@ -89,7 +90,7 @@ The Android components use **Material 3**: see the [repository README](https://g
 </appPage>
 ```
 
-Register the svelte elements once (`registerElement` of svelte-native): `import { register } from '@nativescript-community/ui-appbar/svelte'; register();`.
+Svelte 4: register the svelte elements once (`registerElement` of svelte-native): `import { register } from '@nativescript-community/ui-appbar/svelte'; register();`. Svelte 5: see [Svelte 5](#svelte-5).
 
 
 [](#api)
@@ -201,6 +202,37 @@ On iOS the overlay is laid out over the content, inside the safe area; its empty
   </appPageOverlay>
 </appPage>
 ```
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+One import registers `<appPage>`, `<appBar>`, `<appBarItem>`, `<appBarSearchField>`, `<appBarBottomView>`, `<appPageSearchContent>`, `<appPageOverlay>` and `<navigationButton>` and types their attributes and events (`on:searchChange`, `on:searchSubmit`, `on:searchCancel`, `on:titleTap`, `on:bottomItemTap`) for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-appbar/svelte5';
+register();
+```
+
+`<appPage>` and `<appBar>` are registered with their own element classes (`navigate` needs a `PageElement`, the bar handles `actionItems`): keep these two names. The other tags can be registered under another name, in any `.ts` file of the app (the types come with the `svelte5` import):
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { AppBarItemAttributes } from '@nativescript-community/ui-appbar/svelte5';
+
+registerNativeViewElement('fancyitem', () => require('@nativescript-community/ui-appbar').AppBarItem, 'actionItems');
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            fancyitem: AppBarItemAttributes;
+        }
+    }
+}
+```
+
+Write a custom tag exactly as the key, in lowercase: registration ignores the case, svelte-check does not (a tag whose case differs from the key is not checked; the default tags are typed under the camelCase names above, `<appbar>` is registered but not checked). Needs `@nativescript-community/svelte-native` 5 in the app.
 
 
 [](#demos-and-development)

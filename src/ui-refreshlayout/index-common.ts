@@ -1,6 +1,34 @@
 import { CSSType, Color, ContentView, CssProperty, Property, Style, booleanConverter } from '@nativescript/core';
 
 /**
+ * The attributes of a `<uirefreshlayout>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `RefreshLayoutBase` below.
+ */
+export interface RefreshLayoutProperties {
+    /**
+     * the top refresh is running. Set it to false when the work is done
+     */
+    refreshing: boolean;
+    /**
+     * the bottom refresh is running. Set it to false when the work is done
+     */
+    bottomRefreshing: boolean;
+    /**
+     * the pull from the top triggers a refresh. Default: true
+     */
+    topEnabled: boolean;
+    /**
+     * the pull from the bottom triggers a bottomRefresh. Default: false
+     */
+    bottomEnabled: boolean;
+    /** color of the spinner */
+    indicatorColor: Color;
+    /** background color of the spinner */
+    indicatorFillColor: Color;
+}
+export interface RefreshLayoutBase extends RefreshLayoutProperties {}
+
+/**
  * A layout with the pull to refresh pattern for its content (a CollectionView, ListView, ScrollView, WebView...).
  * The edges are visual: `top` is the top of the screen, also for a CollectionView with `reverseLayout` (chat).
  * Same API as `@nativescript-community/ui-refreshlayout`: `refreshing`, the `refresh` event, `indicatorColor`, `indicatorFillColor`.
@@ -9,23 +37,6 @@ import { CSSType, Color, ContentView, CssProperty, Property, Style, booleanConve
 export abstract class RefreshLayoutBase extends ContentView {
     public static refreshEvent = 'refresh';
     public static bottomRefreshEvent = 'bottomRefresh';
-
-    /**
-     * the top refresh is running. Set it to false when the work is done
-     */
-    public refreshing: boolean;
-    /**
-     * the bottom refresh is running. Set it to false when the work is done
-     */
-    public bottomRefreshing: boolean;
-    /**
-     * the pull from the top triggers a refresh. Default: true
-     */
-    public topEnabled: boolean;
-    /**
-     * the pull from the bottom triggers a bottomRefresh. Default: false
-     */
-    public bottomEnabled: boolean;
 
     get indicatorColor(): Color {
         return (this.style as any).indicatorColor;
