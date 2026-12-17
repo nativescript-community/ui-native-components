@@ -74,8 +74,41 @@ export const selectedTabIndexProperty = new CoercibleProperty<BottomNavigationBa
     valueConverter: (v) => parseInt(v, 10)
 });
 
+/**
+ * The attributes of a `<uibottomnavigationbar>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `BottomNavigationBarBase` below.
+ */
+export interface BottomNavigationBarProperties {
+    /** the index of the selected tab */
+    selectedTabIndex: number;
+    /**
+     * when the titles of the tabs are visible
+     * @default TitleVisibility.always
+     */
+    titleVisibility: TitleVisibility;
+    /**
+     * the badge of a tab is removed when the tab is pressed
+     * @default true
+     */
+    autoClearBadge: boolean;
+    /** the scrolling view (collectionview, scrollview...): the bar slides out when the content scrolls down and comes back when it scrolls up */
+    hideOnScroll: View;
+    /** color of the selected tab */
+    activeColor: Color;
+    /** color of the unselected tabs */
+    inactiveColor: Color;
+    /** color of the badges */
+    badgeColor: Color;
+    /** color of the text of the badges */
+    badgeTextColor: Color;
+}
+export interface BottomNavigationBarBase extends BottomNavigationBarProperties {}
+
 @CSSType('BottomNavigationBar')
 export abstract class BottomNavigationBarBase extends View {
+    // TS 5.7 infers a symbol index signature from the `[property.setNative]` methods and the ones of the platform classes are not compatible with it (same as `TabStrip` in ui-core-tabs)
+    [key: symbol]: (...args: any[]) => any | void;
+
     static tabPressedEvent = 'tabPressed';
     static tabSelectedEvent = 'tabSelected';
     static tabReselectedEvent = 'tabReselected';
@@ -85,11 +118,7 @@ export abstract class BottomNavigationBarBase extends View {
     @cssProperty badgeColor: Color;
     @cssProperty badgeTextColor: Color;
 
-    selectedTabIndex: number;
     titleVisibility: TitleVisibility = TitleVisibility.always;
-    autoClearBadge: boolean;
-    /** the scrolling view (collectionview, scrollview...): the bar slides out when the content scrolls down and comes back when it scrolls up */
-    hideOnScroll: View;
     private _stopObservingScroll: () => void;
     private _hidden = false;
 
@@ -265,17 +294,30 @@ selectedTabIndexProperty.register(BottomNavigationBarBase);
 
 // Bottom Navigation Tab
 
-interface BottomNavigationTabProps {
+/**
+ * The attributes of a `<uibottomnavigationtab>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `BottomNavigationTabBase` below.
+ */
+export interface BottomNavigationTabProperties {
     title: string;
+    /** a resource, a file, `font://` or `sys://` (iOS) */
     icon: string | ImageSource;
-    isSelectable?: boolean;
+    /**
+     * the tab can be selected, else it only raises `tabPressed`
+     * @default true
+     */
+    isSelectable: boolean;
+    /** color of the tab when it is selected */
+    activeColor: Color;
+    /** color of the tab when it is not selected */
+    inactiveColor: Color;
 }
+export interface BottomNavigationTabBase extends BottomNavigationTabProperties {}
 
 @CSSType('BottomNavigationTab')
-export abstract class BottomNavigationTabBase extends View implements BottomNavigationTabProps {
+export abstract class BottomNavigationTabBase extends View {
     @cssProperty title: string;
     @cssProperty icon: string | ImageSource;
-    isSelectable?: boolean;
 
     @cssProperty activeColor: Color;
     @cssProperty inactiveColor: Color;

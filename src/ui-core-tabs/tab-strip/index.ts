@@ -2,7 +2,7 @@
  * @module @nativescript-community/ui-core-tabs/tab-strip
  */
 import { rippleColorAlphaProperty, rippleColorProperty } from '@nativescript-community/ui-core/cssproperties';
-import { AddArrayFromBuilder, AddChildFromBuilder, CSSType, Color, CssProperty, Property, Style, View, ViewBase, booleanConverter } from '@nativescript/core';
+import { AddArrayFromBuilder, AddChildFromBuilder, CSSType, Color, CssProperty, EventData, Property, Style, View, ViewBase, booleanConverter } from '@nativescript/core';
 import { backgroundColorProperty, backgroundInternalProperty, colorProperty, fontInternalProperty } from '@nativescript/core/ui/styling/style-properties';
 import { textTransformProperty } from '@nativescript/core/ui/text-base';
 import { TabNavigationBase } from '../tab-navigation-base';
@@ -31,23 +31,49 @@ export const unSelectedItemColorProperty = new CssProperty<Style, Color>({
     valueConverter: (v) => new Color(v)
 });
 
+/**
+ * The data of the `itemTap` event of a `TabStrip`: a tab item was tapped.
+ */
+export interface TabStripItemTapEventData extends EventData {
+    /** the index of the tapped item */
+    index: number;
+}
+
+/**
+ * The attributes of a `<uitabstrip>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `TabStrip` below.
+ */
+export interface TabStripProperties {
+    /** the tab items */
+    items: TabStripItem[];
+    /**
+     * the icons have a fixed size
+     * @default true
+     */
+    isIconSizeFixed: boolean;
+    /**
+     * iOS: how the icons are rendered
+     * @default 'automatic'
+     */
+    iosIconRenderingMode: 'automatic' | 'alwaysOriginal' | 'alwaysTemplate';
+    /**
+     * defines the highlight color of the TabStrip item
+     * can be defined through css `highlight-color`
+     */
+    highlightColor: Color;
+    /** color of the selected item, can be defined through css `selected-item-color` */
+    selectedItemColor: Color;
+    /** color of the unselected items, can be defined through css `un-selected-item-color` */
+    unSelectedItemColor: Color;
+}
+export interface TabStrip extends TabStripProperties {}
+
 @CSSType('TabStrip')
 export class TabStrip extends View implements TabStripDefinition, AddChildFromBuilder, AddArrayFromBuilder {
     //TODO: remove as it needs to be added after TS 5.7 change https://github.com/microsoft/TypeScript/pull/59860
     [key: symbol]: (...args: any[]) => any | void;
     
     public static itemTapEvent = 'itemTap';
-    public items: TabStripItem[];
-    public isIconSizeFixed: boolean;
-    public iosIconRenderingMode: 'automatic' | 'alwaysOriginal' | 'alwaysTemplate';
-
-    /**
-     * defines the highlight color of the TabStrip item
-     * can be defined through css `highlight-color`
-     */
-    public highlightColor: Color;
-    public selectedItemColor: Color;
-    public unSelectedItemColor: Color;
 
     /** @hidden */
     _hasImage: boolean;

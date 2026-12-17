@@ -3,10 +3,10 @@
  * @module @nativescript-community/ui-bottomnavigationbar
  */
 
-import { Color, EventData, ImageSource, View } from '@nativescript/core';
-import { BottomNavigationBarBase, BottomNavigationTabBase, TabPressedEventData, TabReselectedEventData, TabSelectedEventData, TitleVisibility } from './index-common';
+import { Color, EventData, ImageSource } from '@nativescript/core';
+import { BottomNavigationBarBase, BottomNavigationBarProperties, BottomNavigationTabBase, BottomNavigationTabProperties, TabPressedEventData, TabReselectedEventData, TabSelectedEventData, TitleVisibility } from './index-common';
 
-export { TabPressedEventData, TabReselectedEventData, TabSelectedEventData, TitleVisibility };
+export { BottomNavigationBarProperties, BottomNavigationTabProperties, TabPressedEventData, TabReselectedEventData, TabSelectedEventData, TitleVisibility };
 
 export declare class BottomNavigationBar extends BottomNavigationBarBase {
     static tabPressedEvent: string;
@@ -16,14 +16,7 @@ export declare class BottomNavigationBar extends BottomNavigationBarBase {
     readonly android: any;
     //@ts-ignore
     readonly items: BottomNavigationTab[];
-    selectedTabIndex: number;
-    /** the scrolling view (collectionview, scrollview...): the bar slides out when the content scrolls down and comes back when it scrolls up */
-    hideOnScroll: View;
-    titleVisibility: TitleVisibility;
-    activeColor: Color;
-    inactiveColor: Color;
     backgroundColor: Color;
-    autoClearBadge: Boolean;
     selectTab(index: number): void;
     showBadge(index: number, value?: number): void;
     removeBadge(index: number): void;
@@ -41,9 +34,7 @@ export declare class BottomNavigationBar extends BottomNavigationBarBase {
 }
 
 export declare class BottomNavigationTab extends BottomNavigationTabBase {
-    title: string;
     icon: ImageSource;
-    isSelectable: boolean;
     getNativeIcon(): any;
     showBadge(value?: number): void;
     removeBadge(): void;

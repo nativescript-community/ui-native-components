@@ -19,6 +19,8 @@
         "../../src/references.d.ts"
     ],
     "exclude": [
+        "../../src/ui-core-tabs/svelte5/**/*",
         "../../src/ui-core-tabs/angular/**"
-    ]
+    ],
+    "references": [{ "path": "./tsconfig.svelte5.json" }]
 }

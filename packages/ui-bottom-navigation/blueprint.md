@@ -71,5 +71,39 @@ The tab bar of iOS 26 minimizes on scroll, can host an accessory and a search ta
 
 In svelte-native register `uibottomaccessory` and `uibottomsearchcontent` (`BottomAccessory` and `BottomSearchContent` are exported by the package).
 
+## Svelte 5
+
+One import registers `<uibottomnavigation>`, `<uibottomaccessory>` and `<uibottomsearchcontent>` (an element is only loaded when its tag is used) and types their attributes for svelte-check. The `<uitabstrip>`, `<uitabstripitem>` and `<uitabcontentitem>` children come from `@nativescript-community/ui-core-tabs` and are registered the same way:
+
+```ts
+import { register } from '@nativescript-community/ui-bottom-navigation/svelte5';
+import { register as registerTabElements } from '@nativescript-community/ui-core-tabs/svelte5';
+register();
+registerTabElements();
+```
+
+Events: `onselectedIndexChanged`, `onsearch` and `onsearchSubmit` (Svelte 5 form), also as `on:selectedIndexChanged`...
+
+For another tag name, register it and type it in any `.ts` file of the app (the types come with the `svelte5` import):
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { UIBottomNavigationAttributes } from '@nativescript-community/ui-bottom-navigation/svelte5';
+
+registerNativeViewElement('mainnav', () => require('@nativescript-community/ui-bottom-navigation').BottomNavigation);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            mainnav: UIBottomNavigationAttributes;
+        }
+    }
+}
+```
+
+`UIBottomAccessoryAttributes` and `UIBottomSearchContentAttributes` type the other two.
+
+Write the tag exactly as the key, in lowercase: registration ignores the case, svelte-check does not (a tag whose case differs from the key is not checked). Needs `@nativescript-community/svelte-native` 5 in the app.
+
 {{ load:../../tools/readme/demos-and-development.md }}
 {{ load:../../tools/readme/questions.md }}

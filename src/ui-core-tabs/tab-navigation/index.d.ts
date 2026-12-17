@@ -8,48 +8,13 @@ import { TabNavigationBase } from '../tab-navigation-base';
 import { TabContentItem } from '../tab-navigation-base/tab-content-item';
 import { TabStrip } from '../tab-navigation-base/tab-strip';
 import { TabStripItem } from '../tab-navigation-base/tab-strip-item';
-import { TabsPosition } from './index-common';
+import { TabNavigationProperties } from './index-common';
 export { TabContentItem, TabStrip, TabStripItem };
 /**
  * Represents a swipeable tabs view.
  */
+export interface TabNavigation<T = any> extends TabNavigationProperties {}
 export abstract class TabNavigation<T = any> extends TabNavigationBase {
-    /**
-     * Gets or sets the items of the Tabs.
-     */
-    items: TabContentItem[];
-
-    /**
-     * Gets or sets the tab strip of the Tabs.
-     */
-    tabStrip: TabStrip;
-
-    /**
-     *
-     * Gets or sets the selectedIndex of the Tabs.
-     */
-    selectedIndex: number;
-
-    /**
-     * Gets or sets the swipe enabled state of the Tabs.
-     */
-    swipeEnabled: boolean;
-
-    /**
-     * Gets or sets the number of offscreen preloaded tabs of the Tabs.
-     */
-    offscreenTabLimit: number;
-
-    /**
-     * Gets or sets the position state of the Tabs.
-     */
-    tabsPosition: TabsPosition;
-
-    /**
-     * Allow custom positioning of Tabs within another view
-     */
-    public iosCustomPositioning?: boolean;
-
     /**
      * Gets the native [android widget](http://developer.android.com/reference/android/support/v4/view/ViewPager.html) that represents the user interface for this component. Valid only when running on Android OS.
      */

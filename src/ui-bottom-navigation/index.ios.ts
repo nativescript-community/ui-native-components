@@ -1,6 +1,7 @@
 // Types
 import { BottomAccessory } from './bottom-accessory';
 import { BottomSearchContent } from './search-content';
+import { BottomNavigationProperties, MinimizeBehavior } from './index-common';
 import { TabContentItem } from '@nativescript-community/ui-core-tabs/tab-content-item';
 import { TabNavigationBase, getIconSpecSize, itemsProperty, selectedIndexProperty, tabStripProperty } from '@nativescript-community/ui-core-tabs/tab-navigation-base';
 import { TabsPosition } from '@nativescript-community/ui-core-tabs/tab-navigation/index-common';
@@ -321,10 +322,7 @@ export const iosCustomPositioningProperty = new Property<BottomNavigation, boole
 
 export { BottomAccessory, BottomSearchContent };
 
-/**
- * iOS 26: how the tab bar minimizes when the content is scrolled. `automatic` is the system choice.
- */
-export type MinimizeBehavior = 'automatic' | 'never' | 'onScrollDown' | 'onScrollUp';
+export { MinimizeBehavior };
 const MINIMIZE_BEHAVIORS: { [key in MinimizeBehavior]: number } = { automatic: 0, never: 1, onScrollDown: 2, onScrollUp: 3 };
 
 export const minimizeBehaviorProperty = new Property<BottomNavigation, MinimizeBehavior>({ name: 'minimizeBehavior', defaultValue: 'automatic' });
@@ -355,21 +353,10 @@ export const accessoryProperty = new Property<BottomNavigation, BottomAccessory>
     }
 });
 
+export interface BottomNavigation extends BottomNavigationProperties {}
+
 @CSSType('BottomNavigation')
 export class BottomNavigation extends TabNavigationBase {
-    /** iOS 26: how the tab bar minimizes on scroll (the content must scroll: a ScrollView, a ListView, a CollectionView...) */
-    public minimizeBehavior: MinimizeBehavior;
-    /** iOS 26: a view above the tab bar, inline with it when the bar is minimized. Ignored on older iOS versions */
-    public accessory: BottomAccessory;
-    /**
-     * iOS 18+: adds a search tab at the end of the tab bar: the search field is integrated in the bar (a separate glass button on iOS 26)
-     * and the tab shows `searchContent` (the results). Events: `search` (text changed) and `searchSubmit`.
-     */
-    public searchTab: boolean;
-    /** placeholder of the search field */
-    public searchHint: string;
-    /** the view shown by the search tab: the results of the search */
-    public searchContent: View;
     private mSearchHandler: SearchHandlerImpl;
     private mSearchController: UISearchController;
     private mSearchTab: any;
@@ -381,13 +368,11 @@ export class BottomNavigation extends TabNavigationBase {
 
     tabsPosition = TabsPosition.Bottom;
     public viewController: MDTabBarControllerImpl;
-    public items: TabContentItem[];
     private mDelegate: BNTabBarControllerDelegateImpl;
     private mMoreNavigationControllerDelegate: BNNavigationControllerDelegateImpl;
     private mIconsCache = {};
     private mSelectedItemColor: Color;
     private mUnSelectedItemColor: Color;
-    public iosCustomPositioning: boolean;
 
     constructor() {
         super();

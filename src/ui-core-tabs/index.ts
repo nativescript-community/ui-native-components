@@ -4,5 +4,5 @@
  */
 export * from './tab-navigation-base';
 export { TabContentItem } from './tab-content-item';
-export { TabStrip } from './tab-strip';
-export { TabStripItem } from './tab-strip-item';
+export { TabStrip, TabStripItemTapEventData, TabStripProperties } from './tab-strip';
+export { TabStripItem, TabStripItemProperties } from './tab-strip-item';

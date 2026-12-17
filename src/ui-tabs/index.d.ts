@@ -8,47 +8,13 @@ import { TabNavigationBase } from '@nativescript-community/ui-core-tabs/tab-navi
 import { TabContentItem } from '@nativescript-community/ui-core-tabs/tab-content-item';
 import { TabStrip } from '@nativescript-community/ui-core-tabs/tab-strip';
 import { TabStripItem } from '@nativescript-community/ui-core-tabs/tab-strip-item';
-export { TabContentItem, TabStrip, TabStripItem };
+import { TabNavigationProperties } from '@nativescript-community/ui-core-tabs/tab-navigation/index-common';
+export { TabContentItem, TabNavigationProperties, TabStrip, TabStripItem };
 /**
  * Represents a swipeable tabs view.
  */
+export interface Tabs extends TabNavigationProperties {}
 export class Tabs extends TabNavigationBase {
-    /**
-     * Gets or sets the items of the Tabs.
-     */
-    items: TabContentItem[];
-
-    /**
-     * Gets or sets the tab strip of the Tabs.
-     */
-    tabStrip: TabStrip;
-
-    /**
-     *
-     * Gets or sets the selectedIndex of the Tabs.
-     */
-    selectedIndex: number;
-
-    /**
-     * Gets or sets the swipe enabled state of the Tabs.
-     */
-    swipeEnabled: boolean;
-
-    /**
-     * Gets or sets the number of offscreen preloaded tabs of the Tabs.
-     */
-    offscreenTabLimit: number;
-
-    /**
-     * Gets or sets the position state of the Tabs.
-     */
-    tabsPosition: 'top' | 'bottom';
-
-    /**
-     * Allow custom positioning of Tabs within another view
-     */
-    public iosCustomPositioning?: boolean;
-
     /**
      * Gets or set the MDCTabBarAlignment of the tab bar icons in iOS. Defaults to "justified"
      * Valid values are:
