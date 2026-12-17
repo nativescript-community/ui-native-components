@@ -7,15 +7,9 @@
  * @module @nativescript-community/ui-surface
  */
 
-import { Color, GridLayout } from '@nativescript/core';
-import { SurfaceVariant } from './index-common';
-export { SurfaceVariant };
+import { GridLayout } from '@nativescript/core';
+import { SurfaceProperties, SurfaceVariant } from './index-common';
+export { SurfaceProperties, SurfaceVariant };
 
-export class Surface extends GridLayout {
-    /** `regular` (default) or `clear` */
-    variant: SurfaceVariant;
-    /** iOS: the glass reacts to touches */
-    interactive: boolean;
-    /** iOS: tint of the glass */
-    tint: Color;
-}
+export interface Surface extends SurfaceProperties {}
+export class Surface extends GridLayout {}

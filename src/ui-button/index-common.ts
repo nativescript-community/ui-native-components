@@ -5,39 +5,57 @@ import { VerticalTextAlignment } from '@nativescript-community/text';
 import { ButtonRole, ButtonVariant, IOSButtonVariant, MaterialButtonVariant, toIOSVariant, toMaterialVariant } from '@nativescript-community/ui-core/button-variant';
 export { ButtonRole, ButtonVariant, IOSButtonVariant, MaterialButtonVariant, toIOSVariant, toMaterialVariant };
 
-@CSSType('Button')
-export abstract class ButtonBase extends Button {
+/**
+ * The attributes of a `<uibutton>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `ButtonBase` below.
+ */
+export interface ButtonProperties {
     /**
      * Gets or sets the variant of the button. Read once when the native view is created.
      * Material names (`contained`, `flat`, `text`, `outline`) work on every platform, iOS names (`prominentGlass`, `glass`, `tinted`...) too.
+     * @default 'contained'
      */
-    public variant: ButtonVariant = 'contained';
+    variant: ButtonVariant;
 
     /**
      * Gets or sets the semantic role of the button.
      */
-    public role: ButtonRole;
+    role: ButtonRole;
 
     /**
      * Shows an activity indicator in the button while a long action runs.
      * iOS only (UIButton.Configuration `showsActivityIndicator`), no-op on Android.
      */
-    public busy: boolean;
+    busy: boolean;
 
     /**
      * Gets or sets the {@link VerticalTextAlignment|vertical text alignment} of the button.
      */
-    @cssProperty verticalTextAlignment: VerticalTextAlignment;
+    verticalTextAlignment: VerticalTextAlignment;
 
     /**
      * Gets or sets the icon imageSource of the button.
      */
-    public imageSource: ImageSource;
+    imageSource: ImageSource;
 
     /**
      * Gets or sets the icon src of the button.
      */
-    public src: string | ImageSource;
+    src: string | ImageSource;
+
+    /**
+     * Gets or sets the shape of the button: the key of a shape created with `themer.createShape`.
+     * @platform android
+     */
+    shape: string;
+}
+export interface ButtonBase extends ButtonProperties {}
+
+@CSSType('Button')
+export abstract class ButtonBase extends Button {
+    public variant: ButtonVariant = 'contained';
+
+    @cssProperty verticalTextAlignment: VerticalTextAlignment;
 
     public isLoading: boolean;
     /**

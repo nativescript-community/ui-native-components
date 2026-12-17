@@ -30,6 +30,35 @@ export const shrinkOnScrollProperty = new Property<FloatingActionButtonBase, Vie
     valueChanged: (target, oldValue, newValue) => target.observeShrinkScroll(newValue)
 });
 
+/**
+ * The attributes of a `<uifloatingactionbutton>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `FloatingActionButtonBase` below.
+ */
+export interface FloatingActionButtonProperties {
+    color: Color;
+    /**
+     * Gets or sets the variant of the button. Read once when the native view is created.
+     * Defaults to a prominent button: `prominentGlass` (Liquid Glass) on iOS 26+, filled before.
+     * Ignored on Android (Material ExtendedFloatingActionButton).
+     * @default 'prominentGlass'
+     */
+    variant: ButtonVariant;
+    size: 'mini' | 'auto' | 'normal';
+    expanded: boolean;
+    /** the scrolling view (collectionview, scrollview...): the button hides when the content scrolls down and shows when it scrolls up */
+    hideOnScroll: View;
+    /** the scrolling view: an extended button collapses to its icon when the content scrolls down and extends when it scrolls up or reaches the top */
+    shrinkOnScroll: View;
+    imageSource: ImageSource;
+    src: string | ImageSource;
+    /**
+     * Gets or sets the shape of the button: the key of a shape created with `themer.createShape`.
+     * @platform android
+     */
+    shape: string;
+}
+export interface FloatingActionButtonBase extends FloatingActionButtonProperties {}
+
 @CSSType('FloatingActionButton')
 export abstract class FloatingActionButtonBase extends Button {
     constructor() {
@@ -40,22 +69,12 @@ export abstract class FloatingActionButtonBase extends Button {
         this.style['css:margin-top'] = 11;
         this.style['css:margin-bottom'] = 16;
     }
+    // the decorator needs the declaration: the type is the one of `FloatingActionButtonProperties`
     @cssProperty color: Color;
 
-    /**
-     * Gets or sets the variant of the button. Read once when the native view is created.
-     * Defaults to a prominent button: `prominentGlass` (Liquid Glass) on iOS 26+, filled before.
-     * Ignored on Android (Material ExtendedFloatingActionButton).
-     */
     public variant: ButtonVariant = 'prominentGlass';
     public fabSize: string;
     public fabCustomSize: number;
-    public size: 'mini' | 'auto' | 'normal';
-    public expanded: boolean;
-    /** the scrolling view (collectionview, scrollview...): the button hides when the content scrolls down and shows when it scrolls up */
-    public hideOnScroll: View;
-    /** the scrolling view: an extended button collapses to its icon when the content scrolls down and extends when it scrolls up or reaches the top */
-    public shrinkOnScroll: View;
     private _stopObservingScroll: () => void;
     private _stopObservingShrinkScroll: () => void;
 
@@ -78,8 +97,6 @@ export abstract class FloatingActionButtonBase extends Button {
     }
 
 
-    public imageSource: ImageSource;
-    public src: string | ImageSource;
     public isLoading: boolean;
     /**
      * @internal //copied from image common

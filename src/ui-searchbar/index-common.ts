@@ -7,24 +7,32 @@ import { createNativeFormattedText } from '@nativescript-community/ui-core/forma
  */
 export type SearchBarVariant = 'filled' | 'outline' | 'prominent' | 'minimal';
 
-@CSSType('SearchBar')
-export abstract class SearchBarCommon extends CoreSearchBar {
+/**
+ * The attributes of a `<uisearchbar>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `SearchBarCommon` below.
+ */
+export interface SearchBarProperties {
     /**
-     * Android: Material 3 search bar, a filled or outlined pill. iOS: the prominent (glass) or minimal UISearchBar. Default: filled
+     * Android: Material 3 search bar, a filled or outlined pill. iOS: the prominent (glass) or minimal UISearchBar.
+     * @default 'filled'
      */
-    public variant: SearchBarVariant;
+    variant: SearchBarVariant;
 
     /**
      * Rich text (spans) of the hint, it wins over `hint`.
      * `@nativescript-community/text` is used when it is installed (optional).
      */
-    public formattedHint: FormattedString;
+    formattedHint: FormattedString;
 
     /**
      * Rich text (spans) of the content. It is replaced by the plain text when the user edits it.
      */
-    public formattedText: FormattedString;
+    formattedText: FormattedString;
+}
+export interface SearchBarCommon extends SearchBarProperties {}
 
+@CSSType('SearchBar')
+export abstract class SearchBarCommon extends CoreSearchBar {
     /**
      * Native rich text (SpannableString on Android, NSAttributedString on iOS) of a FormattedString
      * @internal

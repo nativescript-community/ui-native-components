@@ -6,6 +6,19 @@ import { Color, Property } from '@nativescript/core';
 export type SurfaceVariant = 'regular' | 'clear';
 
 /**
+ * The attributes of a `<uisurface>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into the `Surface` of each platform.
+ */
+export interface SurfaceProperties {
+    /** `regular` (default) or `clear` */
+    variant: SurfaceVariant;
+    /** iOS: the glass reacts to touches. Android: ignored */
+    interactive: boolean;
+    /** iOS: tint of the glass. Android: ignored (use `background-color`) */
+    tint: Color;
+}
+
+/**
  * `Surface` is a layout (a GridLayout) for floating controls: toolbars, groups of action buttons, overlays on content.
  * The properties are declared per platform: iOS extends the core `LiquidGlass` layout, Android the core `GridLayout`.
  */

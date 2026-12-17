@@ -5,10 +5,12 @@
  * @module @nativescript-community/ui-textfield
  */
 
-import { Color, FormattedString, TextField as NTextField } from '@nativescript/core';
-import { VerticalTextAlignment } from '@nativescript-community/text';
+import { TextField as NTextField } from '@nativescript/core';
+import { TextFieldPluginProperties } from './index-common';
+export { TextFieldPluginProperties };
 
 export type TextFieldProperties = Partial<Pick<TextField, keyof TextField>>;
+export interface TextField extends TextFieldPluginProperties {}
 export class TextField extends NTextField {
     /*
      * nativeView
@@ -19,28 +21,6 @@ export class TextField extends NTextField {
 
     secureWithoutAutofill: boolean;
     closeOnReturn: boolean;
-
-    helper: string;
-    helperColor: Color;
-    counterMaxLength: number;
-    errorColor: Color;
-    floating: boolean;
-    placeholderColor: Color;
-    variant: string;
-    error: string;
-    strokeColor: Color;
-    strokeInactiveColor: Color;
-    strokeDisabledColor: Color;
-    floatingColor: Color;
-    floatingInactiveColor: Color;
-    buttonColor: Color;
-    digits: string;
-    verticalTextAlignment: VerticalTextAlignment;
-    /**
-     * Rich text (spans) of the hint, it wins over `hint`. `@nativescript-community/text` is used when installed (optional).
-     * Android: the floating label only draws plain text, the spans show with `floating="false"`.
-     */
-    formattedHint: FormattedString;
 
     focus();
     blur();

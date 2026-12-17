@@ -1,5 +1,5 @@
 import { Background, Color, GridLayout, Utils, backgroundColorProperty, backgroundInternalProperty } from '@nativescript/core';
-import { SurfaceVariant, interactiveProperty, tintProperty, variantProperty } from './index-common';
+import { SurfaceProperties, SurfaceVariant, interactiveProperty, tintProperty, variantProperty } from './index-common';
 export * from './index-common';
 
 const ELEVATION_DP = 6;
@@ -14,11 +14,8 @@ function themeColor(context: android.content.Context, attrName: string, fallback
 /**
  * Android: a Material 3 surface: the surface container color, a capsule shape and the elevation of the floating toolbars.
  */
+export interface Surface extends SurfaceProperties {}
 export class Surface extends GridLayout {
-    variant: SurfaceVariant;
-    interactive: boolean;
-    tint: Color;
-
     private mUserColor: Color;
     private mUserBackground: Background;
 
