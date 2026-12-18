@@ -36,6 +36,7 @@ The Android components use **Material 3**: see the [repository README](https://g
 |---|---|
 | `selectedTabIndex`, events `tabSelected`, `tabReselected`, `tabPressed` | selection |
 | `titleVisibility` | `always`, `selected`, `never` |
+| `compact` | iOS: the bar fills its slot and its items share it (Android: always) |
 | `activeColor`, `inactiveColor`, `badgeColor`, `badgeTextColor` | colors |
 | `showBadge(index, value)`, `removeBadge(index)` | badges |
 
