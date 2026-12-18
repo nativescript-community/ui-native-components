@@ -1,5 +1,5 @@
 import { applyMixins } from '@nativescript-community/ui-core';
-import { AndroidActivityBackPressedEventData, Application, Utils, View, fromObject } from '@nativescript/core';
+import { AndroidActivityBackPressedEventData, Application, Color, Utils, View, fromObject } from '@nativescript/core';
 import { BottomSheetDetent, BottomSheetOptions, StateBottomSheet, ViewWithBottomSheetBase } from './index-common';
 
 export { ViewWithBottomSheetBase } from './index-common';
@@ -88,6 +88,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     _undimmedIndex: number;
     _bottomSheetWindow: android.view.Window;
     _onDetentChange: (index: number) => void;
+    _previousNavigationBarColor: number;
 
     /**
      * State of the behavior for the index of a detent: 1 detent = expanded, 2 = collapsed/expanded, 3 = collapsed/half expanded/expanded
@@ -395,6 +396,14 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                     androidx.core.view.WindowCompat.setDecorFitsSystemWindows(fragment.getDialog().getWindow(), false);
                 }
 
+                const navigationBarColor = bottomSheetOptions.options?.navigationBarColor;
+                if (navigationBarColor !== undefined && owner._previousNavigationBarColor === undefined) {
+                    // the fragment starts again when the app comes back: the first color is the one to restore
+                    const activityWindow = fragment.getActivity().getWindow();
+                    owner._previousNavigationBarColor = activityWindow.getNavigationBarColor();
+                    activityWindow.setNavigationBarColor((navigationBarColor instanceof Color ? navigationBarColor : new Color(navigationBarColor)).android);
+                }
+
                 const behavior = com.google.android.material.bottomsheet.BottomSheetBehavior.from(view);
                 // prevent hiding the bottom sheet by
                 const dismissOnDraggingDownSheet = bottomSheetOptions.options?.dismissOnDraggingDownSheet !== false;
@@ -505,6 +514,10 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                 const owner = that?.get();
                 if (owner) {
                     owner._bottomSheetCloseIgnore = true;
+                    if (owner._previousNavigationBarColor !== undefined) {
+                        fragment.getActivity()?.getWindow().setNavigationBarColor(owner._previousNavigationBarColor);
+                        owner._previousNavigationBarColor = undefined;
+                    }
                 }
                 bottomSheetOptions.dismissCallback();
             },

@@ -1,4 +1,4 @@
-import { Builder, CSSUtils, EventData, View, ViewBase } from '@nativescript/core';
+import { Builder, CSSUtils, Color, EventData, View, ViewBase } from '@nativescript/core';
 
 export interface ShownBottomSheetData extends EventData {
     /**
@@ -69,6 +69,7 @@ export interface BottomSheetOptions {
     grabber?: boolean; // shows the drag handle. Default: true
     grabberOverlaysContent?: boolean; // (Android only) the content starts at the top of the sheet and the drag handle is drawn over it, instead of the content starting below the handle. The content keeps its own margins. Default: false
     clipToShape?: boolean; // (Android only) the content is clipped to the rounded shape of the sheet, so what is scrolled under the corners does not show over the screen behind. Default: false
+    navigationBarColor?: Color | string; // (Android only) color of the system navigation bar while the sheet is shown, as the dialog does not cover it: the bar takes the tone of the sheet. Restored when the sheet is dismissed
     userInterfaceStyle?: 'light' | 'dark'; // (iOS only) forces the appearance of the sheet, whatever the one of the window. Default: the one of the window
     cornerRadius?: number; // corner radius of the sheet, in dip
     scrollExpands?: boolean; // (iOS only) scrolling the content to its edge expands/collapses the sheet. Default: true

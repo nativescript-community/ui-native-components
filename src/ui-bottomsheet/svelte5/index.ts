@@ -31,7 +31,12 @@ export interface SvelteShowBottomSheetOptions<U> extends Omit<BottomSheetOptions
 }
 export { resolveComponentElement, type ComponentInstanceInfo };
 
-const modalStack: ComponentInstanceInfo[] = [];
+// `closed` resolves when the sheet is gone: another one can be shown then
+interface ModalInfo extends ComponentInstanceInfo {
+    closed: Promise<void>;
+}
+
+const modalStack: ModalInfo[] = [];
 
 export function showBottomSheet<T = any, U = any>(modalOptions: SvelteShowBottomSheetOptions<U>): Promise<T> {
     const { view, parent, props = {}, ...options } = modalOptions;
@@ -40,6 +45,8 @@ export function showBottomSheet<T = any, U = any>(modalOptions: SvelteShowBottom
 
     const componentInstanceInfo = resolveComponentElement(view, props);
     let modalView: View = componentInstanceInfo.element.nativeView;
+    let markClosed: () => void;
+    const modalInfo: ModalInfo = { ...componentInstanceInfo, closed: new Promise((resolve) => (markClosed = resolve)) };
 
     return new Promise(async (resolve, reject) => {
         let resolved = false;
@@ -51,23 +58,27 @@ export function showBottomSheet<T = any, U = any>(modalOptions: SvelteShowBottom
             }
             modalStack.pop();
             resolve(result);
+            markClosed();
             modalView._tearDownUI();
             componentInstanceInfo.viewInstance.unmount(); // don't let an exception in unmount kill the promise callback
         };
         try {
             modalLauncher.showBottomSheet({ view: modalView, ...options, context: {}, closeCallback });
-            modalStack.push(componentInstanceInfo);
+            modalStack.push(modalInfo);
         } catch (err) {
             reject(err);
         }
     });
 }
 
-export function closeBottomSheet(result?: any): void {
-    const modalPageInstanceInfo = modalStack[modalStack.length - 1];
-    if (modalPageInstanceInfo) {
-        (modalPageInstanceInfo.element.nativeView as any).closeBottomSheet(result);
+/** Closes the sheet on top. The promise resolves when it is gone: on iOS another sheet can only be presented then. */
+export function closeBottomSheet(result?: any): Promise<void> {
+    const modalInfo = modalStack[modalStack.length - 1];
+    if (!modalInfo) {
+        return Promise.resolve();
     }
+    (modalInfo.element.nativeView as any).closeBottomSheet(result);
+    return modalInfo.closed;
 }
 export function isBottomSheetOpened() {
     return modalStack.length > 0;
