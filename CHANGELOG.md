@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.11.0](https://github.com/nativescript-community/ui-native-components/compare/v1.10.0...v1.11.0) (2026-12-18)
+
+### Features
+
+* **svelte5:** type and register the tabs and bottom navigation elements ([b731a75](https://github.com/nativescript-community/ui-native-components/commit/b731a75692d532c730029a0d85ff6112c0188f37))
+
+### Bug Fixes
+
+* **ui-bottomsheet:** android: back works on API 33+ ([46af12c](https://github.com/nativescript-community/ui-native-components/commit/46af12c902b1891a48663743eecfa118af189b2c))
+
 ## [1.10.0](https://github.com/nativescript-community/ui-native-components/compare/v1.9.1...v1.10.0) (2026-12-17)
 
 ### Features
