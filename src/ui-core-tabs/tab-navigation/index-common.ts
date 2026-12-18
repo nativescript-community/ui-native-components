@@ -1,7 +1,7 @@
 import { cssProperty } from '@nativescript-community/ui-core';
 // Types
 import { Color, CoreTypes, Frame, Property, booleanConverter } from '@nativescript/core';
-import { TabNavigationBase as TabNavigationBaseBase } from '../tab-navigation-base';
+import { TabNavigationBase as TabNavigationBaseBase, TabNavigationBaseProperties } from '../tab-navigation-base';
 
 import { TabNavigation as TabsDefinition } from '.';
 import { TabStripItem } from '../tab-strip-item';
@@ -16,12 +16,44 @@ export enum TabsPosition {
     Bottom = 'bottom'
 }
 
+/**
+ * The attributes of a `<uitabs>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `TabNavigationBase` below.
+ */
+export interface TabNavigationProperties extends TabNavigationBaseProperties {
+    /**
+     * the tabs can be swiped
+     * @default true
+     */
+    swipeEnabled: boolean;
+    /**
+     * the number of tabs kept loaded on each side of the selected one
+     * @default 1
+     */
+    offscreenTabLimit: number;
+    /**
+     * where the tab bar is
+     * @default 'top'
+     */
+    tabsPosition: `${TabsPosition}`;
+    // iOSTabBarItemsAlignment: IOSTabBarItemsAlignment;
+    /**
+     * the change of tab is animated
+     * @default true
+     */
+    animationEnabled: boolean;
+    /** color of the ripple of the tab items */
+    rippleColor: Color;
+    /**
+     * iOS: allows to position the tabs inside another view, they are then affected by the safe area
+     * @platform ios
+     * @default false
+     */
+    iosCustomPositioning: boolean;
+}
+export interface TabNavigationBase extends TabNavigationProperties {}
+
 export class TabNavigationBase extends TabNavigationBaseBase implements TabsDefinition {
-    public swipeEnabled: boolean;
-    public offscreenTabLimit: number;
-    public tabsPosition: TabsPosition;
-    // public iOSTabBarItemsAlignment: IOSTabBarItemsAlignment;
-    public animationEnabled: boolean;
     @cssProperty rippleColor: Color;
     protected mTextTransform: CoreTypes.TextTransformType = 'none';
 

@@ -1,0 +1,20 @@
+{
+    "extends": "../../tools/tsconfig.svelte5.json",
+    "compilerOptions": {
+        "rootDir": "../../src/ui-core-tabs",
+        "outDir": "./",
+        // `paths` replaces the inherited ones: keep the svelte ones of tools/tsconfig.svelte5.json
+        "paths": {
+            "svelte": ["./node_modules/svelte5"],
+            "svelte/*": ["./node_modules/svelte5/*"],
+            "@nativescript-community/svelte-native": ["./node_modules/svelte-native5"],
+            "@nativescript-community/svelte-native/*": ["./node_modules/svelte-native5/*"],
+            "@nativescript-community/ui-core": ["packages/ui-core/index"],
+            "@nativescript-community/ui-core/*": ["packages/ui-core/*"]
+        }
+    },
+    // this package has no `index.d.ts`: the svelte5 entry imports the types of the sources (`..` is `index.ts`),
+    // and a composite project must list every file it imports. The emitted files are the ones of tsconfig.json.
+    "include": ["../../src/ui-core-tabs/**/*.ts", "../../references.d.ts", "../../tools/references.d.ts", "../../src/references.d.ts"],
+    "exclude": ["../../src/ui-core-tabs/angular/**"]
+}

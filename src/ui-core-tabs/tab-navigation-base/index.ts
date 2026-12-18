@@ -25,15 +25,29 @@ export interface SelectedIndexChangedEventData extends EventData {
     newIndex: number;
 }
 
+/**
+ * The attributes of a tab navigation (`<uitabs>`, `<uibottomnavigation>`): the JSX typings of the svelte bindings are built
+ * from this interface, so a property is an element attribute when it is declared here. Merged into `TabNavigationBase` below.
+ */
+export interface TabNavigationBaseProperties {
+    /** the content items, one per tab */
+    items: TabContentItem[];
+    /** the strip of tab items (the tab bar) */
+    tabStrip: TabStrip;
+    /** the index of the selected tab */
+    selectedIndex: number;
+    /**
+     * the content of a tab is unloaded when it is not the selected one
+     * @default true
+     */
+    unloadOnTabChange: boolean;
+}
+export interface TabNavigationBase extends TabNavigationBaseProperties {}
+
 export class TabNavigationBase extends View implements TabNavigationBaseDefinition, AddChildFromBuilder, AddArrayFromBuilder {
     public static selectedIndexChangedEvent = 'selectedIndexChanged';
     public static selectedEvent = 'selected';
     public static unselectedEvent = 'unselected';
-
-    public unloadOnTabChange: boolean;
-    public items: TabContentItem[];
-    public tabStrip: TabStrip;
-    public selectedIndex: number;
 
     public _addArrayFromBuilder(name: string, value: any[]) {
         if (name === 'items') {

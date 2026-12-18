@@ -8,8 +8,21 @@ import { TabStripItem as TabStripItemDefinition } from '.';
 import { TabNavigationBase } from '../tab-navigation-base';
 import { TabStrip } from '../tab-strip';
 
+/**
+ * The attributes of a `<uitabstripitem>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Implemented by the accessors of `TabStripItem`.
+ */
+export interface TabStripItemProperties {
+    /** the title of the item, the text of its label */
+    title: string;
+    /** the icon of the item, the source of its image */
+    iconSource: string | ImageSource | ImageAsset;
+    /** the css class of the icon, the class of its image */
+    iconClass: string;
+}
+
 @CSSType('TabStripItem')
-export class TabStripItem extends View implements TabStripItemDefinition, AddChildFromBuilder {
+export class TabStripItem extends View implements TabStripItemDefinition, TabStripItemProperties, AddChildFromBuilder {
     public static tapEvent = 'tap';
     public static selectEvent = 'select';
     public static unselectEvent = 'unselect';
