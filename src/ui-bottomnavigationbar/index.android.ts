@@ -7,6 +7,7 @@ import {
     activeColorCssProperty,
     iconProperty,
     inactiveColorCssProperty,
+    selectedTabIndexProperty,
     tabsProperty,
     titleVisibilityProperty
 } from './index-common';
@@ -199,6 +200,8 @@ export class BottomNavigationBar extends BottomNavigationBarBase {
             // const tab = item.nativeViewProtected;
             // tab.setIcon(item.getNativeIcon());
         });
+        // an index set before there were tabs was coerced to none
+        selectedTabIndexProperty.coerce(this);
     }
 
     protected selectTabNative(index: number): void {

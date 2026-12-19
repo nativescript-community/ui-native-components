@@ -93,6 +93,12 @@ export interface BottomNavigationBarProperties {
     autoClearBadge: boolean;
     /** the scrolling view (collectionview, scrollview...): the bar slides out when the content scrolls down and comes back when it scrolls up */
     hideOnScroll: View;
+    /**
+     * iOS: the bar fills the frame it is given (its slot) and its items share it, instead of a bar as wide as the screen whose items hug their content (the compact size class).
+     * Android: no effect, the bar always fills its slot.
+     * @default false
+     */
+    compact: boolean;
     /** color of the selected tab */
     activeColor: Color;
     /** color of the unselected tabs */
@@ -252,6 +258,15 @@ export const titleVisibilityProperty = new Property<BottomNavigationBarBase, Tit
 });
 
 titleVisibilityProperty.register(BottomNavigationBarBase);
+
+export const compactProperty = new Property<BottomNavigationBarBase, boolean>({
+    name: 'compact',
+    defaultValue: false,
+    affectsLayout: global.isIOS,
+    valueConverter: booleanConverter
+});
+
+compactProperty.register(BottomNavigationBarBase);
 
 export const autoClearBadgeProperty = new Property<BottomNavigationBarBase, boolean>({
     name: 'autoClearBadge',

@@ -116,13 +116,16 @@ export class SegmentedBar extends SegmentedBarBase {
     [selectedIndexProperty.getDefault](): number {
         return -1;
     }
-    [selectedIndexProperty.setNative](value: number) {
-        const button = value >= 0 ? this.nativeViewProtected.getChildAt(value) : null;
+    private checkButton(index: number) {
+        const button = index >= 0 ? this.nativeViewProtected.getChildAt(index) : null;
         if (button) {
             this.nativeViewProtected.check(button.getId());
         } else {
             this.nativeViewProtected.clearChecked();
         }
+    }
+    [selectedIndexProperty.setNative](value: number) {
+        this.checkButton(value);
     }
 
     [itemsProperty.getDefault](): SegmentedBarItem[] {
@@ -132,5 +135,7 @@ export class SegmentedBar extends SegmentedBarBase {
         this.nativeViewProtected.removeAllViews();
         value?.forEach((item) => this.insertItem(item));
         selectedIndexProperty.coerce(this);
+        // new buttons have none checked, and coercing does not set again a value that did not change
+        this.checkButton(this.selectedIndex);
     }
 }

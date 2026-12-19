@@ -59,5 +59,7 @@ export class SegmentedBar extends CoreSegmentedBar {
         control.removeAllSegments();
         value?.forEach((item, index) => applyItem(control, item, index, true));
         selectedIndexProperty.coerce(this as any);
+        // new segments have none selected, and coercing does not set again a value that did not change
+        control.selectedSegmentIndex = this.selectedIndex;
     }
 }

@@ -6,8 +6,10 @@ import {
     activeColorCssProperty,
     badgeColorCssProperty,
     badgeTextColorCssProperty,
+    compactProperty,
     iconProperty,
     inactiveColorCssProperty,
+    selectedTabIndexProperty,
     tabsProperty,
     titleVisibilityProperty
 } from './index-common';
@@ -30,6 +32,9 @@ class TabBarDelegate extends NSObject {
         this._owner.get()?._onNativeItemSelected(item);
     }
 }
+
+// the glass capsule of a `compact` bar is this much shorter than the frame of the bar
+const CAPSULE_INSET = 12;
 
 /**
  * The items are created while the bar has no size yet (width 0): UIKit lays their labels out for that size (squashed, lower than they should)
@@ -90,15 +95,20 @@ export class BottomNavigationBar extends BottomNavigationBarBase {
         if (!this.nativeViewProtected) {
             return;
         }
-        const viewSize: CGSize = CGSizeMake(Screen.mainScreen.widthDIPs, Screen.mainScreen.heightDIPs);
         const bar = this.nativeViewProtected;
+        const { toDeviceIndependentPixels: dips } = Utils.layout;
+        if (this.compact) {
+            // the bar fills its slot, and the capsule of the glass the slot
+            (this as any)._setNativeViewFrame(bar, CGRectMake(dips(left), dips(top), dips(right - left), dips(bottom - top) + CAPSULE_INSET));
+            return;
+        }
+        const viewSize: CGSize = CGSizeMake(Screen.mainScreen.widthDIPs, Screen.mainScreen.heightDIPs);
         // sizeThatFits includes the bottom safe area once the bar is in a window, the system bar height otherwise
         let height = bar.sizeThatFits(viewSize).height;
         if (!bar.window) {
             height += Application.ios.window?.safeAreaInsets?.bottom || 0;
         }
-        const frame = CGRectMake(0, Utils.layout.toDeviceIndependentPixels(top), viewSize.width, height);
-        (this as any)._setNativeViewFrame(bar, frame);
+        (this as any)._setNativeViewFrame(bar, CGRectMake(0, dips(top), viewSize.width, height));
     }
 
     showBadge(index: number, value?: number): void {
@@ -111,6 +121,18 @@ export class BottomNavigationBar extends BottomNavigationBarBase {
 
     [tabsProperty.setNative](tabs: BottomNavigationTab[]) {
         this.createTabs(tabs);
+    }
+
+    /**
+     * The compact size class makes the bar share its width between its items instead of hugging them.
+     * The items are given again: UIKit lays them out for the size class they get.
+     */
+    [compactProperty.setNative](compact: boolean) {
+        const sizeClass = compact ? UIUserInterfaceSizeClass.Compact : UIUserInterfaceSizeClass.Unspecified;
+        const overrides = this.nativeViewProtected.traitOverrides;
+        overrides.horizontalSizeClass = sizeClass;
+        overrides.verticalSizeClass = sizeClass;
+        this.setNativeItems();
     }
 
     [titleVisibilityProperty.setNative](titleVisibility: TitleVisibility) {
@@ -194,19 +216,26 @@ export class BottomNavigationBar extends BottomNavigationBarBase {
         if (tabs) {
             this._items = tabs;
         }
-        const nativeItems = this._items.map((item) => {
-            this._addView(item);
-            return item.nativeViewProtected;
-        });
+        this._items.forEach((item) => this._addView(item));
+        // an index set before there were tabs was coerced to none
+        selectedTabIndexProperty.coerce(this);
         // The titles and the icons are set on the items first: UIKit lays out the items with what they hold when the bar gets them
         this.updateAppearance();
         this.updateTitles();
-        this.nativeViewProtected.setItemsAnimated(NSArray.arrayWithArray(nativeItems as any), false);
-        const index = Math.max(0, this.selectedTabIndex);
-        if (this._items[index]) {
-            // UITabBar has no selected item by default
-            this.nativeViewProtected.selectedItem = this._items[index].nativeViewProtected;
+        this.setNativeItems();
+    }
+
+    /** gives the items to the bar and selects the current one, without animation */
+    private setNativeItems() {
+        const selected = this._items?.[Math.max(0, this.selectedTabIndex)];
+        if (!selected) {
+            return;
         }
+        UIView.performWithoutAnimation(() => {
+            this.nativeViewProtected.setItemsAnimated(NSArray.arrayWithArray(this._items.map((item) => item.nativeViewProtected) as any), false);
+            // UITabBar has no selected item by default
+            this.nativeViewProtected.selectedItem = selected.nativeViewProtected;
+        });
     }
 
     protected selectTabNative(index: number): void {
