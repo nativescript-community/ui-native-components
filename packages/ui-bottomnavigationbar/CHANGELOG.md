@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.12.0](https://github.com/nativescript-community/ui-native-components/compare/v1.11.0...v1.12.0) (2026-12-19)
+
+### Features
+
+* **ui-bottomnavigationbar:** `compact` option, selected index kept when the tabs are created ([75ba85d](https://github.com/nativescript-community/ui-native-components/commit/75ba85dfd9583264c5516a2f3b63ab0604cc3888))
+
 ## [1.11.0](https://github.com/nativescript-community/ui-native-components/compare/v1.10.0...v1.11.0) (2026-12-18)
 
 ### Features

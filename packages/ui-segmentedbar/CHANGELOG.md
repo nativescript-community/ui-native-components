@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.12.0](https://github.com/nativescript-community/ui-native-components/compare/v1.11.0...v1.12.0) (2026-12-19)
+
+### Bug Fixes
+
+* **ui-segmentedbar:** select the `selectedIndex` again when the items are replaced ([1b5c88e](https://github.com/nativescript-community/ui-native-components/commit/1b5c88e9f95f3af096c5c4114fc5dd73eda0050e))
+
 ## [1.11.0](https://github.com/nativescript-community/ui-native-components/compare/v1.10.0...v1.11.0) (2026-12-18)
 
 **Note:** Version bump only for package @nativescript-community/ui-segmentedbar
