@@ -42,6 +42,7 @@
 <a href="#backgroundcolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>background<wbr/>Color</span></a>
 <a href="#badgecolor" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>badge<wbr/>Color</span></a>
 <a href="#badgetextcolor" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>badge<wbr/>Text<wbr/>Color</span></a>
+<a href="#compact" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>compact</span></a>
 <a href="#dynamicelevationoffset" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a>
 <a href="#elevation" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a>
 <a href="#hideonscroll" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>hide<wbr/>On<wbr/>Scroll</span></a>
@@ -101,13 +102,13 @@
 <div class="tsd-signature"><span class="tsd-kind-property">_items</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">BottomNavigationTabBase</span><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase._items</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:89</li></ul></aside></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:95</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="activecolor"><span>active<wbr/>Color</span><a href="#activecolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">activeColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.activeColor</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:80</li></ul></aside></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:86</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="android"><code class="tsd-tag">Readonly</code><span>android</span><a href="#android" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">android</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div>
@@ -146,13 +147,28 @@
 <div class="tsd-signature"><span class="tsd-kind-property">badgeColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.badgeColor</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:82</li></ul></aside></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:88</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="badgetextcolor"><span>badge<wbr/>Text<wbr/>Color</span><a href="#badgetextcolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">badgeTextColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.badgeTextColor</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:83</li></ul></aside></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:89</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="compact"><span>compact</span><a href="#compact" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">compact</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-comment tsd-typography"><p>iOS: the bar fills the frame it is given (its slot) and its items share it, instead of a bar as wide as the screen whose items hug their content (the compact size class).
+Android: no effect, the bar always fills its slot.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default-1">Default<a href="#default-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-6">false</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>Inherited from BottomNavigationBarBase.compact</p>
+<ul>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:69</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="dynamicelevationoffset"><span>dynamic<wbr/>Elevation<wbr/>Offset</span><a href="#dynamicelevationoffset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">dynamicElevationOffset</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
@@ -184,7 +200,7 @@
 <div class="tsd-signature"><span class="tsd-kind-property">inactiveColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.inactiveColor</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:81</li></ul></aside></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:87</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ios"><code class="tsd-tag">Readonly</code><span>ios</span><a href="#ios" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ios</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div>
@@ -230,7 +246,7 @@
 <div class="tsd-signature"><span class="tsd-kind-property">titleVisibility</span><span class="tsd-signature-symbol">:</span> <a href="../enums/_nativescript-community_ui-bottomnavigationbar.TitleVisibility.html" class="tsd-signature-type tsd-kind-enum">TitleVisibility</a></div><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.titleVisibility</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:84</li></ul></aside></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:90</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="tabpressedevent"><code class="tsd-tag">Static</code><span>tab<wbr/>Pressed<wbr/>Event</span><a href="#tabpressedevent" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">tabPressedEvent</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
@@ -266,7 +282,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase._addChildFromBuilder</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:97</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:103</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="_emittabpressed"><span>_<wbr/>emit<wbr/>Tab<wbr/>Pressed</span><a href="#_emittabpressed" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -280,7 +296,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase._emitTabPressed</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:94</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:100</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="_emittabreselected"><span>_<wbr/>emit<wbr/>Tab<wbr/>Reselected</span><a href="#_emittabreselected" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -294,7 +310,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase._emitTabReselected</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:96</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:102</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="_emittabselected"><span>_<wbr/>emit<wbr/>Tab<wbr/>Selected</span><a href="#_emittabselected" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -308,7 +324,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase._emitTabSelected</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:95</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:101</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="_getrootfragmentmanager"><span>_<wbr/>get<wbr/>Root<wbr/>Fragment<wbr/>Manager</span><a href="#_getrootfragmentmanager" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -380,7 +396,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.observeScroll</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:88</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:94</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="on"><span>on</span><a href="#on" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -445,7 +461,7 @@ bound.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.onLoaded</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:92</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:98</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="onselectedtabindexchanged"><span>on<wbr/>Selected<wbr/>Tab<wbr/>Index<wbr/>Changed</span><a href="#onselectedtabindexchanged" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -460,7 +476,7 @@ bound.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.onSelectedTabIndexChanged</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:102</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:108</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="onunloaded"><span>on<wbr/>Unloaded</span><a href="#onunloaded" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -470,7 +486,7 @@ bound.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from BottomNavigationBarBase.onUnloaded</p>
 <ul>
-<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:91</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomnavigationbar/index-common.d.ts:97</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="removebadge"><span>remove<wbr/>Badge</span><a href="#removebadge" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -584,7 +600,7 @@ bound.</p>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
 <div><a href="#constructor" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
-<div><a href="#_items" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>items</span></a><a href="#activecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>active<wbr/>Color</span></a><a href="#android"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>android</span></a><a href="#autoclearbadge" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>auto<wbr/>Clear<wbr/>Badge</span></a><a href="#backgroundcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>background<wbr/>Color</span></a><a href="#badgecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>badge<wbr/>Color</span></a><a href="#badgetextcolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>badge<wbr/>Text<wbr/>Color</span></a><a href="#dynamicelevationoffset" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a><a href="#elevation" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#hideonscroll" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>hide<wbr/>On<wbr/>Scroll</span></a><a href="#inactivecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>inactive<wbr/>Color</span></a><a href="#ios"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ios</span></a><a href="#items"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>items</span></a><a href="#ripplecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a><a href="#ripplecoloralpha" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a><a href="#selectedtabindex" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>selected<wbr/>Tab<wbr/>Index</span></a><a href="#titlevisibility" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>title<wbr/>Visibility</span></a><a href="#tabpressedevent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tab<wbr/>Pressed<wbr/>Event</span></a><a href="#tabreselectedevent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tab<wbr/>Reselected<wbr/>Event</span></a><a href="#tabselectedevent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tab<wbr/>Selected<wbr/>Event</span></a></div></details>
+<div><a href="#_items" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>_<wbr/>items</span></a><a href="#activecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>active<wbr/>Color</span></a><a href="#android"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>android</span></a><a href="#autoclearbadge" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>auto<wbr/>Clear<wbr/>Badge</span></a><a href="#backgroundcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>background<wbr/>Color</span></a><a href="#badgecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>badge<wbr/>Color</span></a><a href="#badgetextcolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>badge<wbr/>Text<wbr/>Color</span></a><a href="#compact" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>compact</span></a><a href="#dynamicelevationoffset" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a><a href="#elevation" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#hideonscroll" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>hide<wbr/>On<wbr/>Scroll</span></a><a href="#inactivecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>inactive<wbr/>Color</span></a><a href="#ios"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ios</span></a><a href="#items"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>items</span></a><a href="#ripplecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a><a href="#ripplecoloralpha" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a><a href="#selectedtabindex" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>selected<wbr/>Tab<wbr/>Index</span></a><a href="#titlevisibility" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>title<wbr/>Visibility</span></a><a href="#tabpressedevent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tab<wbr/>Pressed<wbr/>Event</span></a><a href="#tabreselectedevent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tab<wbr/>Reselected<wbr/>Event</span></a><a href="#tabselectedevent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tab<wbr/>Selected<wbr/>Event</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
 <div><a href="#_addchildfrombuilder" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>_<wbr/>add<wbr/>Child<wbr/>From<wbr/>Builder</span></a><a href="#_emittabpressed" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>_<wbr/>emit<wbr/>Tab<wbr/>Pressed</span></a><a href="#_emittabreselected" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>_<wbr/>emit<wbr/>Tab<wbr/>Reselected</span></a><a href="#_emittabselected" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>_<wbr/>emit<wbr/>Tab<wbr/>Selected</span></a><a href="#_getrootfragmentmanager" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>_<wbr/>get<wbr/>Root<wbr/>Fragment<wbr/>Manager</span></a><a href="#clearfocus" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clear<wbr/>Focus</span></a><a href="#closebottomsheet" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>close<wbr/>Bottom<wbr/>Sheet</span></a><a href="#createtabs" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>create<wbr/>Tabs</span></a><a href="#getbottomsheetdetentindex" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span></a><a href="#observescroll" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>observe<wbr/>Scroll</span></a><a href="#on"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a><a href="#onloaded" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Loaded</span></a><a href="#onselectedtabindexchanged" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Selected<wbr/>Tab<wbr/>Index<wbr/>Changed</span></a><a href="#onunloaded" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Unloaded</span></a><a href="#removebadge"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Badge</span></a><a href="#requestfocus" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>request<wbr/>Focus</span></a><a href="#selecttab"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>select<wbr/>Tab</span></a><a href="#selecttabnative" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>select<wbr/>Tab<wbr/>Native</span></a><a href="#setbottomsheetdetentindex" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span></a><a href="#showbadge"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>show<wbr/>Badge</span></a><a href="#showbottomsheet" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>show<wbr/>Bottom<wbr/>Sheet</span></a></div></details></div></details></div>
 <div class="site-menu">

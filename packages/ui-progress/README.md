@@ -124,6 +124,7 @@ The registration ignores the case of the name, but the typings are looked up wit
 | `indeterminate`, `busy` | indeterminate mode. iOS swaps the bar for a spinner |
 | `progressColor`, `progressBackgroundColor` (CSS `progress-color`, `progress-background-color`) | colors |
 | `trackCornerRadius` | Android |
+| `wavy` | Android (Material 3 Expressive): a wavy indicator. No effect on iOS, so one value works for both |
 
 
 [](#demos-and-development)

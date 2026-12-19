@@ -136,6 +136,8 @@ Same API as the core `SegmentedBar`, and `SegmentedBar` adds:
 | `formattedText` | spans. On iOS they are drawn as an image (`UISegmentedControl` only shows plain titles). Uses `@nativescript-community/text` when installed (optional) |
 | `width` | width of the segment in dip. Automatic (the width of the content) when not set |
 
+The `selectedIndex` is kept when the `items` are replaced: the segment at that index is selected again.
+
 
 [](#demos-and-development)
 
