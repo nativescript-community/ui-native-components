@@ -87,6 +87,12 @@ export declare abstract class ViewWithBottomSheetBase extends View {
      * Index of the detent the sheet currently rests at
      */
     public getBottomSheetDetentIndex(): number;
+
+    /**
+     * Locks the sheet in place: its content gets every drag, as when it reorders a list. Call it from any view in the sheet.
+     * @param locked `true` while the content drags something, `false` once it is done
+     */
+    public setBottomSheetDragLocked(locked: boolean): void;
 }
 export function install(): void;
 
@@ -96,5 +102,6 @@ declare module '@nativescript/core/ui/core/view' {
         showBottomSheet(options: BottomSheetOptions): ViewBase;
         setBottomSheetDetentIndex(index: number, animated?: boolean): void;
         getBottomSheetDetentIndex(): number;
+        setBottomSheetDragLocked(locked: boolean): void;
     }
 }
