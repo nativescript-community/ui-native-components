@@ -39,9 +39,42 @@ function createBarMenu(menu: AppBarMenu): UIMenu {
     return UIMenu.menuWithChildren([UIDeferredMenuElement.elementWithUncachedProvider(provider)]);
 }
 
+/** the leading and trailing margins of the large title of a navigation bar */
+const LARGE_TITLE_MARGINS = 44;
+
 /** the font of a title: the system font where the family is not set, the default size where the size is not set */
 function createFont(family: string, size: number, weight: AppBarFontWeight, defaultSize: number) {
     return new Font(family, size, undefined, weight as any).getUIFont(UIFont.systemFontOfSize(defaultSize));
+}
+
+/** the lines of a text wrapped on its words, as a label does: a word wider than a line is split */
+function wrapLines(text: string, font: UIFont, width: number): string[] {
+    const attributes = NSDictionary.dictionaryWithObjectForKey(font, NSFontAttributeName);
+    const measure = (value: string) => NSString.stringWithString(value).sizeWithAttributes(attributes).width;
+    const lines: string[] = [];
+    let current = '';
+    for (const word of text.split(' ')) {
+        const candidate = current ? current + ' ' + word : word;
+        if (measure(candidate) <= width) {
+            current = candidate;
+            continue;
+        }
+        if (current) {
+            lines.push(current);
+        }
+        let rest = word;
+        while (measure(rest) > width && rest.length > 1) {
+            let length = rest.length - 1;
+            while (length > 1 && measure(rest.slice(0, length)) > width) {
+                length--;
+            }
+            lines.push(rest.slice(0, length));
+            rest = rest.slice(length);
+        }
+        current = rest;
+    }
+    lines.push(current);
+    return lines;
 }
 
 function findScrollView(view: View): UIScrollView {
@@ -54,24 +87,6 @@ function findScrollView(view: View): UIScrollView {
     }
     return native.scrollView instanceof UIScrollView ? native.scrollView : null;
 }
-
-@NativeClass
-class OffsetObserver extends NSObject {
-    private onChange: () => void;
-
-    static initWithCallback(onChange: () => void) {
-        const observer = OffsetObserver.new() as OffsetObserver;
-        observer.onChange = onChange;
-        return observer;
-    }
-
-    observeValueForKeyPathOfObjectChangeContext() {
-        this.onChange?.();
-    }
-}
-
-// how far above its top the content is pulled at the first layout of a pushed page with a large title and a subtitle (the bar ends up taller than UIKit first expects: 26 and 42 pt measured)
-const LARGE_SUBTITLE_EXTRA_INSET = 60;
 
 const toolbarDefaults = new WeakMap<UIToolbar, { standard: UIToolbarAppearance; edge: UIToolbarAppearance }>();
 
@@ -248,6 +263,16 @@ export class AppBar extends AppBarBase {
     }
 
     // @ts-ignore
+    _onTitlePropertyChanged() {
+        // @ts-ignore
+        super._onTitlePropertyChanged();
+        // the core only sets the text: the size of an auto sized large title follows it
+        if (this.titleAutoSize || this.titleMaxLines > 1) {
+            this.applyAppBar();
+        }
+    }
+
+    // @ts-ignore
     [colorProperty.setNative](color: Color) {
         this.applyWithTransition(() => {
             // @ts-ignore
@@ -291,6 +316,10 @@ export class AppBar extends AppBarBase {
         }
         return barButtonItem;
     }
+
+    private _autoSizeReady = false;
+    private _pushed = false;
+    private _trackingDeferred = false;
 
     private applyAppBar() {
         const page = this.page;
@@ -353,6 +382,33 @@ export class AppBar extends AppBarBase {
                 appearance.titleTextAttributes = attributes as any;
                 const largeAttributes = NSMutableDictionary.dictionaryWithDictionary((appearance.largeTitleTextAttributes ?? NSDictionary.new()) as any);
                 largeAttributes.setObjectForKey(large, NSFontAttributeName);
+                appearance.largeTitleTextAttributes = largeAttributes as any;
+            }
+        }
+        // a large title never wraps on iOS: the lines after the first one are drawn by the plugin (see applyLargeTitleLines).
+        // Changing its font in the first pass of a push draws the title halfway down until the page is laid out: the first pass is skipped.
+        const maxLines = size === 'small' ? 1 : this.titleMaxLines || 1;
+        const fitLarge = size !== 'small' && (this.titleAutoSize || maxLines > 1) && this.title && !this.formattedTitle;
+        let largeLines: string[] = null;
+        let largeFont: UIFont = null;
+        if (fitLarge && !this._autoSizeReady) {
+            this._autoSizeReady = true;
+            setTimeout(() => this.applyAppBar(), 0);
+        }
+        if (fitLarge && this._autoSizeReady) {
+            const available = (navigationBar.bounds.size.width || UIScreen.mainScreen.bounds.size.width) - LARGE_TITLE_MARGINS;
+            const minSize = this.titleMinFontSize || 17;
+            let fontSize = this.titleFontSize || 34;
+            largeFont = createFont(this.titleFontFamily, fontSize, this.titleFontWeight ?? 'bold', 34);
+            largeLines = wrapLines(String(this.title), largeFont, available);
+            while (this.titleAutoSize && largeLines.length > maxLines && fontSize > minSize) {
+                fontSize -= 1;
+                largeFont = createFont(this.titleFontFamily, fontSize, this.titleFontWeight ?? 'bold', 34);
+                largeLines = wrapLines(String(this.title), largeFont, available);
+            }
+            for (const appearance of [standard, edge]) {
+                const largeAttributes = NSMutableDictionary.dictionaryWithDictionary((appearance.largeTitleTextAttributes ?? NSDictionary.new()) as any);
+                largeAttributes.setObjectForKey(largeFont, NSFontAttributeName);
                 appearance.largeTitleTextAttributes = largeAttributes as any;
             }
         }
@@ -424,6 +480,7 @@ export class AppBar extends AppBarBase {
         if (navigationItem.respondsToSelector('setSubtitle:')) {
             (navigationItem as any).subtitle = this.subtitle ?? null;
         }
+        this.applyLargeTitleLines(navigationItem, maxLines > 1 ? largeLines : null, largeFont);
         // the system title is not tappable: a tappable one is drawn by the plugin (a large title is not, the collapsed one is: see updateInlineTitle)
         const wasCollapsed = this._inlineTitleShown;
         if (size === 'small') {
@@ -447,6 +504,49 @@ export class AppBar extends AppBarBase {
         this.applyBottomItems(viewController, navController);
         this.applySearch(navigationItem, behavior);
         this.applyScrollTarget(viewController);
+    }
+
+    private _wrappedLargeTitle = false;
+
+    /**
+     * iOS 26: the large title is one line. The first line is the large title, the next ones (and the subtitle) are in the view below it, with the font of the title.
+     */
+    private applyLargeTitleLines(navigationItem: UINavigationItem, lines: string[], font: UIFont) {
+        if (!navigationItem.respondsToSelector('setLargeSubtitleView:')) {
+            return;
+        }
+        const item = navigationItem as any;
+        if (!lines || lines.length < 2) {
+            if (this._wrappedLargeTitle) {
+                this._wrappedLargeTitle = false;
+                item.largeTitle = null;
+                item.largeSubtitleView = null;
+            }
+            return;
+        }
+        const maxLines = this.titleMaxLines;
+        const color = this.color ? (this.color instanceof Color ? this.color : new Color(this.color as any)).ios : UIColor.labelColor;
+        const width = (this.page?.ios as UIViewController).navigationController.navigationBar.bounds.size.width - LARGE_TITLE_MARGINS;
+        const createLabel = (text: string, labelFont: UIFont, numberOfLines: number) => {
+            const label = UILabel.new();
+            label.text = text;
+            label.font = labelFont;
+            label.textColor = color;
+            label.numberOfLines = numberOfLines;
+            label.preferredMaxLayoutWidth = width;
+            return label;
+        };
+        const rest = String(this.title).slice(lines[0].length).trim();
+        const labels = [createLabel(rest, font, maxLines - 1)];
+        if (this.subtitle) {
+            labels.push(createLabel(this.subtitle, createFont(this.subtitleFontFamily, this.subtitleFontSize, this.subtitleFontWeight, 15), 1));
+        }
+        const stack = UIStackView.alloc().initWithArrangedSubviews(labels);
+        stack.axis = UILayoutConstraintAxis.Vertical;
+        stack.alignment = UIStackViewAlignment.Leading;
+        this._wrappedLargeTitle = true;
+        item.largeTitle = lines[0];
+        item.largeSubtitleView = stack;
     }
 
     /** the title (and the subtitle where UIKit has none, before iOS 26) in a view with a tap recognizer */
@@ -844,64 +944,21 @@ export class AppBar extends AppBarBase {
     }
 
     /**
-     * On a pushed page UIKit takes the collapse of the large title from the offset of the scroll view, compared to the inset it expects.
-     * At the first layout the inset is the one of a large bar without subtitle: with a subtitle the bar is taller, the offset then looks scrolled and the title collapses
-     * for the whole push (it comes back at the end). The content is pulled above its top before UIKit reads it, and put back at the exact top with the final inset.
-     * Only for a bar with a subtitle: without it the first inset is the right one.
+     * On a pushed page with a subtitle (iOS 26) the bar is taller than at the first layout: when UIKit tracks the scroll view from the start of the push, the offset looks scrolled
+     * and the large title collapses for the whole push (it comes back at the end). UIKit then tracks the scroll view only once the push is over.
+     * Without a subtitle, or pushed from a large bar with a subtitle, the first inset is the right one.
      */
-    private keepLargeTitle(target: View, scrollView: UIScrollView, viewController: UIViewController) {
-        // before iOS 26 the bar has no subtitle: its first inset is the right one, pulling the content would only move it down until the end of the push
-        if (this.size === 'small' || !this.subtitle || !viewController.navigationItem.respondsToSelector('setSubtitle:') || target['_appBarLargeTitleKept']) {
-            return;
+    private shouldDeferScrollTracking(viewController: UIViewController) {
+        if (this._pushed || this.size === 'small' || !this.subtitle || !viewController.navigationItem.respondsToSelector('setSubtitle:') || !viewController.transitionCoordinator) {
+            return false;
         }
-        // pushed from a large bar with a subtitle: the first inset is the one of that bar, not too small
         const controllers = viewController.navigationController.viewControllers;
-        const previous = controllers.objectAtIndex(controllers.indexOfObject(viewController) - 1).navigationItem;
-        if (previous.largeTitleDisplayMode !== UINavigationItemLargeTitleDisplayMode.Never && previous.subtitle) {
-            return;
+        const index = controllers.indexOfObject(viewController);
+        if (index <= 0) {
+            return false;
         }
-        target['_appBarLargeTitleKept'] = true;
-        const page = this.page;
-        const watch = () => {
-            let inset = scrollView.adjustedContentInset.top;
-            let state: 'watching' | 'pulled' | 'done' = 'watching';
-            let moving = false;
-            const moveTo = (offset: number) => {
-                moving = true;
-                scrollView.setContentOffsetAnimated(CGPointMake(scrollView.contentOffset.x, offset), false);
-                moving = false;
-            };
-            const observer = OffsetObserver.initWithCallback(() => {
-                if (moving) {
-                    return;
-                }
-                const previousInset = inset;
-                inset = scrollView.adjustedContentInset.top;
-                if (state === 'watching' && Math.abs(scrollView.contentOffset.y + inset) < 1 && !scrollView.dragging) {
-                    state = 'pulled';
-                    moveTo(-inset - LARGE_SUBTITLE_EXTRA_INSET);
-                } else if (state === 'pulled' && inset > previousInset) {
-                    // the final inset: the exact top
-                    state = 'done';
-                    moveTo(-inset);
-                }
-            });
-            (scrollView as any).addObserverForKeyPathOptionsContext(observer, 'contentOffset', 0, null);
-            // end of the push: the bar has its final size
-            page.once('navigatedTo', () => {
-                (scrollView as any).removeObserverForKeyPath(observer, 'contentOffset');
-                if (scrollView.contentOffset.y + scrollView.adjustedContentInset.top < 0 && !scrollView.dragging) {
-                    moveTo(-scrollView.adjustedContentInset.top);
-                }
-            });
-        };
-        const onLayout = () => {
-            if (scrollView.window) {
-                target.off('layoutChanged', onLayout);
-                watch();
-            }
-        };
-        target.on('layoutChanged', onLayout);
+        const previous = controllers.objectAtIndex(index - 1).navigationItem;
+        return previous.largeTitleDisplayMode === UINavigationItemLargeTitleDisplayMode.Never || !previous.subtitle;
     }
 
     private applyScrollTarget(viewController: UIViewController) {
@@ -912,16 +969,23 @@ export class AppBar extends AppBarBase {
         const scrollView = findScrollView(target);
         if (scrollView) {
             this.applyScrollEdgeEffect(scrollView);
-            (viewController as any).setContentScrollViewForEdge(scrollView, NSDirectionalRectEdge.Top);
+            if (this.shouldDeferScrollTracking(viewController)) {
+                if (!this._trackingDeferred) {
+                    this._trackingDeferred = true;
+                    this.page.once('navigatedTo', () => {
+                        this._pushed = true;
+                        (viewController as any).setContentScrollViewForEdge(scrollView, NSDirectionalRectEdge.Top);
+                    });
+                }
+            } else {
+                (viewController as any).setContentScrollViewForEdge(scrollView, NSDirectionalRectEdge.Top);
+            }
             // the bottom toolbar follows the same scrolling view (scroll edge effect under the glass buttons)
             (viewController as any).setContentScrollViewForEdge(scrollView, NSDirectionalRectEdge.Bottom);
             this.observeInlineTitle(target);
             this.pinScrollTarget(target, scrollView, viewController);
             if (this.size !== 'small') {
                 this.freezeInsetOnReturn(target, scrollView);
-            }
-            if (viewController.navigationController?.viewControllers.indexOfObject(viewController) > 0) {
-                this.keepLargeTitle(target, scrollView, viewController);
             }
         } else if (!this._scrollTargetLoadedHandler) {
             // not created yet

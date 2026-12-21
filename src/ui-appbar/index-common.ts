@@ -33,6 +33,21 @@ export const titleFontWeightProperty = new Property<AppBarBase, AppBarFontWeight
 export const subtitleFontFamilyProperty = new Property<AppBarBase, string>({ name: 'subtitleFontFamily', valueChanged: changed });
 export const subtitleFontSizeProperty = new Property<AppBarBase, number>({ name: 'subtitleFontSize', valueConverter: fontSizeConverter, valueChanged: changed });
 export const subtitleFontWeightProperty = new Property<AppBarBase, AppBarFontWeight>({ name: 'subtitleFontWeight', valueChanged: changed });
+/** Android: the number of lines of the expanded (large / medium) title, the bar grows with them. Default 1 */
+export const titleMaxLinesProperty = new Property<AppBarBase, number>({
+    name: 'titleMaxLines',
+    defaultValue: 1,
+    valueConverter: (v: any) => Math.max(1, Math.floor(Number(v)) || 1),
+    valueChanged: changed
+});
+/** the expanded title shrinks until it fits in its lines */
+export const titleAutoSizeProperty = new Property<AppBarBase, boolean>({
+    name: 'titleAutoSize',
+    defaultValue: false,
+    valueConverter: (v: any) => v === true || v === 'true' || v === '',
+    valueChanged: changed
+});
+export const titleMinFontSizeProperty = new Property<AppBarBase, number>({ name: 'titleMinFontSize', valueConverter: fontSizeConverter, valueChanged: changed });
 export const subtitleProperty = new Property<AppBarBase, string>({ name: 'subtitle', valueChanged: changed });
 export const formattedTitleProperty = new Property<AppBarBase, FormattedString | object>({ name: 'formattedTitle', valueChanged: changed });
 export const translucentProperty = new Property<AppBarBase, boolean>({ name: 'translucent', defaultValue: false, valueConverter: (v: any) => v === true || v === 'true' || v === '', valueChanged: changed });
@@ -212,6 +227,12 @@ export interface AppBarProperties {
     titleFontFamily: string;
     titleFontSize: number;
     titleFontWeight: AppBarFontWeight;
+    /** the number of lines of the large / medium title: the bar grows with them. Default 1. iOS 26: the lines after the first one are drawn below the large title, with its font */
+    titleMaxLines: number;
+    /** the large / medium title shrinks, down to `titleMinFontSize`, until it fits in `titleMaxLines`. Default false */
+    titleAutoSize: boolean;
+    /** the smallest size of an auto sized title. Default: the size of the collapsed title on Android, 17 on iOS */
+    titleMinFontSize: number;
     /** the font of the subtitle */
     subtitleFontFamily: string;
     subtitleFontSize: number;
@@ -350,6 +371,9 @@ transitionDurationProperty.register(AppBarBase);
 titleFontFamilyProperty.register(AppBarBase);
 titleFontSizeProperty.register(AppBarBase);
 titleFontWeightProperty.register(AppBarBase);
+titleMaxLinesProperty.register(AppBarBase);
+titleAutoSizeProperty.register(AppBarBase);
+titleMinFontSizeProperty.register(AppBarBase);
 subtitleFontFamilyProperty.register(AppBarBase);
 subtitleFontSizeProperty.register(AppBarBase);
 subtitleFontWeightProperty.register(AppBarBase);

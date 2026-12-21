@@ -463,6 +463,67 @@ export class AppBar extends AppBarBase {
             toolbar.setSubtitle(this.subtitle ?? null);
         }
         this.applyTitleFonts();
+        this.applyTitleLines();
+    }
+
+    private _fitTarget: any;
+    private _fitBaseSize: number;
+
+    /** the lines of the expanded title: the bar grows with them (its height wraps its content) */
+    private applyTitleLines() {
+        const page = this.page;
+        const collapsing: any = page instanceof AppPage ? page.collapsingLayout : null;
+        if (!collapsing) {
+            return;
+        }
+        collapsing.setMaxLines(this.titleMaxLines);
+        if (this.titleMaxLines > 1) {
+            // the trigger of the style is the height of a one line bar: -1 is the one of the toolbar
+            collapsing.setScrimVisibleHeightTrigger(-1);
+        }
+        if (this.titleAutoSize || this._fitTarget === collapsing) {
+            this.fitTitle(collapsing);
+        }
+    }
+
+    private fitTitle(collapsing: any) {
+        if (this._fitTarget !== collapsing) {
+            this._fitTarget = collapsing;
+            this._fitBaseSize = collapsing.getExpandedTitleTextSize();
+            const owner = new WeakRef(this);
+            collapsing.addOnLayoutChangeListener(
+                new android.view.View.OnLayoutChangeListener({
+                    onLayoutChange: (view, left, top, right, bottom, oldLeft, oldTop, oldRight) => {
+                        if (right - left !== oldRight - oldLeft) {
+                            owner.get()?.fitTitle(collapsing);
+                        }
+                    }
+                })
+            );
+        }
+        const baseSize = this.titleFontSize ? Utils.layout.toDevicePixels(this.titleFontSize) : this._fitBaseSize;
+        const text = this.title;
+        const width = collapsing.getWidth() - collapsing.getExpandedTitleMarginStart() - collapsing.getExpandedTitleMarginEnd();
+        if (!this.titleAutoSize || !text || this.formattedTitle) {
+            collapsing.setExpandedTitleTextSize(baseSize);
+            return;
+        }
+        if (width <= 0) {
+            return;
+        }
+        const paint = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        paint.setTypeface(collapsing.getExpandedTitleTypeface());
+        const minSize = this.titleMinFontSize ? Utils.layout.toDevicePixels(this.titleMinFontSize) : collapsing.getCollapsedTitleTextSize();
+        const step = Utils.layout.toDevicePixels(1);
+        let size = baseSize;
+        while (size > minSize) {
+            paint.setTextSize(size);
+            if (android.text.StaticLayout.Builder.obtain(text, 0, text.length, paint, width).build().getLineCount() <= this.titleMaxLines) {
+                break;
+            }
+            size -= step;
+        }
+        collapsing.setExpandedTitleTextSize(Math.max(size, Math.min(minSize, baseSize)));
     }
 
     /** the font props: the title and the subtitle of the toolbar, or the ones of the CollapsingToolbarLayout (collapsed and expanded) */
