@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.12.1](https://github.com/nativescript-community/ui-native-components/compare/v1.12.0...v1.12.1) (2026-12-21)
+
+### Features
+
+* **ui-bottomsheet:** `setBottomSheetDragLocked()` keeps the sheet still while its content drags ([7678028](https://github.com/nativescript-community/ui-native-components/commit/76780284dbbd05f818edcda0e55703a42fa8a7be))
+
 ## [1.12.0](https://github.com/nativescript-community/ui-native-components/compare/v1.11.0...v1.12.0) (2026-12-19)
 
 ### Features
