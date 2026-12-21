@@ -139,6 +139,11 @@ export abstract class ViewWithBottomSheetBase extends View {
      */
     public abstract getBottomSheetDetentIndex(): number;
 
+    /**
+     * Locks the sheet in place: its content gets every drag, as when it reorders a list
+     */
+    public abstract setBottomSheetDragLocked(locked: boolean): void;
+
     protected _commonShowNativeBottomSheet(parent: View, options: BottomSheetOptions) {
         this._getRootModalViews().push(this);
         this.cssClasses.add(CSSUtils.MODAL_ROOT_VIEW_CSS_CLASS);

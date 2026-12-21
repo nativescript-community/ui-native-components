@@ -648,6 +648,29 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         animated ? sheet.animateChanges(apply) : apply();
     }
 
+    setBottomSheetDragLocked(locked: boolean) {
+        if (!this.bottomSheetController) {
+            (this.parent as ViewWithBottomSheet)?.setBottomSheetDragLocked?.(locked);
+            return;
+        }
+        // the sheet's own pan lives on the views between its content and its container: the ones of the content are left alone
+        const container = this.bottomSheetController.sheetPresentationController?.containerView;
+        let current: UIView = this.bottomSheetController.view;
+        while (current) {
+            const recognizers = current.gestureRecognizers;
+            for (let index = 0; recognizers && index < recognizers.count; index++) {
+                const recognizer = recognizers.objectAtIndex(index);
+                if (recognizer instanceof UIPanGestureRecognizer) {
+                    recognizer.enabled = !locked;
+                }
+            }
+            if (current === container) {
+                break;
+            }
+            current = current.superview;
+        }
+    }
+
     getBottomSheetDetentIndex() {
         const card = (this.bottomSheetController as IMDLayoutViewController)?.catalystCard;
         if (card) {

@@ -141,6 +141,15 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         behavior.setState(this.stateForDetentIndex(index));
     }
 
+    setBottomSheetDragLocked(locked: boolean) {
+        const behavior = this._bottomSheetBehavior;
+        if (!behavior) {
+            (this.parent as ViewWithBottomSheet)?.setBottomSheetDragLocked?.(locked);
+            return;
+        }
+        behavior.setDraggable(!locked);
+    }
+
     getBottomSheetDetentIndex() {
         const behavior = this._bottomSheetBehavior;
         if (!behavior || this._detentCount === 0) {
