@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.13.0](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/compare/v1.12.1...v1.13.0) (2026-12-22)
+
+### Features
+
+* **ui-appbar:** wrap and auto size the large title ([e2843d4](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/commit/e2843d4be02afb33eb455668539603083de9f914))
+
 ## [1.12.1](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/compare/v1.12.0...v1.12.1) (2026-12-21)
 
 **Note:** Version bump only for package @nativescript-community/ui-appbar
