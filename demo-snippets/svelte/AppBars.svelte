@@ -19,6 +19,9 @@
     let behavior: AppBarScrollBehavior = 'lift';
     let translucent = false;
     let spans = false;
+    let longTitle = false;
+    let autoSize = false;
+    let maxLines = 1;
     let searchMode: 'collapsible' | 'bar' = 'collapsible';
     let searchPlacement: 'stacked' | 'integrated' | 'integratedButton' = 'stacked';
     let bar;
@@ -62,7 +65,7 @@
 </script>
 
 <appPage>
-    <appBar bind:this={bar} title="App bar" subtitle="{size} / {behavior}{translucent ? " / translucent" : ""}" {size} scrollBehavior={behavior} {translucent} {bottomItems} bottomBarBackgroundColor="#0E0E10" bottomBarColor="#ffffff" formattedTitle={spans ? formatted : null} searchable searchHint="Filter rows" {searchMode} {searchPlacement} on:searchChange={(e) => (query = e.text)} on:searchCancel={() => (query = '')} on:titleTap={() => (log = 'title tapped')}>
+    <appBar bind:this={bar} title={longTitle ? "A very long title which does not fit on one line of the large app bar" : "App bar"} titleAutoSize={autoSize} titleMaxLines={maxLines} subtitle="{size} / {behavior}{translucent ? " / translucent" : ""}" {size} scrollBehavior={behavior} {translucent} {bottomItems} bottomBarBackgroundColor="#0E0E10" bottomBarColor="#ffffff" formattedTitle={spans ? formatted : null} searchable searchHint="Filter rows" {searchMode} {searchPlacement} on:searchChange={(e) => (query = e.text)} on:searchCancel={() => (query = '')} on:titleTap={() => (log = 'title tapped')}>
         <navigationButton text="Back" android.systemIcon="ic_menu_back" on:tap={() => Frame.topmost().goBack()} />
         <appBarItem text="More" badge={3} icon={icon('ellipsis', 'ic_add')} ios.position="right" android.position="actionBar" {menu} />
         <appBarItem ios.position="right" android.position="actionBar">
@@ -94,6 +97,9 @@
                 <uibutton text="hide (whole bar)" on:tap={() => (behavior = 'hide')} />
                 <uibutton text="translucent" on:tap={() => (translucent = !translucent)} />
                 <uibutton text="spans" on:tap={() => (spans = !spans)} />
+                <uibutton text="long title" on:tap={() => (longTitle = !longTitle)} />
+                <uibutton text="auto size" on:tap={() => (autoSize = !autoSize)} />
+                <uibutton text="3 lines" on:tap={() => (maxLines = maxLines === 1 ? 3 : 1)} />
                 <uibutton text="placement" on:tap={() => (searchPlacement = searchPlacement === 'stacked' ? 'integrated' : searchPlacement === 'integrated' ? 'integratedButton' : 'stacked')} />
                 <uibutton text="search bar" on:tap={() => (searchMode = searchMode === 'bar' ? 'collapsible' : 'bar')} />
             </wrapLayout>
