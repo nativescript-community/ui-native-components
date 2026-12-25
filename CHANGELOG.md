@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.13.1](https://github.com/nativescript-community/ui-native-components/compare/v1.13.0...v1.13.1) (2026-12-25)
+
+### Bug Fixes
+
+* **ui-button:** android: a corner radius of its own each, not the top left one for all four ([005ce89](https://github.com/nativescript-community/ui-native-components/commit/005ce89f1977692a6875a11caad039966eac428b))
+
 ## [1.13.0](https://github.com/nativescript-community/ui-native-components/compare/v1.12.1...v1.13.0) (2026-12-22)
 
 ### Features
