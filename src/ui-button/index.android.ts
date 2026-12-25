@@ -168,6 +168,13 @@ export class Button extends ButtonBase {
     setCornerRadius(value) {
         this.nativeViewProtected.setCornerRadius(value);
     }
+    /** a corner of its own each, in pixels (`border-top-left-radius`...): a button joined to its neighbours is round on one side only */
+    setCornerRadii(topLeft: number, topRight: number, bottomRight: number, bottomLeft: number) {
+        const nativeView = this.nativeViewProtected;
+        nativeView.setShapeAppearanceModel(
+            nativeView.getShapeAppearanceModel().toBuilder().setTopLeftCornerSize(topLeft).setTopRightCornerSize(topRight).setBottomRightCornerSize(bottomRight).setBottomLeftCornerSize(bottomLeft).build()
+        );
+    }
     setStrokeWidth(value) {
         this.nativeViewProtected.setStrokeWidth(value);
     }
@@ -186,8 +193,13 @@ export class Button extends ButtonBase {
                 if (value.color) {
                     view.setBackgroundColor(value.color.android);
                 }
-                if (value.borderTopLeftRadius !== 0) {
-                    this.setCornerRadius(value.borderTopLeftRadius);
+                const { borderTopLeftRadius, borderTopRightRadius, borderBottomRightRadius, borderBottomLeftRadius } = value;
+                if (borderTopLeftRadius === borderTopRightRadius && borderTopRightRadius === borderBottomRightRadius && borderBottomRightRadius === borderBottomLeftRadius) {
+                    if (borderTopLeftRadius !== 0) {
+                        this.setCornerRadius(borderTopLeftRadius);
+                    }
+                } else {
+                    this.setCornerRadii(borderTopLeftRadius, borderTopRightRadius, borderBottomRightRadius, borderBottomLeftRadius);
                 }
                 if (value.borderTopWidth !== 0) {
                     view.setStrokeWidth(value.borderTopWidth);
