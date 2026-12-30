@@ -1,5 +1,5 @@
-import { Color, Length, Utils, PercentLength, backgroundColorProperty, backgroundInternalProperty, colorProperty, heightProperty, visibilityProperty } from '@nativescript/core';
-import { ProgressBase, busyProperty, indeterminateProperty, progressBackgroundColorProperty, progressColorProperty, trackCornerRadiusProperty, wavyProperty } from './index-common';
+import { Color, CoreTypes, Length, Utils, PercentLength, backgroundColorProperty, backgroundInternalProperty, colorProperty, heightProperty, visibilityProperty } from '@nativescript/core';
+import { ProgressBase, busyProperty, indeterminateProperty, progressBackgroundColorProperty, progressColorProperty, trackCornerRadiusProperty, trackGapProperty, wavyProperty } from './index-common';
 import { getRippleColor } from '@nativescript-community/ui-core';
 import { inflateLayout } from '@nativescript-community/ui-core/android/utils';
 
@@ -23,6 +23,14 @@ export class Progress extends ProgressBase {
         indicator.setWaveAmplitude(value ? px(3) : 0);
         indicator.setWavelengthDeterminate(value ? px(40) : 0);
         indicator.setWavelengthIndeterminate(value ? px(20) : 0);
+        // the track starts after the indicator, with a gap (4 in the wavy style): without it the track shows behind the wave
+        if (this.style.trackGap === undefined) {
+            indicator.setIndicatorTrackGapSize(value ? px(4) : 0);
+        }
+    }
+
+    [trackGapProperty.setNative](value: CoreTypes.LengthType) {
+        (this.nativeViewProtected as any).setIndicatorTrackGapSize(Length.toDevicePixels(value, 0));
     }
 
     [progressColorProperty.setNative](color: Color) {
