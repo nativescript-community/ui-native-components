@@ -41,6 +41,7 @@ export function showMenu(options: ShowMenuOptions): Promise<MenuItem | undefined
             anchor,
             items: options.items,
             placement: options.placement,
+            checkPosition: options.checkPosition,
             getIcon,
             onSelect: (item) => {
                 resolve(item);
@@ -55,7 +56,7 @@ export function showMenu(options: ShowMenuOptions): Promise<MenuItem | undefined
 export function setContextMenu(view: View, options: ContextMenuOptions): () => void {
     const handler = () => {
         const items = typeof options.items === 'function' ? options.items() : options.items;
-        showMenu({ anchor: view, items, title: options.title, placement: options.placement }).then((item) => item && options.onSelect?.(item));
+        showMenu({ anchor: view, items, title: options.title, placement: options.placement, checkPosition: options.checkPosition }).then((item) => item && options.onSelect?.(item));
     };
     view.on(GestureTypes.longPress as any, handler);
     return () => view.off(GestureTypes.longPress as any, handler);

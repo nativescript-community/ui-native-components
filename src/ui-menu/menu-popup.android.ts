@@ -138,9 +138,11 @@ interface RowOptions {
     onTrailingTap?: () => void;
     /** icon name of the trailing element, instead of the state of the item (back row of a submenu) */
     leadingBack?: boolean;
+    /** the check of a single choice goes first (in the place of its icon) and not last, the rows without icon keep the room of the check */
+    leadingCheck?: boolean;
 }
 
-function createRow(context: android.content.Context, { item, position, count, colors, onTap, onTrailingTap, leadingBack }: RowOptions, getIcon: (icon: MenuItem['icon']) => android.graphics.drawable.Drawable) {
+function createRow(context: android.content.Context, { item, position, count, colors, onTap, onTrailingTap, leadingBack, leadingCheck }: RowOptions, getIcon: (icon: MenuItem['icon']) => android.graphics.drawable.Drawable) {
     const selected = !!item.checked && !item.toggle;
     const first = position === 0;
     const last = position === count - 1;
@@ -164,8 +166,17 @@ function createRow(context: android.content.Context, { item, position, count, co
         back.setRotation(180);
         (back.getLayoutParams() as android.widget.LinearLayout.LayoutParams).setMargins(0, 0, dp(12), 0);
         row.addView(back);
+    } else if (leadingCheck && selected) {
+        const check = createIcon(context, resourceDrawable(context, 'ns_menu_check', contentColor), 20);
+        (check.getLayoutParams() as android.widget.LinearLayout.LayoutParams).setMargins(0, 0, dp(12), 0);
+        row.addView(check);
     } else {
         const icon = item.icon ? getIcon(item.icon) : null;
+        if (!icon && leadingCheck) {
+            const spacer = new android.view.View(context);
+            spacer.setLayoutParams(new android.widget.LinearLayout.LayoutParams(dp(32), 1));
+            row.addView(spacer);
+        }
         if (icon) {
             if (typeof item.icon === 'string') {
                 icon.mutate().setTint(contentColor);
@@ -198,7 +209,7 @@ function createRow(context: android.content.Context, { item, position, count, co
         trailing = createIcon(context, resourceDrawable(context, 'ns_menu_chevron', colors.onSurfaceVariant), 20);
     } else if (item.toggle) {
         trailing = createSwitch(context, !!item.checked, colors);
-    } else if (selected) {
+    } else if (selected && !leadingCheck) {
         trailing = createIcon(context, resourceDrawable(context, 'ns_menu_check', colors.onSelected), 20);
     }
     if (trailing) {
@@ -246,6 +257,8 @@ export interface PopupOptions {
     anchor: android.view.View;
     items: MenuItem[];
     placement?: MenuPlacement;
+    /** `leading`: the check of a single choice is at the start of its row (in the place of its icon), `trailing` (default): at the end */
+    checkPosition?: 'leading' | 'trailing';
     getIcon: (icon: MenuItem['icon']) => android.graphics.drawable.Drawable;
     onSelect: (item: MenuItem) => void;
     onDismiss: () => void;
@@ -253,9 +266,9 @@ export interface PopupOptions {
 
 /**
  * A Material 3 Expressive menu: a 28dp container, each section is a segment of 48dp rows (20dp outer corners, 6dp inner ones, 2dp between rows) under a label.
- * A single choice is a tonal row with a trailing check, a toggle has a switch, a submenu replaces the content.
+ * A single choice is a tonal row with a check (trailing, or leading with `checkPosition`), a toggle has a switch, a submenu replaces the content.
  */
-export function showPopup({ anchor, items, placement, getIcon, onSelect, onDismiss }: PopupOptions) {
+export function showPopup({ anchor, items, placement, checkPosition, getIcon, onSelect, onDismiss }: PopupOptions) {
     const context = anchor.getContext();
     const colors = resolveColors(context);
     const screen = context.getResources().getDisplayMetrics();
@@ -319,12 +332,14 @@ export function showPopup({ anchor, items, placement, getIcon, onSelect, onDismi
                 gap.setLayoutParams(new android.widget.LinearLayout.LayoutParams(1, dp(6)));
                 content.addView(gap);
             }
+            const leadingCheck = checkPosition === 'leading' && section.items.some((item) => item.checked && !item.toggle);
             section.items.forEach((item, position) => {
                 content.addView(
                     createRow(
                         context,
                         {
                             item,
+                            leadingCheck,
                             position,
                             count: section.items.length,
                             colors,

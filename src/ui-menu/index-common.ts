@@ -60,10 +60,14 @@ export interface ShowMenuOptions {
     title?: string;
     /** where the menu opens, relative to the anchor */
     placement?: MenuPlacement;
+    /** Android: where the check of a single choice (`checked`) is. `leading`: at the start of the row, in the place of the icon. `trailing` (default): at the end. iOS: the system draws it */
+    checkPosition?: 'leading' | 'trailing';
 }
 
 export interface ContextMenuOptions {
     placement?: MenuPlacement;
+    /** see `ShowMenuOptions.checkPosition` */
+    checkPosition?: 'leading' | 'trailing';
     /** the items, or a function called each time the menu opens */
     items: MenuItem[] | (() => MenuItem[]);
     title?: string;
