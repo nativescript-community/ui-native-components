@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 Expressive connected button group (Material 1.13+): the shapes, the spacing and the animation of the group come from the style -->
+<com.google.android.material.button.MaterialButtonToggleGroup
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Material3Expressive.MaterialButtonToggleGroup"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />

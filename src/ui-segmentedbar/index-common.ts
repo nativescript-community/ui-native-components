@@ -15,6 +15,12 @@ export interface SegmentedBarProperties {
      * @default true
      */
     apportionsSegmentWidthsByContent: boolean;
+    /**
+     * Android: a Material 3 Expressive connected button group (Material 1.13+): tonal buttons 2dp apart, the checked one fully round and the others with small inner corners, animated by the group.
+     * Read when the native view is created. No effect on iOS.
+     * @default false
+     */
+    expressive: boolean;
 }
 
 /**
@@ -152,3 +158,10 @@ export const apportionsSegmentWidthsByContentProperty = new Property<SegmentedBa
     valueConverter: booleanConverter
 });
 apportionsSegmentWidthsByContentProperty.register(SegmentedBarBase);
+
+export const expressiveProperty = new Property<SegmentedBarBase, boolean>({
+    name: 'expressive',
+    defaultValue: false,
+    valueConverter: booleanConverter
+});
+expressiveProperty.register(SegmentedBarBase);
