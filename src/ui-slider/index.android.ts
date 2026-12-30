@@ -80,7 +80,8 @@ export class Slider extends View {
         const result = new ASlider(this._context);
         result.setLabelBehavior(2); // com.google.android.material.slider.LabelFormatter.LABEL_GONE
         result.setValueFrom(DEFAULT_MIN);
-        result.setValueTo(DEFAULT_MAX);
+        // a zero range throws in the Material slider as soon as it is laid out, which can happen before the props arrive
+        result.setValueTo(DEFAULT_MIN + 1);
         return result;
     }
     initNativeView() {
@@ -144,7 +145,7 @@ export class Slider extends View {
             return;
         }
         const min = this.minValue || DEFAULT_MIN;
-        const max = this.maxValue || DEFAULT_MAX;
+        const max = Math.max(this.maxValue || DEFAULT_MAX, min + 1);
         this.nativeViewProtected.setValueFrom(min);
         this.nativeViewProtected.setValueTo(max);
         let value = this.value;
