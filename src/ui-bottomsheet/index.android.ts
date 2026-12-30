@@ -201,6 +201,8 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         this._detentHeights = heights;
         // the content can be smaller than the largest detent
         sheet.setMinimumHeight(max);
+        // a content filling its parent (a `*` row) would still open full height
+        behavior.setMaxHeight(max < parentHeight ? max : -1);
         behavior.setPeekHeight(heights[0]);
         if (count <= 2) {
             behavior.setFitToContents(true);
