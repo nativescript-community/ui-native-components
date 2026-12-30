@@ -60,6 +60,8 @@ const dp = (value: number) => Math.round(Utils.layout.toDevicePixels(value));
 const OUTER_RADIUS = 20;
 const INNER_RADIUS = 6;
 const CONTAINER_RADIUS = 28;
+const MENU_ENTER_SCALE = 0.8;
+const MENU_ENTER_MS = 150;
 const ROW_HEIGHT = 48;
 
 function roundedDrawable(color: number, radii: number[], strokeColor?: number, strokeWidth?: number) {
@@ -352,11 +354,15 @@ export function showPopup({ anchor, items, placement, getIcon, onSelect, onDismi
     const { x, y, width, height, above } = place();
     popup.setWidth(width);
     popup.setHeight(height);
-    const resources = context.getResources();
-    const animation = resources.getIdentifier(`NSMenuAnimation_${horizontal}_${above ? 'above' : 'below'}`, 'style', context.getPackageName());
-    if (animation > 0) {
-        popup.setAnimationStyle(animation);
-    }
+    // the window animations (xml) can only scale from a corner of the popup: the menu grows from the anchor edge it hangs on instead
+    popup.setAnimationStyle(0);
     popup.setOnDismissListener(new android.widget.PopupWindow.OnDismissListener({ onDismiss }));
     popup.showAtLocation(anchor.getRootView(), android.view.Gravity.NO_GRAVITY, x, y);
+    const decor = scroll.getRootView();
+    decor.setPivotX(Math.min(Math.max(anchorLocation[0] + anchor.getWidth() / 2 - x, 0), width));
+    decor.setPivotY(above ? height : 0);
+    decor.setScaleX(MENU_ENTER_SCALE);
+    decor.setScaleY(MENU_ENTER_SCALE);
+    decor.setAlpha(0);
+    decor.animate().scaleX(1).scaleY(1).alpha(1).setDuration(MENU_ENTER_MS).setInterpolator(new android.view.animation.DecelerateInterpolator(1.5)).start();
 }
