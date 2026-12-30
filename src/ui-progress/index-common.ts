@@ -19,6 +19,8 @@ export interface ProgressBase extends ProgressProperties {}
 export abstract class ProgressBase extends NSProgress {
     @cssProperty progressColor: Color;
     @cssProperty progressBackgroundColor: Color;
+    /** Android: the gap between the indicator and the track, 4 when `wavy` */
+    @cssProperty trackGap: CoreTypes.LengthType;
     public startAnimating() {
         this.busy = true;
     }
@@ -57,6 +59,13 @@ export const trackCornerRadiusProperty = new CssProperty<Style, CoreTypes.Length
     valueConverter: Length.parse
 });
 trackCornerRadiusProperty.register(Style);
+
+export const trackGapProperty = new CssProperty<Style, CoreTypes.LengthType>({
+    name: 'trackGap',
+    cssName: 'track-gap',
+    valueConverter: Length.parse
+});
+trackGapProperty.register(Style);
 
 busyProperty.register(ProgressBase);
 indeterminateProperty.register(ProgressBase);
