@@ -66,6 +66,7 @@ Same API as the core `SegmentedBar`, and `SegmentedBar` adds:
 
 | Property | |
 |---|---|
+| `expressive` | Android: a Material 3 Expressive connected button group (Material 1.13+, the default is `1.14.0`): tonal buttons 2dp apart, the checked one fully round, the others with small inner corners, animated by the group. Read when the native view is created. No effect on iOS |
 | `apportionsSegmentWidthsByContent` | `true` (default): a segment is as wide as its content. `false`: all the segments are as wide as the widest. With an explicit `width` on the bar, the extra width is shared between the segments |
 
 `SegmentedBarItem` adds:

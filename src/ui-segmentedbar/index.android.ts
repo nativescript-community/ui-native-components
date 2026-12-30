@@ -1,4 +1,5 @@
 import { createNativeFormattedText } from '@nativescript-community/ui-core/formatted-text';
+import { inflateLayout } from '@nativescript-community/ui-core/android/utils';
 import { Utils } from '@nativescript/core';
 import { itemsProperty, selectedIndexProperty } from '@nativescript/core/ui/segmented-bar/segmented-bar-common';
 import { SegmentedBarBase, SegmentedBarItem, apportionsSegmentWidthsByContentProperty } from './index-common';
@@ -17,9 +18,11 @@ export class SegmentedBar extends SegmentedBarBase {
     declare nativeViewProtected: ToggleGroup;
     items: SegmentedBarItem[];
     apportionsSegmentWidthsByContent: boolean;
+    expressive: boolean;
 
     public createNativeView() {
-        return new com.google.android.material.button.MaterialButtonToggleGroup(this._context);
+        // the expressive group takes its shapes, its spacing and its animation from its style
+        return this.expressive ? (inflateLayout(this._context, 'ns_ui_segmented_group_expressive') as ToggleGroup) : new com.google.android.material.button.MaterialButtonToggleGroup(this._context);
     }
 
     public initNativeView(): void {
@@ -102,7 +105,9 @@ export class SegmentedBar extends SegmentedBarBase {
     private insertItem(item: SegmentedBarItem) {
         // the R classes are not in the metadata of the apps: the attribute is found by name
         const style = this._context.getResources().getIdentifier('materialButtonOutlinedStyle', 'attr', this._context.getPackageName());
-        const button = new com.google.android.material.button.MaterialButton(this._context, null, style);
+        const button = this.expressive
+            ? (inflateLayout(this._context, 'ns_ui_segmented_button_expressive') as com.google.android.material.button.MaterialButton)
+            : new com.google.android.material.button.MaterialButton(this._context, null, style);
         const height = Utils.layout.toDevicePixels(SEGMENT_HEIGHT);
         // no touch target insets
         button.setInsetTop(0);
