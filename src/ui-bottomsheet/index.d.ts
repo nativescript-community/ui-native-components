@@ -5,9 +5,9 @@
  */
 
 import { View, ViewBase } from '@nativescript/core';
-import { BottomSheetDetent, BottomSheetOptions, ShownBottomSheetData } from './index-common';
+import { BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, ShownBottomSheetData } from './index-common';
 
-export { BottomSheetDetent, BottomSheetOptions, ShownBottomSheetData };
+export { BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, ShownBottomSheetData };
 
 export declare abstract class ViewWithBottomSheetBase extends View {
     // used when triggering the closing of the bottomsheet
@@ -93,6 +93,16 @@ export declare abstract class ViewWithBottomSheetBase extends View {
      * @param locked `true` while the content drags something, `false` once it is done
      */
     public setBottomSheetDragLocked(locked: boolean): void;
+
+    /**
+     * (Android only) Whether this view takes part in the nested scrolling of the sheet, which is what lets a scrolled child and the drag of the sheet hand the touches to each other.
+     * `undefined` (default): the library decides, it turns it on for ScrollView, ListView, WebView and the `trackingScrollView` when the sheet opens.
+     * `false`: never. A scroll view that has nothing to scroll should be set to `false`, or the sheet cannot be dragged from its content.
+     * `true`: also for a view the library does not know.
+     * It can be changed while the sheet is shown. Ignored on iOS, where UIKit hands a drag at the top of a scroll view to the sheet.
+     * @platform android
+     */
+    public bottomSheetNestedScrolling?: boolean;
 }
 export function install(): void;
 
@@ -103,5 +113,6 @@ declare module '@nativescript/core/ui/core/view' {
         setBottomSheetDetentIndex(index: number, animated?: boolean): void;
         getBottomSheetDetentIndex(): number;
         setBottomSheetDragLocked(locked: boolean): void;
+        bottomSheetNestedScrolling?: boolean;
     }
 }

@@ -63,8 +63,14 @@ Options of `showBottomSheet`:
 | `peekHeight`, `skipCollapsedState` | legacy: use `detents` |
 | `scrollExpands`, `edgeAttachedInCompactHeight` | iOS only |
 | `trackingScrollView`, `windowSoftInputMode`, `keepStatusBarStyle` | Android only |
+| `skipCollapsed` | Android only: only sets `BottomSheetBehavior.skipCollapsed`, so a fling down closes the sheet (`skipCollapsedState` also expands it) |
+| `dimAmount`, `maxHeight` | Android only: the darkness of the scrim (0-1) and the tallest the sheet can be (dip, or `{ fraction }` of the screen) |
+| `onDetentsMeasured(heightsDp)` | Android only: the height in dip of each detent, once the sheet is laid out |
+| `onHandle(handle)` | a read-only, live handle: `view`, and on Android `behavior`, `window`, `state`, `detentCount`, `detentHeights` |
 
 A scrollable content (`ScrollView`, `ListView`, `@nativescript-community/ui-collectionview`) scrolls before the sheet moves on both platforms.
+
+On Android the sheet turns nested scrolling on for the scroll views of its content when it opens. A scroll view that has nothing to scroll must not take part in it, or the sheet cannot be dragged from its content: set `view.bottomSheetNestedScrolling = false` (in svelte: `<scrollview bottomSheetNestedScrolling={false}>`). It can be changed while the sheet is shown, and `true` turns it on for a view the library does not know.
 
 {{ load:../../tools/readme/demos-and-development.md }}
 {{ load:../../tools/readme/questions.md }}
