@@ -157,6 +157,12 @@
             ],
             "@nativescript-community/ui-appbar/*": [
                 "src/ui-appbar/*"
+            ],
+            "@nativescript-community/ui-overlay": [
+                "src/ui-overlay/index"
+            ],
+            "@nativescript-community/ui-overlay/*": [
+                "src/ui-overlay/*"
             ]
         }
     }

@@ -1,0 +1,46 @@
+{
+    "name": "@nativescript-community/ui-overlay",
+    "version": "1.14.0",
+    "description": "Show any view over the content of the window, above the frame and its pages (Android; no-op on iOS).",
+    "main": "./index",
+    "sideEffects": false,
+    "typings": "./index.d.ts",
+    "scripts": {
+        "tsc": "cpy '**/*.d.ts' '../../packages/ui-overlay' --parents --cwd=../../src/ui-overlay && tsc  --build",
+        "readme": "readme generate -c ../../tools/readme/blueprint.json",
+        "build": "npm run tsc && npm run readme",
+        "build.watch": "npm run tsc -- -w",
+        "build.all": "npm run build",
+        "clean": "bin/rimraf ./*.d.ts ./*.js ./*.js.map ./*.tsbuildinfo ./*.mjs ./*.mjs.map ./angular ./svelte ./svelte5 ./vue* ./react"
+    },
+    "nativescript": {
+        "platforms": {
+            "android": "6.2.0",
+            "ios": "6.2.0"
+        }
+    },
+    "keywords": [
+        "NativeScript",
+        "JavaScript",
+        "Android",
+        "iOS"
+    ],
+    "author": {
+        "name": "Martin Guillon",
+        "email": "martin@akylas.fr"
+    },
+    "bugs": {
+        "url": "https://github.com/nativescript-community/ui-native-components/issues"
+    },
+    "license": "Apache-2.0",
+    "publishConfig": {
+        "access": "public"
+    },
+    "homepage": "https://github.com/nativescript-community/ui-native-components/tree/master/packages/ui-overlay#readme",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/nativescript-community/ui-native-components.git",
+        "directory": "packages/ui-overlay"
+    },
+    "readmeFilename": "README.md"
+}

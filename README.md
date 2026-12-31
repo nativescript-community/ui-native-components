@@ -30,6 +30,7 @@ Each package is independent: install only what you use.
 | [`@nativescript-community/ui-dialogs`](packages/ui-dialogs) | alert, confirm, prompt, login, action |
 | [`@nativescript-community/ui-floatingactionbutton`](packages/ui-floatingactionbutton) | Floating action button |
 | [`@nativescript-community/ui-menu`](packages/ui-menu) | Popup and context menus |
+| [`@nativescript-community/ui-overlay`](packages/ui-overlay) | Show any view over the whole window, above the frame and its pages (Android only) |
 | [`@nativescript-community/ui-progress`](packages/ui-progress) | Linear progress |
 | [`@nativescript-community/ui-refreshlayout`](packages/ui-refreshlayout) | Pull to refresh, top and bottom (chat ready) |
 | [`@nativescript-community/ui-searchbar`](packages/ui-searchbar) | Search bar |

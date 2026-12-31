@@ -1,0 +1,13 @@
+{
+    "uses": [
+        "android.app:Activity",
+        "android.view:ViewGroup",
+        "android.view:ViewGroup.LayoutParams",
+        "android.widget:FrameLayout.LayoutParams",
+        "androidx.core.graphics:Insets",
+        "androidx.core.view:OnApplyWindowInsetsListener",
+        "androidx.core.view:ViewCompat",
+        "androidx.core.view:WindowInsetsCompat",
+        "androidx.core.view:WindowInsetsCompat.Type"
+    ]
+}
