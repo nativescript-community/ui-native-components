@@ -1,0 +1,16 @@
+{
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "rootDir": "../../src/ui-overlay",
+        "outDir": "./"
+    },
+    "include": [
+        "../../src/ui-overlay/**/*.ts",
+        "../../references.d.ts",
+        "../../tools/references.d.ts",
+        "../../src/references.d.ts"
+    ],
+    "exclude": [
+        "../../src/ui-overlay/angular/**"
+    ]
+}
