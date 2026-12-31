@@ -39,6 +39,11 @@ export class SegmentedBar extends SegmentedBarBase {
     apportionsSegmentWidthsByContent: boolean;
     expressive: boolean;
 
+    private fillTint: android.content.res.ColorStateList;
+    private textTint: android.content.res.ColorStateList;
+    private layoutListener: android.view.View.OnLayoutChangeListener;
+    private restoreColorsRunnable: java.lang.Runnable;
+
     public createNativeView() {
         // the expressive group takes its shapes, its spacing and its animation from its style
         return this.expressive ? (inflateLayout(this._context, 'ns_ui_segmented_group_expressive') as ToggleGroup) : new com.google.android.material.button.MaterialButtonToggleGroup(this._context);
@@ -52,15 +57,33 @@ export class SegmentedBar extends SegmentedBarBase {
         // the segments keep the same height whatever their text
         nativeView.setBaselineAligned(false);
         const owner = new WeakRef(this);
+        // the group recolors its buttons while it animates a change and when it ends (Material 1.13+, seen in the expressive style): the colors are
+        // applied again after each checked change and on each layout of a button, which the size animation triggers until its last frame
+        this.restoreColorsRunnable = new java.lang.Runnable({
+            run() {
+                owner.get()?.applyColorsToButtons();
+            }
+        });
+        this.layoutListener = new android.view.View.OnLayoutChangeListener({
+            onLayoutChange(view) {
+                owner.get()?.applyColors(view as com.google.android.material.button.MaterialButton, false);
+            }
+        });
         const listener = new com.google.android.material.button.MaterialButtonToggleGroup.OnButtonCheckedListener({
             onButtonChecked(group, checkedId, isChecked) {
                 const _owner = owner.get();
-                if (_owner && isChecked) {
+                if (!_owner) {
+                    return;
+                }
+                if (isChecked) {
                     const newIndex = group.indexOfChild(group.findViewById(checkedId));
                     if (newIndex !== _owner.selectedIndex) {
                         _owner.selectedIndex = newIndex;
                     }
                 }
+                _owner.applyColorsToButtons();
+                // after what the group does once all its listeners are called
+                group.post(_owner.restoreColorsRunnable);
             }
         });
         nativeView.addOnButtonCheckedListener(listener);
@@ -73,6 +96,11 @@ export class SegmentedBar extends SegmentedBarBase {
             nativeView.removeOnButtonCheckedListener(nativeView.listener);
             nativeView.listener = null;
         }
+        if (this.restoreColorsRunnable) {
+            nativeView?.removeCallbacks(this.restoreColorsRunnable);
+        }
+        this.restoreColorsRunnable = null;
+        this.layoutListener = null;
         super.disposeNativeView();
     }
 
@@ -92,6 +120,7 @@ export class SegmentedBar extends SegmentedBarBase {
         } else {
             button.setIcon(null);
         }
+        button.setContentDescription(item.accessibilityLabel || null);
     }
 
     updateItem(item: SegmentedBarItem) {
@@ -134,21 +163,30 @@ export class SegmentedBar extends SegmentedBarBase {
         button.setMinHeight(height);
         button.setMinimumHeight(height);
         this.applyItem(button, item);
-        this.applyColors(button);
+        button.addOnLayoutChangeListener(this.layoutListener);
         this.nativeViewProtected.addView(button, this.createLayoutParams(item));
+        this.applyColors(button);
     }
 
     // the chosen segment uses the selected colors, the others the plain ones, each falling back to the other when it is the only one set
-    private applyColors(button: com.google.android.material.button.MaterialButton) {
+    private updateTints() {
         const fill = this.backgroundColor;
         const selectedFill = this.selectedBackgroundColor;
-        if (fill || selectedFill) {
-            button.setBackgroundTintList(createCheckedColorStateList(selectedFill || fill, fill || selectedFill));
-        }
+        this.fillTint = fill || selectedFill ? createCheckedColorStateList(selectedFill || fill, fill || selectedFill) : null;
         const text = this.color;
         const selectedText = this.selectedTextColor;
-        if (text || selectedText) {
-            button.setTextColor(createCheckedColorStateList(selectedText || text, text || selectedText));
+        this.textTint = text || selectedText ? createCheckedColorStateList(selectedText || text, text || selectedText) : null;
+    }
+
+    // `force`: the tint is given again even when the button still has the same list, a color set on its drawable in the meantime is replaced
+    private applyColors(button: com.google.android.material.button.MaterialButton, force = true) {
+        if (this.fillTint && (force || !this.fillTint.equals(button.getBackgroundTintList()))) {
+            // the button ignores a list it already holds
+            force && button.setBackgroundTintList(null);
+            button.setBackgroundTintList(this.fillTint);
+        }
+        if (this.textTint && (force || !this.textTint.equals(button.getTextColors()))) {
+            button.setTextColor(this.textTint);
         }
     }
 
@@ -157,24 +195,28 @@ export class SegmentedBar extends SegmentedBarBase {
         if (!nativeView) {
             return;
         }
-        for (let index = 0; index < (this.items?.length ?? 0); index++) {
-            const button = nativeView.getChildAt(index) as com.google.android.material.button.MaterialButton;
-            button && this.applyColors(button);
+        for (let index = 0; index < nativeView.getChildCount(); index++) {
+            this.applyColors(nativeView.getChildAt(index) as com.google.android.material.button.MaterialButton);
         }
+    }
+
+    private updateColors() {
+        this.updateTints();
+        this.applyColorsToButtons();
     }
 
     // the background color is the fill of the segments: the group itself stays transparent
     _redrawNativeBackground() {
-        this.applyColorsToButtons();
+        this.updateColors();
     }
     [colorProperty.setNative]() {
-        this.applyColorsToButtons();
+        this.updateColors();
     }
     [selectedBackgroundColorProperty.setNative]() {
-        this.applyColorsToButtons();
+        this.updateColors();
     }
     [selectedTextColorProperty.setNative]() {
-        this.applyColorsToButtons();
+        this.updateColors();
     }
 
     [selectedIndexProperty.getDefault](): number {
@@ -197,6 +239,7 @@ export class SegmentedBar extends SegmentedBarBase {
     }
     [itemsProperty.setNative](value: SegmentedBarItem[]) {
         this.nativeViewProtected.removeAllViews();
+        this.updateTints();
         value?.forEach((item) => this.insertItem(item));
         selectedIndexProperty.coerce(this);
         // new buttons have none checked, and coercing does not set again a value that did not change
