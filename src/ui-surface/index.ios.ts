@@ -53,6 +53,14 @@ export class Surface extends LiquidGlass {
         this.setMeasuredDimension(this.getMeasuredWidth() + horizontal, this.getMeasuredHeight() + vertical);
     }
 
+    // The core clips the layer to the border radius each time the style is applied (when a page comes back, the css state changes...): the shadow is outside of the bounds, so it must not be clipped
+    _setNativeClipToBounds() {
+        super._setNativeClipToBounds();
+        if (this.elevation && this.nativeViewProtected) {
+            this.nativeViewProtected.clipsToBounds = false;
+        }
+    }
+
     // the capsule shape, unless the style has a border-radius
     onLayout(left: number, top: number, right: number, bottom: number): void {
         super.onLayout(left, top, right, bottom);
