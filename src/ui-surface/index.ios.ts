@@ -1,7 +1,9 @@
 import { Color, Utils } from '@nativescript/core';
 import { LiquidGlass } from '@nativescript/core/ui/layouts/liquid-glass';
 import { supportsGlass } from '@nativescript/core/utils/constants';
-import { SurfaceProperties, SurfaceVariant, interactiveProperty, tintProperty, variantProperty } from './index-common';
+import { SurfaceProperties, SurfaceVariant, elevationProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
+
+const SHADOW_LAYER = 'ui-surface.shadow';
 export * from './index-common';
 
 /**
@@ -60,6 +62,49 @@ export class Surface extends LiquidGlass {
             view.layer.cornerRadius = height / 2;
             view.layer.cornerCurve = 'continuous';
         }
+        this.updateShadow();
+    }
+
+    // The shadow is a layer inside the glass view, under what the view draws, and it only shows outside of the shape (a layer shadow of the glass itself would show through it as a grey fill).
+    // Being in the layer of the view it moves and scales with it when the glass reacts to a touch.
+    private updateShadow() {
+        const view = this.nativeViewProtected;
+        if (!view) {
+            return;
+        }
+        const layer = view.layer;
+        const sublayers = layer.sublayers;
+        let shadow: CALayer;
+        for (let index = 0; index < (sublayers?.count ?? 0); index++) {
+            if (sublayers.objectAtIndex(index).name === SHADOW_LAYER) {
+                shadow = sublayers.objectAtIndex(index);
+            }
+        }
+        if (!this.elevation) {
+            shadow?.removeFromSuperlayer();
+            return;
+        }
+        if (!shadow) {
+            shadow = CALayer.layer();
+            shadow.name = SHADOW_LAYER;
+            layer.insertSublayerAtIndex(shadow, 0);
+        }
+        layer.masksToBounds = false;
+        const { width, height } = view.bounds.size;
+        const shape = UIBezierPath.bezierPathWithRoundedRectCornerRadius(CGRectMake(0, 0, width, height), layer.cornerRadius);
+        shadow.frame = view.bounds;
+        shadow.shadowColor = UIColor.blackColor.CGColor;
+        shadow.shadowOpacity = 0.28;
+        shadow.shadowOffset = CGSizeMake(0, this.elevation);
+        shadow.shadowRadius = this.elevation * 1.6;
+        shadow.shadowPath = shape.CGPath;
+        const outside = UIBezierPath.bezierPathWithRect(CGRectMake(-100, -100, width + 200, height + 200));
+        outside.appendPath(shape);
+        const mask = CAShapeLayer.layer();
+        mask.path = outside.CGPath;
+        mask.fillRule = 'even-odd';
+        mask.frame = view.bounds;
+        shadow.mask = mask;
     }
 
     [variantProperty.setNative](value: SurfaceVariant) {
@@ -71,7 +116,11 @@ export class Surface extends LiquidGlass {
     [tintProperty.setNative](value: Color) {
         this.updateEffect();
     }
+    [elevationProperty.setNative](value: number) {
+        this.updateShadow();
+    }
 }
 variantProperty.register(Surface);
 interactiveProperty.register(Surface);
 tintProperty.register(Surface);
+elevationProperty.register(Surface);

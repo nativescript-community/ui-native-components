@@ -16,6 +16,11 @@ export interface SurfaceProperties {
     interactive: boolean;
     /** iOS: tint of the glass. Android: ignored (use `background-color`) */
     tint: Color;
+    /**
+     * The height of the shadow, in dp. Android: the elevation of the surface (6 when not set, 0 for `clear`). iOS: no shadow when not set; the shadow is a layer of the glass view
+     * (outside of its shape only, a layer shadow would show through the glass), so it moves and scales with the glass when it reacts to a touch.
+     */
+    elevation: number;
 }
 
 /**
@@ -27,3 +32,5 @@ export const variantProperty = new Property<any, SurfaceVariant>({ name: 'varian
 export const interactiveProperty = new Property<any, boolean>({ name: 'interactive', defaultValue: false, valueConverter: (v: any) => v === true || v === 'true' });
 /** iOS: tint of the glass. Android: ignored (use `background-color`) */
 export const tintProperty = new Property<any, Color>({ name: 'tint', equalityComparer: Color.equals, valueConverter: (v) => new Color(v) });
+/** The height of the shadow (dp). See `SurfaceProperties.elevation`. */
+export const elevationProperty = new Property<any, number>({ name: 'elevation', valueConverter: (v: any) => (v === undefined || v === null ? undefined : Number(v)) });

@@ -1,5 +1,5 @@
 import { Background, Color, GridLayout, Utils, backgroundColorProperty, backgroundInternalProperty } from '@nativescript/core';
-import { SurfaceProperties, SurfaceVariant, interactiveProperty, tintProperty, variantProperty } from './index-common';
+import { SurfaceProperties, SurfaceVariant, elevationProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
 export * from './index-common';
 
 const ELEVATION_DP = 6;
@@ -49,7 +49,7 @@ export class Surface extends GridLayout {
         view.setBackground(background);
         // the children follow the shape, the shadow follows the background
         view.setClipToOutline(true);
-        view.setElevation(clear ? 0 : dp(ELEVATION_DP));
+        view.setElevation(clear ? 0 : dp(this.elevation ?? ELEVATION_DP));
     }
 
     [variantProperty.setNative](value: SurfaceVariant) {
@@ -57,6 +57,9 @@ export class Surface extends GridLayout {
     }
     [interactiveProperty.setNative](value: boolean) {}
     [tintProperty.setNative](value: Color) {}
+    [elevationProperty.setNative](value: number) {
+        this.updateLook();
+    }
     [backgroundColorProperty.setNative](value: Color) {
         this.mUserColor = value instanceof Color ? value : value ? new Color(value as any) : null;
         this.updateLook();
@@ -70,3 +73,4 @@ export class Surface extends GridLayout {
 variantProperty.register(Surface);
 interactiveProperty.register(Surface);
 tintProperty.register(Surface);
+elevationProperty.register(Surface);
