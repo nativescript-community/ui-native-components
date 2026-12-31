@@ -59,7 +59,31 @@ Svelte 5 reads an attribute starting with `on` as an event handler: `onBackgroun
 
 ## API
 
-Same API as the core `Switch`, plus `onBackgroundColor` (track color when on).
+Same API as the core `Switch`, plus:
+
+| Property / event | | |
+|---|---|---|
+| `onBackgroundColor` | track color when on | both |
+| `controlled` | the switch never changes `checked` by itself: a tap fires `toggle`, the thumb stays, and the owner accepts by setting `checked` | both |
+| `toggle` | fired when the person toggles the switch (`value` is the requested state), never when `checked` is set from code | both |
+| `checkedTrackColor`, `uncheckedTrackColor` | track color per state | Android |
+| `checkedTrackOutlineColor`, `uncheckedTrackOutlineColor` | track outline color per state | Android |
+| `checkedThumbColor`, `uncheckedThumbColor` | thumb color per state | Android |
+| `thumbIcon`, `thumbIconColor` | icon in the thumb while on (an `ImageSource`, `res://name` or a file path) | Android |
+
+A color that is not set keeps the Material look, and so do the disabled states.
+
+```xml
+<Switch checked="false" controlled="true" toggle="onToggle"
+        checkedTrackColor="#6750a4" uncheckedTrackOutlineColor="#79747e" thumbIcon="res://ic_check" />
+```
+
+```ts
+function onToggle(event: SwitchToggleEventData) {
+    // the switch has not moved: accept the change, or leave `saved` as it is to refuse it
+    save(event.value).then(() => (saved = event.value));
+}
+```
 
 {{ load:../../tools/readme/demos-and-development.md }}
 {{ load:../../tools/readme/questions.md }}
