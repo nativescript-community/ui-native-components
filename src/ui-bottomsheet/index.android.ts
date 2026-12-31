@@ -267,7 +267,12 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         }
         behavior.setState(this.stateForDetentIndex(options.initialDetentIndex || 0));
         this.updateDimForState(behavior.getState());
-        options.onDetentsMeasured?.(heights.map((height) => Math.round(Utils.layout.toDeviceIndependentPixels(height))));
+        try {
+            options.onDetentsMeasured?.(heights.map((height) => Math.round(Utils.layout.toDeviceIndependentPixels(height))));
+        } catch (error) {
+            // runs from a posted Runnable: do not let a listener error escape into the Java side
+            console.error('ui-bottomsheet: onDetentsMeasured failed', error);
+        }
     }
 
     /**
@@ -345,7 +350,12 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     protected _showNativeBottomSheet(parent: View, options: BottomSheetOptions) {
         this._bottomSheetOptions = options;
         this._commonShowNativeBottomSheet(parent, options);
-        options.onHandle?.(this.createBottomSheetHandle());
+        try {
+            options.onHandle?.(this.createBottomSheetHandle());
+        } catch (error) {
+            // the sheet is already registered: a throwing listener must not leave it half shown
+            console.error('ui-bottomsheet: onHandle failed', error);
+        }
         const that = new WeakRef(this);
         const domId = this._domId;
         const bottomSheetOptions: BottomSheetDataOptions = {
@@ -519,7 +529,8 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                 owner._bottomSheetBehavior = behavior;
                 const window = fragment.getDialog().getWindow();
                 owner._bottomSheetWindow = window;
-                const dimAmount = bottomSheetOptions.options?.disableDimBackground === true ? undefined : bottomSheetOptions.options?.dimAmount;
+                const requestedDim = bottomSheetOptions.options?.dimAmount;
+                const dimAmount = bottomSheetOptions.options?.disableDimBackground === true || typeof requestedDim !== 'number' || isNaN(requestedDim) ? undefined : requestedDim;
                 if (dimAmount !== undefined) {
                     window.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
                     window.setDimAmount(Math.min(1, Math.max(0, dimAmount)));
