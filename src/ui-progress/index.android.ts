@@ -24,7 +24,7 @@ export class Progress extends ProgressBase {
         indicator.setWavelengthDeterminate(value ? px(40) : 0);
         indicator.setWavelengthIndeterminate(value ? px(20) : 0);
         // the track starts after the indicator, with a gap (4 in the wavy style): without it the track shows behind the wave
-        if (this.style.trackGap === undefined) {
+        if (this.trackGap === undefined) {
             indicator.setIndicatorTrackGapSize(value ? px(4) : 0);
         }
     }
