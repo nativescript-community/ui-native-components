@@ -78,7 +78,7 @@ export class Switch extends SwitchBase {
     }
 
     disposeNativeView() {
-        this.nativeViewProtected.setOnCheckedChangeListener(null);
+        this.nativeViewProtected?.setOnCheckedChangeListener(null);
         this.thumbIconDrawable = null;
         super.disposeNativeView();
     }
@@ -116,7 +116,16 @@ export class Switch extends SwitchBase {
     // the core Switch paints the inherited text color on the thumb as a color filter, and a drawable draws its filter before its tint
     [colorProperty.setNative](value: Color | number) {
         (NSSwitch.prototype as any)[colorProperty.setNative].call(this, value);
-        if (this.checkedThumbColor || this.uncheckedThumbColor || this.thumbIconColor || this.thumbIcon) {
+        if (
+            this.checkedThumbColor ||
+            this.uncheckedThumbColor ||
+            this.checkedTrackColor ||
+            this.uncheckedTrackColor ||
+            this.checkedTrackOutlineColor ||
+            this.uncheckedTrackOutlineColor ||
+            this.thumbIconColor ||
+            this.thumbIcon
+        ) {
             this.clearColorFilters();
         }
     }
