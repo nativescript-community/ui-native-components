@@ -337,6 +337,10 @@ export class AppBar extends AppBarBase {
 
     /** `collapsible`: collapses the SearchView action, the listener raises `searchCancel` */
     private collapseSearchItem() {
+        // the collapse listener runs before the action is really collapsed (and sets `searchExpanded` to false first): a `searchCancel` handler that calls `closeSearch()` must not collapse again
+        if (!this.searchExpanded) {
+            return false;
+        }
         const item = (this.nativeViewProtected as androidx.appcompat.widget.Toolbar)?.getMenu()?.findItem(SEARCH_ITEM_ID);
         return !!item && item.isActionViewExpanded() && item.collapseActionView();
     }

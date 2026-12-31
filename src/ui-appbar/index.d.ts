@@ -48,7 +48,7 @@ export class AppBar extends ActionBar {
     readonly searchText: string;
     /**
      * true while the search is open (Android: the `collapsible` action, the full screen search of `bar` or the field of `inline` is expanded; iOS: the search controller is active), also with an empty text.
-     * Read only: listen to `searchExpandedChange` (a `PropertyChangeData`), open it with `focusSearch()` and close it with `closeSearch()`
+     * Read only: listen to `searchExpandedChange` (a `PropertyChangeData`) and close it with `closeSearch()`. `focusSearch()` opens it on iOS and Android `inline` only
      */
     readonly searchExpanded: boolean;
     /**
