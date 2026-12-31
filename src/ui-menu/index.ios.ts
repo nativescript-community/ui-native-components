@@ -3,6 +3,9 @@ import { Application, FormattedString, ImageSource, Label, Utils, View } from '@
 import { ContextMenuOptions, MenuItem, MenuPlacement, ShowMenuOptions, getSections } from './index-common';
 export * from './index-common';
 
+/** the system menu follows the system appearance: nothing to set, so the same call works on both platforms */
+export function setMenuColors() {}
+
 function getIcon(icon: string | ImageSource | FormattedString): UIImage {
     if (!icon) {
         return null;
