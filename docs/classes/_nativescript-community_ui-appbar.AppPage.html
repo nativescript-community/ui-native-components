@@ -15,7 +15,7 @@
 <div class="tsd-comment tsd-typography"><p>The attributes of an <code>&lt;appPage&gt;</code> (on top of the core <code>Page</code> ones): the JSX typings of the svelte bindings are built
 from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</code>.</p>
 </div></section>
-<section class="tsd-panel tsd-hierarchy" data-refl="77">
+<section class="tsd-panel tsd-hierarchy" data-refl="80">
 <h4>Hierarchy (<a href="../hierarchy.html#@nativescript-community/ui-appbar.AppPage">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="../interfaces/_nativescript-community_ui-appbar.AppPageProperties.html" class="tsd-signature-type tsd-kind-interface">AppPageProperties</a></li>
@@ -23,8 +23,8 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">AppPage</span></li></ul></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-appbar/index.d.ts:72</li>
-<li>Defined in packages/ui-appbar/index.d.ts:73</li></ul></aside>
+<li>Defined in packages/ui-appbar/index.d.ts:90</li>
+<li>Defined in packages/ui-appbar/index.d.ts:91</li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -36,7 +36,8 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 </div></section>
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#dynamicelevationoffset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a>
+<div class="tsd-index-list"><a href="#bottomsheetnestedscrolling" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling?</span></a>
+<a href="#dynamicelevationoffset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a>
 <a href="#elevation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a>
 <a href="#overlay" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>overlay</span></a>
 <a href="#ripplecolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a>
@@ -72,6 +73,11 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
 <section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="bottomsheetnestedscrolling"><code class="tsd-tag">Optional</code><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling</span><a href="#bottomsheetnestedscrolling" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">bottomSheetNestedScrolling</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in packages/ui-bottomsheet/index.d.ts:116</li></ul></aside></section>
+<section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="dynamicelevationoffset"><span>dynamic<wbr/>Elevation<wbr/>Offset</span><a href="#dynamicelevationoffset" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">dynamicElevationOffset</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>@nativescript-community/ui-core <a href="../functions/_nativescript-community_ui-core.installMixins.html" class="tsd-kind-function">installMixins</a>.</p>
@@ -93,7 +99,7 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <div class="tsd-comment tsd-typography"><p>views anchored to the page (a FAB, a bottom bar...): Android: not part of the scrolling content, which is taller than the screen while the bar is expanded</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-appbar/index.d.ts:75</li></ul></aside></section>
+<li>Defined in packages/ui-appbar/index.d.ts:93</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ripplecolor"><span>ripple<wbr/>Color</span><a href="#ripplecolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">rippleColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div>
@@ -124,7 +130,7 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <div class="tsd-comment tsd-typography"><p>Android <code>searchMode=&quot;bar&quot;</code>: the content of the full screen search (suggestions, results). Ignored on iOS</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-appbar/index.d.ts:77</li></ul></aside></section></section></details>
+<li>Defined in packages/ui-appbar/index.d.ts:95</li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -158,7 +164,7 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <li><span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">args</span>: <span class="tsd-signature-type">any</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-bottomsheet/index.d.ts:101</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomsheet/index.d.ts:111</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getbottomsheetdetentindex"><span>get<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span><a href="#getbottomsheetdetentindex" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -167,7 +173,7 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-bottomsheet/index.d.ts:104</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomsheet/index.d.ts:114</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="requestfocus"><span>request<wbr/>Focus</span><a href="#requestfocus" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -190,7 +196,7 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">animated</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-bottomsheet/index.d.ts:103</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomsheet/index.d.ts:113</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setbottomsheetdraglocked"><span>set<wbr/>Bottom<wbr/>Sheet<wbr/>Drag<wbr/>Locked</span><a href="#setbottomsheetdraglocked" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -203,7 +209,7 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <li><span><span class="tsd-kind-parameter">locked</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-bottomsheet/index.d.ts:105</li></ul></aside></div></li></ul></section>
+<li>Defined in packages/ui-bottomsheet/index.d.ts:115</li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="showbottomsheet"><span>show<wbr/>Bottom<wbr/>Sheet</span><a href="#showbottomsheet" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -216,7 +222,7 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <li><span><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/_nativescript-community_ui-bottomsheet.BottomSheetOptions.html" class="tsd-signature-type tsd-kind-interface">BottomSheetOptions</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ViewBase</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-bottomsheet/index.d.ts:102</li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in packages/ui-bottomsheet/index.d.ts:112</li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -234,7 +240,7 @@ from this interface. Merged into the <code>AppPage</code> of <code>index.d.ts</c
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
 <div><a href="#constructor" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
-<div><a href="#dynamicelevationoffset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a><a href="#elevation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#overlay"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>overlay</span></a><a href="#ripplecolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a><a href="#ripplecoloralpha"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a><a href="#scrollbehavior" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>scroll<wbr/>Behavior</span></a><a href="#searchcontent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>search<wbr/>Content</span></a></div></details>
+<div><a href="#bottomsheetnestedscrolling"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling</span></a><a href="#dynamicelevationoffset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a><a href="#elevation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#overlay"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>overlay</span></a><a href="#ripplecolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a><a href="#ripplecoloralpha"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a><a href="#scrollbehavior" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>scroll<wbr/>Behavior</span></a><a href="#searchcontent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>search<wbr/>Content</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
 <div><a href="#_getrootfragmentmanager"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>_<wbr/>get<wbr/>Root<wbr/>Fragment<wbr/>Manager</span></a><a href="#clearfocus"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clear<wbr/>Focus</span></a><a href="#closebottomsheet"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>close<wbr/>Bottom<wbr/>Sheet</span></a><a href="#getbottomsheetdetentindex"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span></a><a href="#requestfocus"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>request<wbr/>Focus</span></a><a href="#setbottomsheetdetentindex"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span></a><a href="#setbottomsheetdraglocked"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bottom<wbr/>Sheet<wbr/>Drag<wbr/>Locked</span></a><a href="#showbottomsheet"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>show<wbr/>Bottom<wbr/>Sheet</span></a></div></details></div></details></div>
 <div class="site-menu">

@@ -126,7 +126,10 @@ Same API as the core `SegmentedBar`, and `SegmentedBar` adds:
 
 | Property | |
 |---|---|
+| `expressive` | Android: a Material 3 Expressive connected button group (Material 1.13+, the default is `1.14.0`): tonal buttons 2dp apart, the checked one fully round, the others with small inner corners, animated by the group. Read when the native view is created. No effect on iOS |
 | `apportionsSegmentWidthsByContent` | `true` (default): a segment is as wide as its content. `false`: all the segments are as wide as the widest. With an explicit `width` on the bar, the extra width is shared between the segments |
+| `backgroundColor`, `color` | Fill and text color of the segments. Android: the group itself stays transparent, the colors apply to each segment (the checked one uses the selected colors below, each falls back to the other when it is the only one set). The colors are applied again after each change of the chosen segment and while the group animates it, so the group cannot replace them |
+| `selectedBackgroundColor`, `selectedTextColor` | Fill and text color of the chosen segment |
 
 `SegmentedBarItem` adds:
 
@@ -135,6 +138,7 @@ Same API as the core `SegmentedBar`, and `SegmentedBar` adds:
 | `src` | icon: file, resource, url, `font://`, `sys://` (SF Symbol), an ImageSource or a FormattedString (spans drawn into an icon) |
 | `formattedText` | spans. On iOS they are drawn as an image (`UISegmentedControl` only shows plain titles). Uses `@nativescript-community/text` when installed (optional) |
 | `width` | width of the segment in dip. Automatic (the width of the content) when not set |
+| `accessibilityLabel` | what a screen reader says for the segment instead of its title, needed by an icon only segment. Android: the content description of the segment. iOS: the accessibility label of the icon image (a segment with a title reads its title) |
 
 The `selectedIndex` is kept when the `items` are replaced: the segment at that index is selected again.
 
