@@ -44,10 +44,28 @@ export {
  */
 export interface AppBar extends AppBarProperties {}
 export class AppBar extends ActionBar {
-    /** closes an expanded `inline` search. Returns true when there was one to close (use it in a back button handler) */
+    /** the current text of the search (read only). Emptied when the search closes */
+    readonly searchText: string;
+    /**
+     * true while the search is open (Android: the `collapsible` action, the full screen search of `bar` or the field of `inline` is expanded; iOS: the search controller is active), also with an empty text.
+     * Read only: listen to `searchExpandedChange` (a `PropertyChangeData`) and close it with `closeSearch()`. `focusSearch()` opens it on iOS and Android `inline` only
+     */
+    readonly searchExpanded: boolean;
+    /**
+     * closes the search whatever the `searchMode` (Android `collapsible`, `bar` and `inline`, iOS search controller): the field collapses, its text is emptied and `searchCancel` is raised.
+     * Returns true when there was an open search to close (use it in a back button handler)
+     */
     closeSearch(): boolean;
     /** focuses the search field (keyboard shortcut, menu command). Returns true when the bar is searchable */
     focusSearch(): boolean;
+    /** raised (`AppBarSearchEventData`) when the text of the search changes */
+    static searchChangeEvent: string;
+    /** raised (`AppBarSearchEventData`) when the search is submitted (keyboard search key) */
+    static searchSubmitEvent: string;
+    /** raised (`AppBarSearchEventData`) when the search is closed, by the user or by `closeSearch()` */
+    static searchCancelEvent: string;
+    /** raised (a `PropertyChangeData`) when `searchExpanded` changes */
+    static searchExpandedChangeEvent: string;
     /** raised when a bottom item is tapped (`item`) */
     static bottomItemTapEvent: string;
     /** raised when the title or the subtitle is tapped. iOS: the system title is not tappable, a `small` bar (or the collapsed title of a `medium` / `large` one) is then drawn by the plugin (a custom title view): the expanded large title is not tappable */

@@ -3,7 +3,7 @@
 /// <reference types="@nativescript-community/svelte-native" preserve="true" />
 import { ActionBarElement, PageElement, registerElement, registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
 import { NavigationButton } from '@nativescript/core';
-import type { Color, EventData } from '@nativescript/core';
+import type { Color, EventData, PropertyChangeData } from '@nativescript/core';
 import { AppBar, AppBarBottomView, AppBarItem, AppBarSearchField, AppPage, AppPageOverlay, AppPageSearchContent } from '../index';
 import type { AppBarBottomItemTapEventData, AppBarItemProperties, AppBarProperties, AppBarSearchEventData, AppPageProperties } from '../index';
 
@@ -53,12 +53,20 @@ declare global {
             onsearchSubmit?: (args: AppBarSearchEventData) => void;
             'on:searchCancel'?: (args: AppBarSearchEventData) => void;
             onsearchCancel?: (args: AppBarSearchEventData) => void;
+            'on:searchExpandedChange'?: (args: PropertyChangeData) => void;
+            onsearchExpandedChange?: (args: PropertyChangeData) => void;
             'on:titleTap'?: (args: EventData) => void;
             ontitleTap?: (args: EventData) => void;
             'on:bottomItemTap'?: (args: AppBarBottomItemTapEventData) => void;
             onbottomItemTap?: (args: AppBarBottomItemTapEventData) => void;
         }
-        interface AppBarItemAttributes extends ActionItemAttributes, TemplateValues<AppBarItemProperties> {}
+        interface AppBarItemAttributes extends ActionItemAttributes, TemplateValues<AppBarItemProperties> {
+            // the nested properties of the core `ActionItem` as an attribute: `<appBarItem android.position="popup" />` (the `android` / `ios` objects of the core typings cannot be written in a template)
+            /** Android: where the action is shown, in the bar, in the bar if there is room, or in the overflow menu. Ignored on iOS */
+            'android.position'?: 'actionBar' | 'actionBarIfRoom' | 'popup';
+            /** iOS: the side of the navigation bar of the action. Ignored on Android */
+            'ios.position'?: 'left' | 'right';
+        }
         interface IntrinsicElements {
             appPage: AppPageAttributes;
             appBar: AppBarAttributes;
