@@ -424,6 +424,14 @@ export class BottomNavigation extends TabNavigationBase {
         }
         super._addChildFromBuilder(name, value);
     }
+    // a view removed later (an accessory that is shown only while something plays) takes the accessory off the controller
+    public _removeView(view: ViewBase): void {
+        if (view === this.accessory) {
+            this.accessory = undefined;
+            return;
+        }
+        super._removeView(view);
+    }
     public eachChild(callback: (child: ViewBase) => boolean) {
         super.eachChild(callback);
         if (this.accessory) {
@@ -938,6 +946,11 @@ export class BottomNavigation extends TabNavigationBase {
     }
 
     private updateItemColors(tabStripItem: TabStripItem): void {
+        // the bar items (and the index of the strip items) only exist once `setViewControllers` ran, which sets their colors itself:
+        // the tab strip css (selected-item-color...) can come first, and the NaN frame of a missing index throws on iOS 26
+        if (!tabStripItem.nativeView) {
+            return;
+        }
         updateBackgroundPositions(this.tabStrip, tabStripItem);
         this.setIconColor(tabStripItem, true);
     }
