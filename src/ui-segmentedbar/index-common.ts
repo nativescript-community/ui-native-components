@@ -46,6 +46,11 @@ export interface SegmentedBarItemProperties {
      * On iOS the spans are drawn into an image (UISegmentedControl only shows plain titles).
      */
     formattedText: FormattedString;
+    /**
+     * What a screen reader says for the segment, instead of its title. An icon only segment needs one.
+     * Android: the content description of the segment button. iOS: the accessibility label of the icon image (only an icon segment is concerned, a title segment reads its title).
+     */
+    accessibilityLabel: string;
 }
 export interface SegmentedBarItem extends SegmentedBarItemProperties {}
 
@@ -153,6 +158,12 @@ export const widthProperty = new Property<SegmentedBarItem, number>({
     valueChanged: (target) => target._update()
 });
 widthProperty.register(SegmentedBarItem);
+
+export const accessibilityLabelProperty = new Property<SegmentedBarItem, string>({
+    name: 'accessibilityLabel',
+    valueChanged: (target) => target._update()
+});
+accessibilityLabelProperty.register(SegmentedBarItem);
 
 export const apportionsSegmentWidthsByContentProperty = new Property<SegmentedBarBase, boolean>({
     name: 'apportionsSegmentWidthsByContent',

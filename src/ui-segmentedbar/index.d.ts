@@ -4,13 +4,14 @@
  * @module @nativescript-community/ui-segmentedbar
  */
 
-import { SegmentedBar as CoreSegmentedBar, SegmentedBarItemBase } from '@nativescript/core';
+import { SegmentedBar as CoreSegmentedBar, SegmentedBarItem as CoreSegmentedBarItem } from '@nativescript/core';
 import { SegmentedBarItemProperties, SegmentedBarProperties } from './index-common';
 
 export { SegmentedBarItemProperties, SegmentedBarProperties };
 
 export interface SegmentedBarItem extends SegmentedBarItemProperties {}
-export class SegmentedBarItem extends SegmentedBarItemBase {}
+// typed as a core item, which is what `SegmentedBar.items` (and the `items` attribute of the element) holds
+export class SegmentedBarItem extends CoreSegmentedBarItem {}
 
 export interface SegmentedBar extends SegmentedBarProperties {}
 export class SegmentedBar extends CoreSegmentedBar {}

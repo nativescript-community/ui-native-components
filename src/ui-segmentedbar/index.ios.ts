@@ -22,6 +22,10 @@ function applyItem(control: UISegmentedControl, item: SegmentedBarItem, index: n
             title = item.formattedText.toString();
         }
     }
+    if (item.accessibilityLabel && image) {
+        // UISegmentedControl reads the accessibility label of the image of an icon segment
+        image.accessibilityLabel = item.accessibilityLabel;
+    }
     if (title) {
         insert ? control.insertSegmentWithTitleAtIndexAnimated(title, index, false) : control.setTitleForSegmentAtIndex(title, index);
     } else if (image) {

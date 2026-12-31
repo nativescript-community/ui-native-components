@@ -1,12 +1,15 @@
 {
     "uses": [
+        "android.content.res:ColorStateList",
         "android.content.res:Resources",
         "android.graphics.drawable:BitmapDrawable",
         "android.graphics:Bitmap",
+        "android.view:View.OnLayoutChangeListener",
         "android.view:ViewGroup.LayoutParams",
         "android.widget:LinearLayout.LayoutParams",
         "com.google.android.material.button:MaterialButton",
         "com.google.android.material.button:MaterialButtonToggleGroup",
-        "com.google.android.material.button:MaterialButtonToggleGroup.OnButtonCheckedListener"
+        "com.google.android.material.button:MaterialButtonToggleGroup.OnButtonCheckedListener",
+        "java.lang:Runnable"
     ]
 }
