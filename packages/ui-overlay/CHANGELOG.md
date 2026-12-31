@@ -1,0 +1,10 @@
+# Change Log
+
+All notable changes to this project will be documented in this file.
+See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+
+## [1.15.0](https://github.com/nativescript-community/ui-native-components/compare/v1.14.0...v1.15.0) (2026-12-31)
+
+### Features
+
+* **ui-overlay:** add ui-overlay (addOverlay / removeOverlay / hasOverlay, Android) ([b1a8b7c](https://github.com/nativescript-community/ui-native-components/commit/b1a8b7c52ab1b9f454c845c822c8be0cc0287783))
