@@ -1,6 +1,7 @@
 <script lang="ts">
     import { Frame } from '@nativescript/core';
     let checked = true;
+    let controlledChecked = false;
     let value = 40;
     let busy = true;
 </script>
@@ -13,6 +14,8 @@
         <stackLayout class="demo">
             <label class="title" text={`switch: ${checked}`} />
             <uiswitch {checked} on:checkedChange={(e) => (checked = e.value)} onBackgroundColor="#ff8a39" horizontalAlignment="left" />
+            <label class="title" text={`controlled switch (the app accepts the toggle after 500 ms): ${controlledChecked}`} />
+            <uiswitch checked={controlledChecked} controlled="true" on:toggle={(e) => setTimeout(() => (controlledChecked = e.value), 500)} checkedTrackColor="#6750a4" uncheckedTrackOutlineColor="#79747e" horizontalAlignment="left" />
 
             <label class="title" text={`slider: ${Math.round(value)}`} />
             <uislider {value} minValue="0" maxValue="100" on:valueChange={(e) => (value = e.value)} />

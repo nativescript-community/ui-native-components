@@ -1,5 +1,5 @@
 import { cssProperty } from '@nativescript-community/ui-core';
-import { CSSType, Color, CssProperty, Switch as NSSwitch, Property, Style, booleanConverter } from '@nativescript/core';
+import { CSSType, Color, CssProperty, EventData, ImageSource, Switch as NSSwitch, Property, Style, booleanConverter } from '@nativescript/core';
 
 /**
  * The attributes of a `<switch>`: the JSX typings of the svelte 5 binding are built from this interface, so a
@@ -8,11 +8,44 @@ import { CSSType, Color, CssProperty, Switch as NSSwitch, Property, Style, boole
 export interface SwitchProperties {
     /** color of the track when the switch is on */
     onBackgroundColor: Color;
+    /**
+     * When true the switch never changes `checked` by itself: a tap or a drag fires `toggle` with the requested value, the native switch stays
+     * where `checked` says, and the owner accepts by setting `checked`. Setting it back is not needed to refuse.
+     * @default false
+     */
+    controlled: boolean;
+    /** @platform android color of the track when on. The other states keep the Material look. */
+    checkedTrackColor: Color;
+    /** @platform android color of the track when off. */
+    uncheckedTrackColor: Color;
+    /** @platform android color of the outline of the track when on. */
+    checkedTrackOutlineColor: Color;
+    /** @platform android color of the outline of the track when off. */
+    uncheckedTrackOutlineColor: Color;
+    /** @platform android color of the thumb when on. */
+    checkedThumbColor: Color;
+    /** @platform android color of the thumb when off. */
+    uncheckedThumbColor: Color;
+    /** @platform android color of `thumbIcon`. */
+    thumbIconColor: Color;
+    /**
+     * @platform android icon in the thumb, shown only while the switch is on (a thumb with an icon is the large one in every state, so none is set when off).
+     * An `ImageSource`, or a resource (`res://name`) or file path.
+     */
+    thumbIcon: ImageSource | string;
 }
 export interface SwitchBase extends SwitchProperties {}
 
+/** Data of the `toggle` event. */
+export interface SwitchToggleEventData extends EventData {
+    /** the state the person asked for. `checked` already has it unless the switch is `controlled`. */
+    value: boolean;
+}
+
 @CSSType('Switch')
 export abstract class SwitchBase extends NSSwitch {
+    /** Fired when the person toggles the switch (tap, drag or accessibility action), never when `checked` is set from code. */
+    public static toggleEvent = 'toggle';
     // @cssProperty progressColor: Color;
     // @cssProperty progressBackgroundColor: Color;
     // public indeterminate: boolean;
@@ -30,6 +63,33 @@ export const onBackgroundColorProperty = new Property<SwitchBase, Color>({
     valueConverter: v => new Color(v),
 });
 onBackgroundColorProperty.register(SwitchBase);
+
+export const controlledProperty = new Property<SwitchBase, boolean>({
+    name: 'controlled',
+    defaultValue: false,
+    valueConverter: booleanConverter
+});
+controlledProperty.register(SwitchBase);
+
+function colorProperty(name: string) {
+    const property = new Property<SwitchBase, Color>({
+        name,
+        equalityComparer: Color.equals,
+        valueConverter: (value) => new Color(value)
+    });
+    property.register(SwitchBase);
+    return property;
+}
+export const checkedTrackColorProperty = colorProperty('checkedTrackColor');
+export const uncheckedTrackColorProperty = colorProperty('uncheckedTrackColor');
+export const checkedTrackOutlineColorProperty = colorProperty('checkedTrackOutlineColor');
+export const uncheckedTrackOutlineColorProperty = colorProperty('uncheckedTrackOutlineColor');
+export const checkedThumbColorProperty = colorProperty('checkedThumbColor');
+export const uncheckedThumbColorProperty = colorProperty('uncheckedThumbColor');
+export const thumbIconColorProperty = colorProperty('thumbIconColor');
+
+export const thumbIconProperty = new Property<SwitchBase, ImageSource | string>({ name: 'thumbIcon' });
+thumbIconProperty.register(SwitchBase);
 // export const progressColorProperty = new CssProperty<Style, Color>({
 //     cssName: 'progress-color',
 //     name: 'progressColor',
