@@ -218,11 +218,29 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     }
 
     /**
+     * The natural height of the content: the laid out one is the sheet's, a content which stretches (a `*` row, a gesture root view) fills it.
+     */
+    measureContentHeight(parentHeight: number) {
+        const content = this.nativeViewProtected;
+        if (!content) {
+            return parentHeight;
+        }
+        const width = content.getWidth() || (content.getParent() as android.view.View)?.getWidth() || 0;
+        const { makeMeasureSpec, EXACTLY, UNSPECIFIED } = android.view.View.MeasureSpec;
+        content.measure(makeMeasureSpec(width, EXACTLY), makeMeasureSpec(parentHeight, UNSPECIFIED));
+        const measured = content.getMeasuredHeight();
+        content.requestLayout();
+        const params = content.getLayoutParams();
+        const topMargin = params instanceof android.view.ViewGroup.MarginLayoutParams ? params.topMargin : 0;
+        return measured > 0 ? measured + topMargin : content.getHeight() || parentHeight;
+    }
+
+    /**
      * Applies the `detents` option once the sheet is laid out (the available and the content heights are known)
      */
     applyDetents(sheet: android.view.View, behavior: com.google.android.material.bottomsheet.BottomSheetBehavior<android.view.View>, options: BottomSheetOptions) {
         const parentHeight = (sheet.getParent() as any as android.view.View).getHeight();
-        const contentHeight = this.nativeViewProtected?.getHeight() || parentHeight;
+        const contentHeight = this.measureContentHeight(parentHeight);
         const resolve = (detent: BottomSheetDetent) => {
             let height: number;
             if (detent === 'large') {
