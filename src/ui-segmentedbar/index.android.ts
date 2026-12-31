@@ -1,7 +1,7 @@
 import { createNativeFormattedText } from '@nativescript-community/ui-core/formatted-text';
 import { inflateLayout } from '@nativescript-community/ui-core/android/utils';
-import { Utils } from '@nativescript/core';
-import { itemsProperty, selectedIndexProperty } from '@nativescript/core/ui/segmented-bar/segmented-bar-common';
+import { Color, Utils, colorProperty } from '@nativescript/core';
+import { itemsProperty, selectedBackgroundColorProperty, selectedIndexProperty, selectedTextColorProperty } from '@nativescript/core/ui/segmented-bar/segmented-bar-common';
 import { SegmentedBarBase, SegmentedBarItem, apportionsSegmentWidthsByContentProperty } from './index-common';
 
 export { SegmentedBarItem };
@@ -10,6 +10,25 @@ type ToggleGroup = com.google.android.material.button.MaterialButtonToggleGroup 
 
 // Material 3 segmented buttons are 40dp high
 const SEGMENT_HEIGHT = 40;
+
+// android.R.attr.state_checked: the R classes are not in the metadata of the apps
+const STATE_CHECKED = 16842912;
+
+function toColor(value: string | Color) {
+    return value instanceof Color ? value : new Color(value);
+}
+
+function createCheckedColorStateList(checked: string | Color, unchecked: string | Color) {
+    const checkedState = Array.create('int', 1);
+    checkedState[0] = STATE_CHECKED;
+    const states = Array.create('[I', 2);
+    states[0] = checkedState;
+    states[1] = Array.create('int', 0);
+    const colors = Array.create('int', 2);
+    colors[0] = toColor(checked).android;
+    colors[1] = toColor(unchecked).android;
+    return new android.content.res.ColorStateList(states, colors);
+}
 
 /**
  * Android: Material 3 segmented buttons (MaterialButtonToggleGroup with outlined buttons).
@@ -115,7 +134,47 @@ export class SegmentedBar extends SegmentedBarBase {
         button.setMinHeight(height);
         button.setMinimumHeight(height);
         this.applyItem(button, item);
+        this.applyColors(button);
         this.nativeViewProtected.addView(button, this.createLayoutParams(item));
+    }
+
+    // the chosen segment uses the selected colors, the others the plain ones, each falling back to the other when it is the only one set
+    private applyColors(button: com.google.android.material.button.MaterialButton) {
+        const fill = this.backgroundColor;
+        const selectedFill = this.selectedBackgroundColor;
+        if (fill || selectedFill) {
+            button.setBackgroundTintList(createCheckedColorStateList(selectedFill || fill, fill || selectedFill));
+        }
+        const text = this.color;
+        const selectedText = this.selectedTextColor;
+        if (text || selectedText) {
+            button.setTextColor(createCheckedColorStateList(selectedText || text, text || selectedText));
+        }
+    }
+
+    private applyColorsToButtons() {
+        const nativeView = this.nativeViewProtected;
+        if (!nativeView) {
+            return;
+        }
+        for (let index = 0; index < (this.items?.length ?? 0); index++) {
+            const button = nativeView.getChildAt(index) as com.google.android.material.button.MaterialButton;
+            button && this.applyColors(button);
+        }
+    }
+
+    // the background color is the fill of the segments: the group itself stays transparent
+    _redrawNativeBackground() {
+        this.applyColorsToButtons();
+    }
+    [colorProperty.setNative]() {
+        this.applyColorsToButtons();
+    }
+    [selectedBackgroundColorProperty.setNative]() {
+        this.applyColorsToButtons();
+    }
+    [selectedTextColorProperty.setNative]() {
+        this.applyColorsToButtons();
     }
 
     [selectedIndexProperty.getDefault](): number {
