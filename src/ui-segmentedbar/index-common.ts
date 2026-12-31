@@ -27,6 +27,8 @@ export interface SegmentedBarProperties {
  * The attributes of a `<segmentedbaritem>` added to the core ones. Merged into `SegmentedBarItem` below.
  */
 export interface SegmentedBarItemProperties {
+    /** Title of the segment. */
+    title: string;
     /**
      * Icon of the segment: file, resource, url, `sys://` (SF Symbol, iOS) or `font://` (font icon) path, an ImageSource, or a FormattedString (spans drawn into an icon).
      * On iOS a segment shows either the title or the icon (the title wins).
