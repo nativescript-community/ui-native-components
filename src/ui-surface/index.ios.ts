@@ -98,8 +98,9 @@ export class Surface extends LiquidGlass {
             layer.insertSublayerAtIndex(shadow, 0);
         }
         layer.masksToBounds = false;
+        // a capsule like the glass: layer.cornerRadius is 0 when the style has a border-radius, and the cut-out of the shadow would be a rectangle
         const { width, height } = view.bounds.size;
-        const shape = UIBezierPath.bezierPathWithRoundedRectCornerRadius(CGRectMake(0, 0, width, height), layer.cornerRadius);
+        const shape = UIBezierPath.bezierPathWithRoundedRectCornerRadius(CGRectMake(0, 0, width, height), Math.min(width, height) / 2);
         shadow.frame = view.bounds;
         shadow.shadowColor = UIColor.blackColor.CGColor;
         shadow.shadowOpacity = 0.28;
