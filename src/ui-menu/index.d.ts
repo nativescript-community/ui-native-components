@@ -22,7 +22,7 @@ export interface MenuColors {
     error: string;
 }
 
-/** Android only: sets the colors of the menus */
+/** Android: sets the colors of the menus. No-op on iOS (the system menu follows the system appearance). */
 export function setMenuColors(colors: Partial<MenuColors>): void;
 
 /**
