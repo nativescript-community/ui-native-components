@@ -20,6 +20,8 @@ declare global {
             'prop:bottomSheet'?: unknown;
             /** the bottom sheet of this view is closed */
             'on:closedBottomSheet'?: (args: ShownBottomSheetData) => void;
+            /** (Android) whether this view takes part in the nested scrolling of the bottom sheet it is in; `false` for a scroll view that has nothing to scroll, so the sheet can be dragged from its content */
+            bottomSheetNestedScrolling?: boolean;
         }
     }
 }

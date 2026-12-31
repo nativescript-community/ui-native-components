@@ -203,6 +203,11 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         this.parent._addViewToNativeVisualTree = oldAddViewToNativeVisualTree;
 
         this._commonShowNativeBottomSheet(currentView, options);
+        try {
+            options.onHandle?.({ view: this });
+        } catch (error) {
+            console.error('ui-bottomsheet: onHandle failed', error);
+        }
         let controller: IMDLayoutViewController = this.viewController;
         if (!controller) {
             const nativeView = this.ios || this.nativeViewProtected;

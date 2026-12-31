@@ -39,6 +39,29 @@ export const closedSheetEvent = 'closedBottomSheet';
  */
 export type BottomSheetDetent = 'content' | 'medium' | 'large' | number | { fraction: number };
 
+/**
+ * The state of the sheet, as Material names it (Android).
+ */
+export type BottomSheetNativeState = 'dragging' | 'settling' | 'expanded' | 'collapsed' | 'hidden' | 'half_expanded';
+
+/**
+ * Read-only handle to a shown sheet, given to `onHandle`. It is live: its members always read the sheet as it is now. Drop it once the sheet is closed.
+ */
+export interface BottomSheetHandle {
+    /** The view shown in the sheet: `view.closeBottomSheet()` closes this sheet. */
+    readonly view: View;
+    /** (Android only) the `com.google.android.material.bottomsheet.BottomSheetBehavior` of the sheet. `undefined` until the sheet is on screen. */
+    readonly behavior?: any;
+    /** (Android only) the `android.view.Window` of the dialog. `undefined` until the sheet is on screen. */
+    readonly window?: any;
+    /** (Android only) the current state of the behavior. `undefined` until the sheet is on screen. */
+    readonly state?: BottomSheetNativeState;
+    /** (Android only) the number of stops of the sheet (the length of `detents`, at most 3). 0 without `detents`. */
+    readonly detentCount?: number;
+    /** (Android only) the height in pixels of each stop, from the smallest. Empty until the detents are applied. */
+    readonly detentHeights?: readonly number[];
+}
+
 export interface BottomSheetOptions {
     view: string | View; // View instance to be shown in bottom sheet. Or the name of the module to load starting from the application root.
     context?: any; // Any context you want to pass to the view shown in bottom sheet. This same context will be available in the arguments of the shownInBottomSheet event handler.
@@ -54,6 +77,11 @@ export interface BottomSheetOptions {
     ignoreBottomSafeArea?: boolean; // optional parameter to let the content reach under the bottom safe area (the home indicator on iOS, the navigation bar on Android). Default is false
     disableDimBackground?: boolean; // optional parameter to remove the dim background
     skipCollapsedState?: boolean; // optional Android parameter to skip midway state when view is greater than 50%. Default is false
+    skipCollapsed?: boolean; // (Android only) sets `BottomSheetBehavior.skipCollapsed` and nothing else (unlike `skipCollapsedState`, it does not expand the sheet), with or without `detents`. A hideable sheet then hides on any release that moves down fast enough or past the middle, instead of when the drag is over half of the collapsed height: a fling closes it. Default: the library's own (false, true for a single detent)
+    dimAmount?: number; // (Android only) how dark the scrim is, from 0 to 1, whatever the theme of the dialog says. Also turns the dim of the window on. Ignored with disableDimBackground. Default: the one of the theme (0.32 when it has none)
+    maxHeight?: number | { fraction: number }; // (Android only) the tallest the sheet can be: a height in dip, or a fraction (0-1) of the screen height. A taller content has to scroll inside the sheet. Detents are capped to it. Default: no cap
+    onDetentsMeasured?: (heightsDp: number[]) => void; // (Android only) called once the sheet is laid out and its `detents` are applied, with the height in dip of each detent from the smallest. Not called without `detents`
+    onHandle?: (handle: BottomSheetHandle) => void; // called as soon as the sheet is asked for, with a read-only handle to it (on iOS the handle only has `view`)
     peekHeight?: number; // optional parameter to set the collapsed sheet height. To work on iOS you need to set trackingScrollView.
     ignoreKeyboardHeight?: boolean; //(iOS only) A Boolean value that controls whether the height of the keyboard should affect the bottom sheet's frame when the keyboard shows on the screen. (Default: true)
     onChangeState?: onChangeStateBottomSheet; // One works to be called on the scroll of the sheet. Parameters: state (CLOSED, DRAGGING, DRAGGING, COLLAPSED) and slideOffset is the new offset of this bottom sheet within [-1,1] range. Offset increases as this bottom sheet is moving upward. From 0 to 1 the sheet is between collapsed and expanded states and from -1 to 0 it is between hidden and collapsed states.

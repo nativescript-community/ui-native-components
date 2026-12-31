@@ -1,6 +1,6 @@
 import { applyMixins } from '@nativescript-community/ui-core';
 import { AndroidActivityBackPressedEventData, Application, Color, Utils, View, fromObject } from '@nativescript/core';
-import { BottomSheetDetent, BottomSheetOptions, StateBottomSheet, ViewWithBottomSheetBase } from './index-common';
+import { BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, StateBottomSheet, ViewWithBottomSheetBase } from './index-common';
 
 export { ViewWithBottomSheetBase } from './index-common';
 
@@ -72,6 +72,8 @@ class ChangeStateBottomSheet extends com.google.android.material.bottomsheet.Bot
     }
 }
 
+const NATIVE_STATE_NAMES: Record<number, BottomSheetNativeState> = { 1: 'dragging', 2: 'settling', 3: 'expanded', 4: 'collapsed', 5: 'hidden', 6: 'half_expanded' };
+
 const DRAG_HANDLE_MARGIN = 28;
 const GRABBER_TAG = 'ui-bottomsheet-grabber';
 
@@ -89,6 +91,53 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     _bottomSheetWindow: android.view.Window;
     _onDetentChange: (index: number) => void;
     _previousNavigationBarColor: number;
+    _maxHeightPx: number | undefined;
+    _bottomSheetNestedScrolling: boolean | undefined;
+
+    get bottomSheetNestedScrolling() {
+        return this._bottomSheetNestedScrolling;
+    }
+    set bottomSheetNestedScrolling(enabled: boolean | undefined) {
+        this._bottomSheetNestedScrolling = enabled;
+        const native = this.nativeViewProtected;
+        if (enabled === undefined || !(native instanceof android.view.View) || androidx.core.view.ViewCompat.isNestedScrollingEnabled(native) === enabled) {
+            return;
+        }
+        androidx.core.view.ViewCompat.setNestedScrollingEnabled(native, enabled);
+        // the behavior finds its scrolling child when laid out
+        native.requestLayout();
+    }
+
+    createBottomSheetHandle(): BottomSheetHandle {
+        const read = <T>(getter: (owner: ViewWithBottomSheet) => T) => getter(this);
+        return {
+            view: this,
+            get behavior() {
+                return read((owner) => owner._bottomSheetBehavior);
+            },
+            get window() {
+                return read((owner) => owner._bottomSheetWindow);
+            },
+            get state() {
+                return read((owner) => (owner._bottomSheetBehavior ? NATIVE_STATE_NAMES[owner._bottomSheetBehavior.getState()] : undefined));
+            },
+            get detentCount() {
+                return read((owner) => owner._detentCount || 0);
+            },
+            get detentHeights() {
+                return read((owner) => owner._detentHeights || []);
+            }
+        };
+    }
+
+    resolveMaxHeight(maxHeight: BottomSheetOptions['maxHeight']) {
+        if (maxHeight === undefined) {
+            return undefined;
+        }
+        const screenHeight = Application.android.context.getResources().getDisplayMetrics().heightPixels;
+        const height = typeof maxHeight === 'number' ? Utils.layout.toDevicePixels(maxHeight) : maxHeight.fraction * screenHeight;
+        return height > 0 ? Math.round(Math.min(height, screenHeight)) : undefined;
+    }
 
     /**
      * State of the behavior for the index of a detent: 1 detent = expanded, 2 = collapsed/expanded, 3 = collapsed/half expanded/expanded
@@ -187,7 +236,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             } else {
                 height = detent.fraction * parentHeight;
             }
-            return Math.round(Math.min(height, parentHeight));
+            return Math.round(Math.min(height, parentHeight, this._maxHeightPx || parentHeight));
         };
         let detents = options.detents;
         if (detents.length > 3) {
@@ -213,20 +262,41 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             behavior.setHalfExpandedRatio(Math.min(0.99, Math.max(0.01, heights[1] / parentHeight)));
             behavior.setSkipCollapsed(false);
         }
+        if (options.skipCollapsed !== undefined) {
+            behavior.setSkipCollapsed(options.skipCollapsed);
+        }
         behavior.setState(this.stateForDetentIndex(options.initialDetentIndex || 0));
         this.updateDimForState(behavior.getState());
+        try {
+            options.onDetentsMeasured?.(heights.map((height) => Math.round(Utils.layout.toDeviceIndependentPixels(height))));
+        } catch (error) {
+            // runs from a posted Runnable: do not let a listener error escape into the Java side
+            console.error('ui-bottomsheet: onDetentsMeasured failed', error);
+        }
     }
 
     /**
      * BottomSheetBehavior only follows a child which supports nested scrolling: RecyclerView (@nativescript-community/ui-collectionview) does,
      * the ScrollView and the ListView of NativeScript do not by default.
      * `trackingScrollView` is the id of the view to enable, else the scrollable views of the content are enabled.
+     * A view with `bottomSheetNestedScrolling` set decides for itself.
      */
     enableNestedScrolling(sheet: android.view.View) {
         const trackingId = this._bottomSheetOptions?.trackingScrollView;
         const enable = (view: View) => {
             const native = view.nativeViewProtected;
-            if (native instanceof android.view.View && (native instanceof android.widget.ScrollView || native instanceof android.widget.AbsListView || native instanceof android.webkit.WebView || (trackingId && view.id === trackingId))) {
+            if (!(native instanceof android.view.View)) {
+                return;
+            }
+            if (view.bottomSheetNestedScrolling === false) {
+                androidx.core.view.ViewCompat.setNestedScrollingEnabled(native, false);
+            } else if (
+                view.bottomSheetNestedScrolling === true ||
+                native instanceof android.widget.ScrollView ||
+                native instanceof android.widget.AbsListView ||
+                native instanceof android.webkit.WebView ||
+                (trackingId && view.id === trackingId)
+            ) {
                 androidx.core.view.ViewCompat.setNestedScrollingEnabled(native, true);
             }
         };
@@ -280,6 +350,12 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     protected _showNativeBottomSheet(parent: View, options: BottomSheetOptions) {
         this._bottomSheetOptions = options;
         this._commonShowNativeBottomSheet(parent, options);
+        try {
+            options.onHandle?.(this.createBottomSheetHandle());
+        } catch (error) {
+            // the sheet is already registered: a throwing listener must not leave it half shown
+            console.error('ui-bottomsheet: onHandle failed', error);
+        }
         const that = new WeakRef(this);
         const domId = this._domId;
         const bottomSheetOptions: BottomSheetDataOptions = {
@@ -439,10 +515,27 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                     behavior.setSkipCollapsed(true);
                 }
 
+                const maxHeightPx = owner.resolveMaxHeight(bottomSheetOptions.options?.maxHeight);
+                owner._maxHeightPx = maxHeightPx;
+                if (maxHeightPx) {
+                    // before the first layout: the content is measured with the cap
+                    behavior.setMaxHeight(maxHeightPx);
+                }
+                const skipCollapsed = bottomSheetOptions.options?.skipCollapsed;
+                if (skipCollapsed !== undefined) {
+                    behavior.setSkipCollapsed(skipCollapsed);
+                }
+
                 owner._bottomSheetBehavior = behavior;
                 const window = fragment.getDialog().getWindow();
                 owner._bottomSheetWindow = window;
-                owner._baseDimAmount = window.getAttributes().dimAmount || 0.32;
+                const requestedDim = bottomSheetOptions.options?.dimAmount;
+                const dimAmount = bottomSheetOptions.options?.disableDimBackground === true || typeof requestedDim !== 'number' || isNaN(requestedDim) ? undefined : requestedDim;
+                if (dimAmount !== undefined) {
+                    window.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+                    window.setDimAmount(Math.min(1, Math.max(0, dimAmount)));
+                }
+                owner._baseDimAmount = dimAmount !== undefined ? window.getAttributes().dimAmount : window.getAttributes().dimAmount || 0.32;
                 owner._undimmedIndex = bottomSheetOptions.options?.largestUndimmedDetentIndex;
                 const sheetOptions = bottomSheetOptions.options;
                 if (!sheetOptions?.canTouchBehind && (sheetOptions?.onWillDismiss || sheetOptions?.onDismissAttempt)) {
