@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.0](https://github.com/nativescript-community/ui-native-components/compare/v1.13.1...v1.14.0) (2026-12-31)
+
+### Features
+
+* **ui-appbar:** closeSearch for every searchMode, searchExpanded, typed searchText and android.position ([5e2449d](https://github.com/nativescript-community/ui-native-components/commit/5e2449da41a1b32d9749d60cdad9c08cb86cff44))
+* **ui-bottomsheet:** skipCollapsed, dimAmount, maxHeight, onDetentsMeasured, onHandle, bottomSheetNestedScrolling ([20edb3e](https://github.com/nativescript-community/ui-native-components/commit/20edb3e5aaa31214684cde56d64977d09c6f79a3))
+* **ui-menu:** android: checkPosition leading puts the check of a single choice at the start of the row ([4acfc2c](https://github.com/nativescript-community/ui-native-components/commit/4acfc2cb7b7c21f4b677c1946ceac951e0e2a04e))
+* **ui-menu:** ios: setMenuColors is a no-op ([c4f0d31](https://github.com/nativescript-community/ui-native-components/commit/c4f0d316a5aa9aa165b0fed8c1ad4a14bb7be0ef))
+* **ui-segmentedbar:** android: backgroundColor, color, selectedBackgroundColor and selectedTextColor theme the segments ([1c25c37](https://github.com/nativescript-community/ui-native-components/commit/1c25c37a0eda1bd48b6001fae95e3680f8167dda))
+* **ui-segmentedbar:** android: colors survive the group animation, per item accessibilityLabel, items typed as core items ([12e5946](https://github.com/nativescript-community/ui-native-components/commit/12e59466571d15b721e513727244979f8b4d6348))
+* **ui-segmentedbar:** android: expressive, a Material 3 Expressive connected button group ([9e16758](https://github.com/nativescript-community/ui-native-components/commit/9e167581da1eafa9274a79e8519a48e4b29c9823))
+* **ui-switch:** controlled mode, toggle event, per-state tints and thumb icon ([d3b5645](https://github.com/nativescript-community/ui-native-components/commit/d3b5645051b69e13907c1cc7ab45c7342932c560))
+
+### Bug Fixes
+
+* **ui-appbar:** closeSearch no longer re-enters from a searchCancel handler on a collapsible search ([c6bebfe](https://github.com/nativescript-community/ui-native-components/commit/c6bebfebbe12594642337d00ac80a261dc9b395d))
+* **ui-bottomsheet:** android: honour fraction detents for content that fills its parent ([d10d8a6](https://github.com/nativescript-community/ui-native-components/commit/d10d8a64ec5e61c346dcf04799c538f922c20dc3))
+* **ui-bottomsheet:** android: size detents from the measured content height ([1a749b7](https://github.com/nativescript-community/ui-native-components/commit/1a749b740815aa14178fce48f3dbfc51792f3f47))
+* **ui-bottomsheet:** guard onHandle/onDetentsMeasured listeners, ignore NaN dimAmount ([020e2ed](https://github.com/nativescript-community/ui-native-components/commit/020e2eda83973c3a1238f565c17f064268074b33))
+* **ui-menu:** android: grow the popup from the anchor, not from the popup corner ([35b3a02](https://github.com/nativescript-community/ui-native-components/commit/35b3a0270cf322bd5fdf640a787af4a4ce2b1f16))
+* **ui-progress:** android: read trackGap from the view, not from Style ([0e408a2](https://github.com/nativescript-community/ui-native-components/commit/0e408a2be46287a11104cd0a440f230a52fae60e))
+* **ui-progress:** android: the track starts after a wavy indicator, add trackGap ([414afa7](https://github.com/nativescript-community/ui-native-components/commit/414afa7f3b0217a9b7fb94dc2365f27f0b51dd55))
+* **ui-slider:** android: never create a zero-range slider ([7a1ae65](https://github.com/nativescript-community/ui-native-components/commit/7a1ae6546af204807c8f5297967135da5a9749e1))
+* **ui-switch:** clear color filters for every tint, tolerate a missing native view on dispose ([7a8d840](https://github.com/nativescript-community/ui-native-components/commit/7a8d8402788e373c4b67a8e921036a36680e1bb1))
+
 ## [1.13.1](https://github.com/nativescript-community/ui-native-components/compare/v1.13.0...v1.13.1) (2026-12-25)
 
 ### Bug Fixes

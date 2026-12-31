@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.0](https://github.com/nativescript-community/ui-native-components/compare/v1.13.1...v1.14.0) (2026-12-31)
+
+### Features
+
+* **ui-bottomsheet:** skipCollapsed, dimAmount, maxHeight, onDetentsMeasured, onHandle, bottomSheetNestedScrolling ([20edb3e](https://github.com/nativescript-community/ui-native-components/commit/20edb3e5aaa31214684cde56d64977d09c6f79a3))
+
 ## [1.13.1](https://github.com/nativescript-community/ui-native-components/compare/v1.13.0...v1.13.1) (2026-12-25)
 
 **Note:** Version bump only for package @nativescript-community/ui-bottomsheet

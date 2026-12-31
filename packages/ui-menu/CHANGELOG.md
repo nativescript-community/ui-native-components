@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.0](https://github.com/nativescript-community/ui-native-components/compare/v1.13.1...v1.14.0) (2026-12-31)
+
+### Features
+
+* **ui-menu:** android: checkPosition leading puts the check of a single choice at the start of the row ([4acfc2c](https://github.com/nativescript-community/ui-native-components/commit/4acfc2cb7b7c21f4b677c1946ceac951e0e2a04e))
+
 ## [1.13.1](https://github.com/nativescript-community/ui-native-components/compare/v1.13.0...v1.13.1) (2026-12-25)
 
 **Note:** Version bump only for package @nativescript-community/ui-menu

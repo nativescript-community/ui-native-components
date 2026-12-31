@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.0](https://github.com/nativescript-community/ui-native-components/compare/v1.13.1...v1.14.0) (2026-12-31)
+
+### Features
+
+* **ui-switch:** controlled mode, toggle event, per-state tints and thumb icon ([d3b5645](https://github.com/nativescript-community/ui-native-components/commit/d3b5645051b69e13907c1cc7ab45c7342932c560))
+
 ## [1.13.1](https://github.com/nativescript-community/ui-native-components/compare/v1.13.0...v1.13.1) (2026-12-25)
 
 **Note:** Version bump only for package @nativescript-community/ui-switch

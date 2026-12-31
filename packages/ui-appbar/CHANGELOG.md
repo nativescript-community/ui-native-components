@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.0](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/compare/v1.13.1...v1.14.0) (2026-12-31)
+
+### Features
+
+* **ui-appbar:** closeSearch for every searchMode, searchExpanded, typed searchText and android.position ([5e2449d](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/commit/5e2449da41a1b32d9749d60cdad9c08cb86cff44))
+
 ## [1.13.1](https://github.com/nativescript-community/ui-material-components/tree/master/packages/ui-appbar/compare/v1.13.0...v1.13.1) (2026-12-25)
 
 **Note:** Version bump only for package @nativescript-community/ui-appbar

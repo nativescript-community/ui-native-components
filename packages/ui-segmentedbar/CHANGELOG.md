@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.0](https://github.com/nativescript-community/ui-native-components/compare/v1.13.1...v1.14.0) (2026-12-31)
+
+### Features
+
+* **ui-segmentedbar:** android: backgroundColor, color, selectedBackgroundColor and selectedTextColor theme the segments ([1c25c37](https://github.com/nativescript-community/ui-native-components/commit/1c25c37a0eda1bd48b6001fae95e3680f8167dda))
+* **ui-segmentedbar:** android: colors survive the group animation, per item accessibilityLabel, items typed as core items ([12e5946](https://github.com/nativescript-community/ui-native-components/commit/12e59466571d15b721e513727244979f8b4d6348))
+* **ui-segmentedbar:** android: expressive, a Material 3 Expressive connected button group ([9e16758](https://github.com/nativescript-community/ui-native-components/commit/9e167581da1eafa9274a79e8519a48e4b29c9823))
+
 ## [1.13.1](https://github.com/nativescript-community/ui-native-components/compare/v1.13.0...v1.13.1) (2026-12-25)
 
 **Note:** Version bump only for package @nativescript-community/ui-segmentedbar
