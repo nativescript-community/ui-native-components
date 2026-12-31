@@ -175,8 +175,8 @@ export class AppPageOverlay extends GridLayout {
 }
 
 @NativeClass
-class SearchDelegate extends NSObject implements UISearchResultsUpdating, UISearchBarDelegate {
-    static ObjCProtocols = [UISearchResultsUpdating, UISearchBarDelegate];
+class SearchDelegate extends NSObject implements UISearchResultsUpdating, UISearchBarDelegate, UISearchControllerDelegate {
+    static ObjCProtocols = [UISearchResultsUpdating, UISearchBarDelegate, UISearchControllerDelegate];
     owner: WeakRef<AppBar>;
     static initWithOwner(owner: AppBar) {
         const delegate = SearchDelegate.new() as SearchDelegate;
@@ -194,6 +194,12 @@ class SearchDelegate extends NSObject implements UISearchResultsUpdating, UISear
     searchBarSearchButtonClicked(searchBar: UISearchBar) {
         const bar = this.owner?.deref();
         bar?.notify({ eventName: AppBar.searchSubmitEvent, object: bar, text: searchBar.text ?? '' });
+    }
+    willPresentSearchController(searchController: UISearchController) {
+        this.owner?.deref()?.setSearchExpanded(true);
+    }
+    didDismissSearchController(searchController: UISearchController) {
+        this.owner?.deref()?.setSearchExpanded(false);
     }
     searchBarCancelButtonClicked(searchBar: UISearchBar) {
         const bar = this.owner?.deref();
@@ -287,6 +293,25 @@ export class AppBar extends AppBarBase {
             return false;
         }
         this._searchController.searchBar.becomeFirstResponder();
+        return true;
+    }
+
+    closeSearch() {
+        const controller = this._searchController;
+        if (!controller || !this.searchable) {
+            return false;
+        }
+        const searchBar = controller.searchBar;
+        const wasOpen = controller.active || this.searchExpanded || !!searchBar.text || !!this.searchText;
+        if (!wasOpen) {
+            return false;
+        }
+        // the system raises neither the cancel button callback nor the text change for a change made from code: the events are raised here
+        searchBar.text = '';
+        controller.active = false;
+        this.searchText = '';
+        this.setSearchExpanded(false);
+        this.notify({ eventName: AppBar.searchCancelEvent, object: this, text: '' });
         return true;
     }
 
@@ -747,6 +772,7 @@ export class AppBar extends AppBarBase {
     private applySearch(navigationItem: UINavigationItem, behavior: AppBarScrollBehavior) {
         if (!this.searchable) {
             navigationItem.searchController = null;
+            this.setSearchExpanded(false);
             return;
         }
         if (!this._searchController) {
@@ -754,6 +780,7 @@ export class AppBar extends AppBarBase {
             this._searchDelegate = SearchDelegate.initWithOwner(this);
             controller.searchResultsUpdater = this._searchDelegate;
             controller.searchBar.delegate = this._searchDelegate;
+            controller.delegate = this._searchDelegate;
             controller.obscuresBackgroundDuringPresentation = false;
             this._searchController = controller;
         }

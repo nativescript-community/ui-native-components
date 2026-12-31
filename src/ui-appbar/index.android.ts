@@ -60,6 +60,9 @@ function getNoShadowOutline() {
     return noShadowOutline;
 }
 
+/** the id of the menu item holding the `collapsible` search */
+const SEARCH_ITEM_ID = 0x7f0a5ea1;
+
 /** the SearchBar draws its fill in a MaterialShapeDrawable under a ripple / focus ring layer */
 function findShapeDrawable(drawable: android.graphics.drawable.Drawable): com.google.android.material.shape.MaterialShapeDrawable {
     if (drawable instanceof com.google.android.material.shape.MaterialShapeDrawable) {
@@ -322,8 +325,20 @@ export class AppBar extends AppBarBase {
     }
 
     closeSearch() {
+        if (!this.searchable) {
+            return false;
+        }
+        if (this.searchMode === 'collapsible') {
+            return this.collapseSearchItem();
+        }
         const page = this.page;
-        return page instanceof AppPage ? page.closeInlineSearch() : false;
+        return page instanceof AppPage ? (this.searchMode === 'inline' ? page.closeInlineSearch() : page.closeFullScreenSearch()) : false;
+    }
+
+    /** `collapsible`: collapses the SearchView action, the listener raises `searchCancel` */
+    private collapseSearchItem() {
+        const item = (this.nativeViewProtected as androidx.appcompat.widget.Toolbar)?.getMenu()?.findItem(SEARCH_ITEM_ID);
+        return !!item && item.isActionViewExpanded() && item.collapseActionView();
     }
 
     focusSearch() {
@@ -375,7 +390,7 @@ export class AppBar extends AppBarBase {
     private addSearchItem() {
         const toolbar = this.nativeViewProtected as androidx.appcompat.widget.Toolbar;
         const menu = toolbar.getMenu();
-        const item = menu.add(0, 0x7f0a5ea1, 0, this.searchHint || 'Search');
+        const item = menu.add(0, SEARCH_ITEM_ID, 0, this.searchHint || 'Search');
         const context = toolbar.getContext();
         const iconId = context.getResources().getIdentifier('abc_ic_search_api_material', 'drawable', context.getPackageName());
         item.setIcon(iconId ? androidx.core.content.ContextCompat.getDrawable(context, iconId) : null);
@@ -404,10 +419,14 @@ export class AppBar extends AppBarBase {
         );
         item.setOnActionExpandListener(
             new android.view.MenuItem.OnActionExpandListener({
-                onMenuItemActionExpand: () => true,
+                onMenuItemActionExpand: () => {
+                    owner.get()?.setSearchExpanded(true);
+                    return true;
+                },
                 onMenuItemActionCollapse: () => {
                     const bar = owner.get();
                     if (bar) {
+                        bar.setSearchExpanded(false);
                         bar.searchText = '';
                         bar.notify({ eventName: AppBarBase.searchCancelEvent, object: bar, text: '' });
                     }
@@ -427,6 +446,8 @@ export class AppBar extends AppBarBase {
             }
         }
         item.setActionView(searchView);
+        // the menu was rebuilt: the new action is collapsed
+        this.setSearchExpanded(false);
     }
 
     // the title views are not clickable: the taps on them reach the toolbar (or the collapsing layout, which draws the expanded title)
@@ -1101,7 +1122,10 @@ export class AppPage extends Page {
                 // the toolbar was hidden while the SearchBar hosted its content
                 (appBar?.nativeViewProtected as android.view.View)?.setVisibility(android.view.View.VISIBLE);
             }
-            this._inlineOpen = false;
+            if (this._inlineOpen) {
+                this._inlineOpen = false;
+                this._inlineOwner?.get()?.setSearchExpanded(false);
+            }
             this._inlineField?.setVisibility(android.view.View.GONE);
             return;
         }
@@ -1162,9 +1186,13 @@ export class AppPage extends Page {
             searchView.addTransitionListener(
                 new com.google.android.material.search.SearchView.TransitionListener({
                     onStateChanged: (view: any, previousState: any, newState: any) => {
-                        if (String(newState) === 'HIDDEN') {
+                        const state = String(newState);
+                        if (state === 'SHOWING' || state === 'SHOWN') {
+                            owner.get()?.setSearchExpanded(true);
+                        } else if (state === 'HIDDEN') {
                             const bar = owner.get();
                             if (bar) {
+                                bar.setSearchExpanded(false);
                                 bar.searchText = '';
                                 bar.notify({ eventName: AppBarBase.searchCancelEvent, object: bar, text: '' });
                             }
@@ -1357,6 +1385,7 @@ export class AppPage extends Page {
             return !!this._inlineOpen;
         }
         this._inlineOpen = true;
+        this._inlineOwner?.get()?.setSearchExpanded(true);
         const height = this._searchBar.getHeight();
         if (height > 0) {
             this._inlineField.setMinimumHeight(height);
@@ -1383,9 +1412,21 @@ export class AppPage extends Page {
         this.morphSearch(this._inlineField, this._searchBar);
         const bar = this._inlineOwner?.get();
         if (bar) {
+            bar.setSearchExpanded(false);
             bar.searchText = '';
             bar.notify({ eventName: AppBarBase.searchCancelEvent, object: bar, text: '' });
         }
+        return true;
+    }
+
+    /** `searchMode="bar"`: closes the full screen search and empties its text, `searchCancel` is raised once it is hidden. Returns true when it was showing */
+    closeFullScreenSearch() {
+        const searchView = this._searchView;
+        if (!searchView?.isShowing()) {
+            return false;
+        }
+        searchView.clearText();
+        searchView.hide();
         return true;
     }
 

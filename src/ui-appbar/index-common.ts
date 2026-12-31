@@ -279,10 +279,28 @@ export class AppBarBase extends ActionBar {
     static searchChangeEvent = 'searchChange';
     /** raised when the search is submitted (keyboard search key) */
     static searchSubmitEvent = 'searchSubmit';
-    /** raised when the search is closed / cancelled */
+    /** raised when the search is closed / cancelled, also when `closeSearch()` closed it from code */
     static searchCancelEvent = 'searchCancel';
+    /** raised (a `PropertyChangeData`) when `searchExpanded` changes */
+    static searchExpandedChangeEvent = 'searchExpandedChange';
     /** the current text of the search (read only) */
     searchText = '';
+
+    private _searchExpanded = false;
+    /**
+     * True while the search is open: the field is expanded (Android: the `collapsible` action, the full screen search of `bar`, the field of `inline`) or the search controller is active (iOS).
+     * It is true with an empty text too. Read only, `searchExpandedChange` is raised when it changes.
+     */
+    get searchExpanded(): boolean {
+        return this._searchExpanded;
+    }
+    /** @internal set by the platform code when the native search opens or closes */
+    setSearchExpanded(value: boolean) {
+        if (this._searchExpanded !== value) {
+            this._searchExpanded = value;
+            this.notifyPropertyChange('searchExpanded', value, !value);
+        }
+    }
 
     private _searchField: View;
     private _bottomView: View;
@@ -340,7 +358,11 @@ export class AppBarBase extends ActionBar {
         }
     }
 
-    /** closes an expanded `inline` search. Returns true when there was one to close (use it in a back button handler) */
+    /**
+     * Closes the search whatever the `searchMode` (Android `collapsible`, `bar` and `inline`, the iOS search controller): the field collapses and its text is emptied.
+     * `searchCancel` is raised, as when the user closes the search, and `searchExpanded` turns false.
+     * Returns true when there was an open search to close (use it in a back button handler)
+     */
     closeSearch(): boolean {
         return false;
     }

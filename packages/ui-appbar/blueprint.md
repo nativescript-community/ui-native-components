@@ -47,7 +47,7 @@ Svelte 4: register the svelte elements once (`registerElement` of svelte-native)
 | `titleAutoSize`, `titleMinFontSize` | the large / medium title shrinks until it fits in `titleMaxLines`, down to `titleMinFontSize` (default: the size of the collapsed title on Android, 17 on iOS). iOS: before iOS 26 a large title never wraps, it shrinks to fit its line |
 | `subtitleFontFamily`, `subtitleFontSize`, `subtitleFontWeight` | the font of the subtitle |
 | `translucent` | the content scrolls under the bar, which is see through: iOS a blur tinted with the color of the bar, Android the color of the bar at 85%. Set `scrollTarget`; the scrolling view must be the content of the page (iOS) |
-| `searchable`, `searchHint` | search: iOS `UISearchController` under the title, Android a collapsible `SearchView` action. Events `searchChange`, `searchSubmit`, `searchCancel` (`text`) |
+| `searchable`, `searchHint` | search: iOS `UISearchController` under the title, Android a collapsible `SearchView` action. Events `searchChange`, `searchSubmit`, `searchCancel` (`text`). `searchText` (read only) is the text; `searchExpanded` (read only, event `searchExpandedChange`) is true while the search is open, also with an empty text; `closeSearch()` closes it whatever the `searchMode` (Android and iOS) and returns true when there was one to close |
 | `searchMode` | Android: `collapsible` (default, a search icon in the bar) `bar` (Material 3 `SearchBar` under the title which opens a full screen `SearchView`; its suggestions / results go in `<appPageSearchContent>`, a child of the page) or `inline` (Material 3 `SearchBar` that morphs into an editable field in place: filter your content from `searchChange`, no full screen view; without a `title` the bar hosts the navigation icon and the actions, `closeSearch()` closes it) |
 | `searchPlacement` | iOS 26: where the search bar goes: `stacked` (under the title, default), `integrated` (a glass button / field in the bar), `integratedButton`, `integratedCentered`, `automatic` |
 | `scrollTarget`, `scrollTargetId` | the scrolling view the bar follows (iOS: `setContentScrollView`), as a view or by its `id` in the page. By default (Android) the first scrolling view of the content is searched: giving it spares that search |
@@ -90,6 +90,8 @@ On iOS 26 the system puts it in a Liquid Glass capsule, use a plain / text varia
 </appBarItem>
 ```
 
+`android.position` (`actionBar`, `actionBarIfRoom`, `popup`) and `ios.position` (`left`, `right`) are typed attributes of `<appBarItem>` in the Svelte 5 typings: `<appBarItem android.position={item.position} />` type checks, no helper needed.
+
 ## Bottom items
 
 `bottomBarStyle` (Android: `floating`, the default, a Material 3 Expressive floating toolbar over the content, or `bottomAppBar`; iOS ignores it) and `bottomItems` (`{ text, icon, spacer, menu, color, prominent, enabled, onTap }`, event `bottomItemTap`; `color` tints the button (icon and text) on both platforms, e.g. the error color for a delete action; `prominent` is the iOS 26 tinted glass button; `enabled: false` greys the button out and ignores the taps; `menu` makes the button open a menu: iOS native, Android popup above the bar): iOS the bottom toolbar of the navigation controller (Liquid Glass buttons on iOS 26, `spacer` is a flexible space), Android a Material `BottomAppBar` (with `scrollBehavior="hide"` it hides on scroll; the actions are at the start, `spacer` is ignored).
@@ -130,7 +132,7 @@ On iOS the overlay is laid out over the content, inside the safe area; its empty
 
 ## Svelte 5
 
-One import registers `<appPage>`, `<appBar>`, `<appBarItem>`, `<appBarSearchField>`, `<appBarBottomView>`, `<appPageSearchContent>`, `<appPageOverlay>` and `<navigationButton>` and types their attributes and events (`on:searchChange`, `on:searchSubmit`, `on:searchCancel`, `on:titleTap`, `on:bottomItemTap`) for svelte-check:
+One import registers `<appPage>`, `<appBar>`, `<appBarItem>`, `<appBarSearchField>`, `<appBarBottomView>`, `<appPageSearchContent>`, `<appPageOverlay>` and `<navigationButton>` and types their attributes and events (`on:searchChange`, `on:searchSubmit`, `on:searchCancel`, `on:searchExpandedChange`, `on:titleTap`, `on:bottomItemTap`) for svelte-check:
 
 ```ts
 import { register } from '@nativescript-community/ui-appbar/svelte5';
