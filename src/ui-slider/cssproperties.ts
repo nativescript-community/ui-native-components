@@ -6,6 +6,9 @@ export function colorConverter(v: string | Color): Color {
     return new Color(v);
 }
 
+// shared by the controls that have a thumb
+export { thumbColorProperty } from '@nativescript-community/ui-core/cssproperties';
+
 export const trackBackgroundColorProperty = new CssProperty<Style, Color>({
     name: 'trackBackgroundColor',
     cssName: 'track-background-color',
@@ -13,13 +16,6 @@ export const trackBackgroundColorProperty = new CssProperty<Style, Color>({
     valueConverter: colorConverter
 });
 trackBackgroundColorProperty.register(Style);
-export const thumbColorProperty = new CssProperty<Style, Color>({
-    cssName: 'thumb-color',
-    name: 'thumbColor',
-    equalityComparer: Color.equals,
-    valueConverter: colorConverter
-});
-thumbColorProperty.register(Style);
 
 export const trackFillColorProperty = new CssProperty<Style, Color>({
     cssName: 'track-fill-color',

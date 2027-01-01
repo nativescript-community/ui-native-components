@@ -1,5 +1,6 @@
+import { cssProperty, elevationProperty } from '@nativescript-community/ui-core';
 import { Background, Color, GridLayout, Utils, backgroundColorProperty, backgroundInternalProperty } from '@nativescript/core';
-import { SurfaceProperties, SurfaceVariant, elevationProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
+import { SurfaceProperties, SurfaceVariant, interactiveProperty, tintProperty, variantProperty } from './index-common';
 export * from './index-common';
 
 const ELEVATION_DP = 6;
@@ -16,6 +17,7 @@ function themeColor(context: android.content.Context, attrName: string, fallback
  */
 export interface Surface extends SurfaceProperties {}
 export class Surface extends GridLayout {
+    @cssProperty elevation: number;
     private mUserColor: Color;
     private mUserBackground: Background;
 
@@ -73,4 +75,3 @@ export class Surface extends GridLayout {
 variantProperty.register(Surface);
 interactiveProperty.register(Surface);
 tintProperty.register(Surface);
-elevationProperty.register(Surface);

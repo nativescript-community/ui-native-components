@@ -128,7 +128,7 @@ Same API as the core `SegmentedBar`, and `SegmentedBar` adds:
 |---|---|
 | `expressive` | Android: a Material 3 Expressive connected button group (Material 1.13+, the default is `1.14.0`): tonal buttons 2dp apart, the checked one fully round, the others with small inner corners, animated by the group. Read when the native view is created. No effect on iOS |
 | `apportionsSegmentWidthsByContent` | `true` (default): a segment is as wide as its content. `false`: all the segments are as wide as the widest. With an explicit `width` on the bar, the extra width is shared between the segments |
-| `elevation` | iOS: the height of the shadow of the bar, in dp: a layer of the parent under the bar, cut by its shape so that it does not show through the glass. In a list the cell is not clipped |
+| `elevation` | iOS: the height of the shadow of the bar, in dp: a layer of the parent under the bar, cut by its shape so that it does not show through the glass. It can be set from css. A parent that clips (a layout with `clipToBounds`, the items of a `CollectionView` with `clipChildren`) cuts the shadow |
 | `trackColor` | iOS 26: the color under the glass of the bar, which otherwise shows what is behind it |
 | `thumbColor` | iOS 26: the color of the raised pill under the glass of the chosen segment |
 | `backgroundColor`, `color` | Fill and text color of the segments. Android: the group itself stays transparent, the colors apply to each segment (the checked one uses the selected colors below, each falls back to the other when it is the only one set). The colors are applied again after each change of the chosen segment and while the group animates it, so the group cannot replace them |

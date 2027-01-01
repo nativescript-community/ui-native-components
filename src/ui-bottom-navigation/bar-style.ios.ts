@@ -1,3 +1,4 @@
+import { ElevationShadow } from '@nativescript-community/ui-core/elevation-shadow';
 import type { Color } from '@nativescript/core';
 
 // Measured on iOS 26: the tab bar is a capsule (21 in from the sides, 62 high) inside a bar as wide as the screen, the items are centered 74 from its edges
@@ -23,12 +24,16 @@ export interface BarStyleOptions {
 /**
  * The layers the tab bar gets under its glass, in the layer of its parent (the system draws a translucent capsule that has no shadow, no fill under it and a grey lozenge):
  * from the bottom the shadow of the floating view, the shadow of the bar, the track and the lozenge of the chosen item.
+ * Each layer is drawn again only when what it depends on changed.
  */
 export class BarStyle {
-    private floating: CALayer;
-    private shadow: CALayer;
+    private readonly floating = new ElevationShadow('ui-bottom-navigation.floating');
+    private readonly shadow = new ElevationShadow('ui-bottom-navigation.shadow');
     private track: CALayer;
     private indicator: CALayer;
+    private trackKey = '';
+    private indicatorKey = '';
+    private order = '';
 
     update(tabBar: UITabBar, options: BarStyleOptions) {
         const host = tabBar.superview?.layer;
@@ -38,64 +43,83 @@ export class BarStyle {
         }
         const { origin, size } = tabBar.frame;
         const capsule = CGRectMake(origin.x + CAPSULE_INSET, origin.y, size.width - 2 * CAPSULE_INSET, CAPSULE_HEIGHT);
-        this.shadow = this.layerFor(this.shadow, options.elevation > 0);
-        if (this.shadow) {
-            drawShadow(this.shadow, capsule, options.elevation);
-        }
+        this.shadow.update(host, capsule, options.elevation, tabBar.layer);
         const floatingView = options.floatingView?.window ? options.floatingView : undefined;
-        this.floating = this.layerFor(this.floating, !!floatingView && options.floatingElevation > 0);
-        if (this.floating) {
-            drawShadow(this.floating, floatingView.convertRectToView(floatingView.bounds, tabBar.superview), options.floatingElevation);
+        if (floatingView) {
+            this.floating.update(host, floatingView.convertRectToView(floatingView.bounds, tabBar.superview), options.floatingElevation, tabBar.layer);
+        } else {
+            this.floating.remove();
         }
-        this.track = this.layerFor(this.track, !!options.trackColor);
-        if (this.track) {
-            this.track.frame = capsule;
-            this.track.cornerRadius = capsule.size.height / 2;
-            this.track.backgroundColor = options.trackColor.ios.CGColor;
-            this.track.opacity = TRACK_OPACITY;
-        }
-        this.indicator = this.layerFor(this.indicator, !!options.indicatorColor && options.count > 1);
-        if (this.indicator) {
-            const barWidth = capsule.size.width + 2 * CAPSULE_INSET;
-            const pitch = (barWidth - 2 * ITEM_INSET) / (options.count - 1);
-            const height = capsule.size.height - 2 * LOZENGE_PADDING;
-            this.indicator.frame = CGRectMake(ITEM_INSET + options.selectedIndex * pitch - LOZENGE_WIDTH / 2, capsule.origin.y + LOZENGE_PADDING, LOZENGE_WIDTH, height);
-            this.indicator.cornerRadius = height / 2;
-            this.indicator.backgroundColor = options.indicatorColor.ios.CGColor;
-        }
-        // inserting a layer again moves it: the order is fixed each time
-        [this.floating, this.shadow, this.track, this.indicator].forEach((layer) => layer && host.insertSublayerBelow(layer, tabBar.layer));
+        this.updateTrack(host, tabBar, capsule, options.trackColor);
+        this.updateIndicator(host, tabBar, capsule, options);
+        this.reorder(host, tabBar);
     }
 
     clear() {
-        [this.floating, this.shadow, this.track, this.indicator].forEach((layer) => layer?.removeFromSuperlayer());
-        this.floating = this.shadow = this.track = this.indicator = undefined;
+        this.floating.remove();
+        this.shadow.remove();
+        this.track?.removeFromSuperlayer();
+        this.indicator?.removeFromSuperlayer();
+        this.track = this.indicator = undefined;
+        this.trackKey = this.indicatorKey = this.order = '';
     }
 
-    private layerFor(layer: CALayer, wanted: boolean) {
-        if (!wanted) {
-            layer?.removeFromSuperlayer();
-            return undefined;
+    private updateTrack(host: CALayer, tabBar: UITabBar, capsule: CGRect, color: Color) {
+        if (!color) {
+            this.track?.removeFromSuperlayer();
+            this.track = undefined;
+            this.trackKey = '';
+            return;
         }
-        return layer ?? CALayer.layer();
+        const { origin, size } = capsule;
+        const key = `${origin.x},${origin.y},${size.width},${size.height},${color.argb}`;
+        if (this.track && key === this.trackKey) {
+            return;
+        }
+        this.trackKey = key;
+        this.track ??= namedLayer('ui-bottom-navigation.track');
+        this.track.frame = capsule;
+        this.track.cornerRadius = size.height / 2;
+        this.track.backgroundColor = color.ios.CGColor;
+        this.track.opacity = TRACK_OPACITY;
+    }
+
+    private updateIndicator(host: CALayer, tabBar: UITabBar, capsule: CGRect, options: BarStyleOptions) {
+        if (!options.indicatorColor || options.count <= 1) {
+            this.indicator?.removeFromSuperlayer();
+            this.indicator = undefined;
+            this.indicatorKey = '';
+            return;
+        }
+        const { origin, size } = capsule;
+        const key = `${origin.x},${origin.y},${size.width},${size.height},${options.indicatorColor.argb},${options.selectedIndex},${options.count}`;
+        if (this.indicator && key === this.indicatorKey) {
+            return;
+        }
+        this.indicatorKey = key;
+        this.indicator ??= namedLayer('ui-bottom-navigation.indicator');
+        const barWidth = size.width + 2 * CAPSULE_INSET;
+        const pitch = (barWidth - 2 * ITEM_INSET) / (options.count - 1);
+        const height = size.height - 2 * LOZENGE_PADDING;
+        this.indicator.frame = CGRectMake(ITEM_INSET + options.selectedIndex * pitch - LOZENGE_WIDTH / 2, origin.y + LOZENGE_PADDING, LOZENGE_WIDTH, height);
+        this.indicator.cornerRadius = height / 2;
+        this.indicator.backgroundColor = options.indicatorColor.ios.CGColor;
+    }
+
+    // inserting a layer again moves it: done only when a layer came or went
+    private reorder(host: CALayer, tabBar: UITabBar) {
+        const layers = [this.floating.layer, this.shadow.layer, this.track, this.indicator].filter((layer) => layer);
+        const key = layers.map((layer) => layer.name).join('|');
+        if (key === this.order) {
+            return;
+        }
+        this.order = key;
+        layers.forEach((layer) => host.insertSublayerBelow(layer, tabBar.layer));
     }
 }
 
-// only what is outside of the capsule is drawn: a layer shadow of the glass itself would show through it
-function drawShadow(layer: CALayer, frame: CGRect, elevation: number) {
-    const { height, width } = frame.size;
-    const capsule = UIBezierPath.bezierPathWithRoundedRectCornerRadius(CGRectMake(0, 0, width, height), height / 2);
-    layer.frame = frame;
-    layer.shadowColor = UIColor.blackColor.CGColor;
-    layer.shadowOpacity = 0.28;
-    layer.shadowOffset = CGSizeMake(0, elevation);
-    layer.shadowRadius = elevation * 1.6;
-    layer.shadowPath = capsule.CGPath;
-    const outside = UIBezierPath.bezierPathWithRect(CGRectMake(-100, -100, width + 200, height + 200));
-    outside.appendPath(capsule);
-    const mask = CAShapeLayer.layer();
-    mask.path = outside.CGPath;
-    mask.fillRule = 'even-odd';
-    mask.frame = CGRectMake(0, 0, width, height);
-    layer.mask = mask;
+function namedLayer(name: string) {
+    const layer = CALayer.layer();
+    layer.name = name;
+    return layer;
 }

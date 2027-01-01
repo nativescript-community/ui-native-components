@@ -1,10 +1,11 @@
+import { cssProperty, elevationProperty } from '@nativescript-community/ui-core';
+import { ElevationShadow } from '@nativescript-community/ui-core/elevation-shadow';
 import { Color, Utils } from '@nativescript/core';
 import { LiquidGlass } from '@nativescript/core/ui/layouts/liquid-glass';
 import { supportsGlass } from '@nativescript/core/utils/constants';
-import { SurfaceProperties, SurfaceVariant, blurEdgeProperty, blurSolidProperty, elevationProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
+import { SurfaceProperties, SurfaceVariant, blurEdgeProperty, blurSolidProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
 
 const SHADOW_LAYER = 'ui-surface.shadow';
-const MAX_CELL_DEPTH = 8;
 export * from './index-common';
 
 /**
@@ -13,6 +14,9 @@ export * from './index-common';
 export interface Surface extends SurfaceProperties {}
 export class Surface extends LiquidGlass {
     nativeViewProtected: UIVisualEffectView;
+    @cssProperty elevation: number;
+    private readonly shadow = new ElevationShadow(SHADOW_LAYER);
+    private maskKey = '';
 
     public createNativeView() {
         const view = super.createNativeView() as UIVisualEffectView;
@@ -75,66 +79,18 @@ export class Surface extends LiquidGlass {
         }
         this.updateShadow();
         this.updateBlurMask();
-        if (this.elevation) {
-            this.unclipCell();
-        }
     }
 
-    // A list cell clips what falls outside of it, and the shadow does: the views between the glass and the cell must not clip either
-    private unclipCell() {
-        const chain: UIView[] = [];
-        let current = this.nativeViewProtected?.superview;
-        while (current && chain.length < MAX_CELL_DEPTH) {
-            chain.push(current);
-            if (current instanceof UICollectionViewCell || current instanceof UITableViewCell) {
-                chain.forEach((view) => (view.clipsToBounds = false));
-                return;
-            }
-            current = current.superview;
-        }
-    }
-
-    // The shadow is a layer inside the glass view, under what the view draws, and it only shows outside of the shape (a layer shadow of the glass itself would show through it as a grey fill).
-    // Being in the layer of the view it moves and scales with it when the glass reacts to a touch.
+    // The shadow is a layer inside the glass view, under what the view draws: being in the layer of the view it moves and scales with it when the glass reacts to a touch.
     private updateShadow() {
         const view = this.nativeViewProtected;
         if (!view) {
             return;
         }
-        const layer = view.layer;
-        const sublayers = layer.sublayers;
-        let shadow: CALayer;
-        for (let index = 0; index < (sublayers?.count ?? 0); index++) {
-            if (sublayers.objectAtIndex(index).name === SHADOW_LAYER) {
-                shadow = sublayers.objectAtIndex(index);
-            }
+        if (this.elevation > 0) {
+            view.layer.masksToBounds = false;
         }
-        if (!this.elevation) {
-            shadow?.removeFromSuperlayer();
-            return;
-        }
-        if (!shadow) {
-            shadow = CALayer.layer();
-            shadow.name = SHADOW_LAYER;
-            layer.insertSublayerAtIndex(shadow, 0);
-        }
-        layer.masksToBounds = false;
-        // a capsule like the glass: layer.cornerRadius is 0 when the style has a border-radius, and the cut-out of the shadow would be a rectangle
-        const { height, width } = view.bounds.size;
-        const shape = UIBezierPath.bezierPathWithRoundedRectCornerRadius(CGRectMake(0, 0, width, height), Math.min(width, height) / 2);
-        shadow.frame = view.bounds;
-        shadow.shadowColor = UIColor.blackColor.CGColor;
-        shadow.shadowOpacity = 0.28;
-        shadow.shadowOffset = CGSizeMake(0, this.elevation);
-        shadow.shadowRadius = this.elevation * 1.6;
-        shadow.shadowPath = shape.CGPath;
-        const outside = UIBezierPath.bezierPathWithRect(CGRectMake(-100, -100, width + 200, height + 200));
-        outside.appendPath(shape);
-        const mask = CAShapeLayer.layer();
-        mask.path = outside.CGPath;
-        mask.fillRule = 'even-odd';
-        mask.frame = view.bounds;
-        shadow.mask = mask;
+        this.shadow.update(view.layer, view.bounds, this.elevation);
     }
 
     // A system blur view takes its mask as a view: its layer mask is ignored
@@ -145,8 +101,15 @@ export class Surface extends LiquidGlass {
         }
         if (this.variant !== 'blur' || !this.blurEdge) {
             view.maskView = null;
+            this.maskKey = '';
             return;
         }
+        const { height, width } = view.bounds.size;
+        const key = `${this.blurEdge},${this.blurSolid},${width},${height}`;
+        if (key === this.maskKey) {
+            return;
+        }
+        this.maskKey = key;
         const top = this.blurEdge === 'top';
         const gradient = CAGradientLayer.layer();
         gradient.frame = view.bounds;
@@ -178,10 +141,13 @@ export class Surface extends LiquidGlass {
     [elevationProperty.setNative](value: number) {
         this.updateShadow();
     }
+    disposeNativeView() {
+        this.shadow.remove();
+        super.disposeNativeView();
+    }
 }
 variantProperty.register(Surface);
 interactiveProperty.register(Surface);
 tintProperty.register(Surface);
-elevationProperty.register(Surface);
 blurEdgeProperty.register(Surface);
 blurSolidProperty.register(Surface);

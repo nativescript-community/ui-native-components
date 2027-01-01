@@ -1,14 +1,15 @@
+import { cssProperty, elevationProperty, thumbColorProperty, trackColorProperty } from '@nativescript-community/ui-core';
+import { ElevationShadow } from '@nativescript-community/ui-core/elevation-shadow';
 import { createNativeFormattedText, renderAttributedStringToImage } from '@nativescript-community/ui-core/formatted-text';
 import { Color, SegmentedBar as CoreSegmentedBar } from '@nativescript/core';
 import { itemsProperty, selectedIndexProperty } from '@nativescript/core/ui/segmented-bar/segmented-bar-common';
-import { SegmentedBarItem, apportionsSegmentWidthsByContentProperty, elevationProperty, thumbColorProperty, trackColorProperty } from './index-common';
+import { SegmentedBarItem, apportionsSegmentWidthsByContentProperty } from './index-common';
 
 export { SegmentedBarItem };
 
 const SHADOW_LAYER = 'ui-segmentedbar.shadow';
 const TRACK_TAG = 7301;
 const THUMB_TAG = 7302;
-const MAX_CELL_DEPTH = 8;
 
 /**
  * Puts the title or the icon of the item at its position in the control.
@@ -45,10 +46,12 @@ function applyItem(control: UISegmentedControl, item: SegmentedBarItem, index: n
 export class SegmentedBar extends CoreSegmentedBar {
     items: SegmentedBarItem[];
     apportionsSegmentWidthsByContent: boolean;
-    elevation: number;
-    trackColor: Color;
-    thumbColor: Color;
-    private shadowLayer: CALayer;
+    @cssProperty elevation: number;
+    @cssProperty trackColor: Color;
+    @cssProperty thumbColor: Color;
+    // The shadow is a layer of the parent under the bar, cut by the shape of the bar: a shadow of the control itself would show through its glass
+    private readonly shadow = new ElevationShadow(SHADOW_LAYER);
+    private pillsKey = '';
 
     initNativeView() {
         super.initNativeView();
@@ -78,79 +81,43 @@ export class SegmentedBar extends CoreSegmentedBar {
 
     [selectedIndexProperty.setNative](value: number) {
         (this.ios as UISegmentedControl).selectedSegmentIndex = value;
-        this.updateStyle();
+        this.layoutPills();
     }
 
     [elevationProperty.setNative]() {
-        this.updateStyle();
+        this.updateShadow();
     }
 
     [trackColorProperty.setNative]() {
-        this.updateStyle();
+        this.updatePill(TRACK_TAG, this.trackColor, 1);
     }
 
     [thumbColorProperty.setNative]() {
-        this.updateStyle();
+        this.updatePill(THUMB_TAG, this.thumbColor, 2);
     }
 
     onLayout(left: number, top: number, right: number, bottom: number) {
         super.onLayout(left, top, right, bottom);
-        this.updateStyle();
+        this.updateShadow();
+        this.layoutPills();
     }
 
     disposeNativeView() {
-        this.shadowLayer?.removeFromSuperlayer();
-        this.shadowLayer = undefined;
+        this.shadow.remove();
         super.disposeNativeView();
     }
 
-    private updateStyle() {
+    private updateShadow() {
         const control = this.ios as UISegmentedControl;
         const host = control?.superview?.layer;
-        if (!host) {
-            return;
-        }
-        this.updateShadow(control, host);
-        this.updatePill(control, TRACK_TAG, this.trackColor, 1);
-        this.updatePill(control, THUMB_TAG, this.thumbColor, 2);
-        this.layoutPills(control);
-        if (this.elevation) {
-            this.unclipCell(control);
+        if (host) {
+            this.shadow.update(host, control.frame, this.elevation, control.layer);
         }
     }
 
-    // The shadow is a layer of the parent under the bar, cut by the shape of the bar: a shadow of the control itself would show through its glass
-    private updateShadow(control: UISegmentedControl, host: CALayer) {
-        if (!this.elevation) {
-            this.shadowLayer?.removeFromSuperlayer();
-            this.shadowLayer = undefined;
-            return;
-        }
-        if (!this.shadowLayer) {
-            this.shadowLayer = CALayer.layer();
-            this.shadowLayer.name = SHADOW_LAYER;
-            host.insertSublayerBelow(this.shadowLayer, control.layer);
-        }
-        const shadow = this.shadowLayer;
-        const { height, width } = control.bounds.size;
-        const capsule = UIBezierPath.bezierPathWithRoundedRectCornerRadius(CGRectMake(0, 0, width, height), height / 2);
-        shadow.frame = control.frame;
-        shadow.shadowColor = UIColor.blackColor.CGColor;
-        shadow.shadowOpacity = 0.28;
-        shadow.shadowOffset = CGSizeMake(0, this.elevation);
-        shadow.shadowRadius = this.elevation * 1.6;
-        shadow.shadowPath = capsule.CGPath;
-        const outside = UIBezierPath.bezierPathWithRect(CGRectMake(-100, -100, width + 200, height + 200));
-        outside.appendPath(capsule);
-        const mask = CAShapeLayer.layer();
-        mask.path = outside.CGPath;
-        mask.fillRule = 'even-odd';
-        mask.frame = CGRectMake(0, 0, width, height);
-        shadow.mask = mask;
-    }
-
-    private updatePill(control: UISegmentedControl, tag: number, color: Color, index: number) {
-        let pill = control.viewWithTag(tag);
+    private updatePill(tag: number, color: Color, index: number) {
+        const control = this.ios as UISegmentedControl;
+        let pill = control?.viewWithTag(tag);
         if (!color) {
             pill?.removeFromSuperview();
             return;
@@ -160,13 +127,24 @@ export class SegmentedBar extends CoreSegmentedBar {
             pill.tag = tag;
             pill.userInteractionEnabled = false;
             control.insertSubviewAtIndex(pill, index);
+            this.pillsKey = '';
         }
         pill.backgroundColor = color.ios;
+        this.layoutPills();
     }
 
     // the track covers the bar, the thumb follows the chosen segment (animated once it has a place)
-    private layoutPills(control: UISegmentedControl) {
+    private layoutPills() {
+        const control = this.ios as UISegmentedControl;
+        if (!control) {
+            return;
+        }
         const { height, width } = control.bounds.size;
+        const key = `${width},${height},${control.selectedSegmentIndex},${control.numberOfSegments}`;
+        if (key === this.pillsKey) {
+            return;
+        }
+        this.pillsKey = key;
         const track = control.viewWithTag(TRACK_TAG);
         if (track) {
             track.frame = control.bounds;
@@ -187,20 +165,6 @@ export class SegmentedBar extends CoreSegmentedBar {
             } else {
                 thumb.frame = frame;
             }
-        }
-    }
-
-    // A list cell clips what falls outside of it, and the shadow does
-    private unclipCell(control: UISegmentedControl) {
-        const chain: UIView[] = [];
-        let current = control.superview;
-        while (current && chain.length < MAX_CELL_DEPTH) {
-            chain.push(current);
-            if (current instanceof UICollectionViewCell || current instanceof UITableViewCell) {
-                chain.forEach((view) => (view.clipsToBounds = false));
-                return;
-            }
-            current = current.superview;
         }
     }
 }

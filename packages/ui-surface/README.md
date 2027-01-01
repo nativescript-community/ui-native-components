@@ -102,7 +102,7 @@ A layout (a `GridLayout`): the children are laid out as usual.
 | `interactive` | iOS: the glass reacts to touches |
 | `tint` | iOS: tint of the glass |
 | `background-color`, `border-width`, `border-color`, `border-radius` | apply to the surface. The shape is a capsule by default |
-| `elevation` | The height of the shadow, in dp. Android: the elevation, 6 by default (0 for `clear`). iOS: no shadow when not set; the shadow is a layer of the glass view, outside of its shape only, so it follows the glass when it reacts to a touch. In a list the cell is not clipped, or it would cut the shadow |
+| `elevation` | The height of the shadow, in dp. Android: the elevation, 6 by default (0 for `clear`). iOS: no shadow when not set; the shadow is a layer of the glass view, outside of its shape only, so it follows the glass when it reacts to a touch. It can be set from css. A parent that clips (a layout with `clipToBounds`, the items of a `CollectionView` with `clipChildren`) cuts the shadow |
 | `blurEdge` | iOS, `variant="blur"`: `top` or `bottom`. The blur is full at this edge and fades out toward the opposite one, so content blurs as it goes under a header or a footer. Set `isUserInteractionEnabled="false"` to let the touches through |
 | `blurSolid` | iOS, `variant="blur"` with `blurEdge`: the part of the surface (0 to 1, from the edge) that stays fully blurred before the fade. Default 0 |
 

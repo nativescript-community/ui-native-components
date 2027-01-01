@@ -1,4 +1,5 @@
 // Types
+import { cssProperty, elevationProperty, indicatorColorProperty, trackColorProperty } from '@nativescript-community/ui-core';
 import { BarStyle } from './bar-style.ios';
 import { BottomAccessory } from './bottom-accessory';
 import { BottomSearchContent } from './search-content';
@@ -360,10 +361,6 @@ export const accessoryProperty = new Property<BottomNavigation, BottomAccessory>
 });
 
 const numberConverter = (value: any) => (value === undefined || value === null ? undefined : Number(value));
-const colorConverter = (value: any) => (value === undefined || value === null ? undefined : value instanceof Color ? value : new Color(value));
-export const elevationProperty = new Property<BottomNavigation, number>({ name: 'elevation', valueConverter: numberConverter });
-export const trackColorProperty = new Property<BottomNavigation, Color>({ name: 'trackColor', equalityComparer: Color.equals, valueConverter: colorConverter });
-export const indicatorColorProperty = new Property<BottomNavigation, Color>({ name: 'indicatorColor', equalityComparer: Color.equals, valueConverter: colorConverter });
 export const floatingElevationProperty = new Property<BottomNavigation, number>({ name: 'floatingElevation', valueConverter: numberConverter });
 export const floatingViewProperty = new Property<BottomNavigation, View>({
     name: 'floatingView',
@@ -378,6 +375,9 @@ export interface BottomNavigation extends BottomNavigationProperties {}
 
 @CSSType('BottomNavigation')
 export class BottomNavigation extends TabNavigationBase {
+    @cssProperty elevation: number;
+    @cssProperty trackColor: Color;
+    @cssProperty indicatorColor: Color;
     private mSearchHandler: SearchHandlerImpl;
     private mSearchController: UISearchController;
     private mSearchTab: any;
@@ -1229,8 +1229,5 @@ accessoryProperty.register(BottomNavigation);
 searchTabProperty.register(BottomNavigation);
 searchHintProperty.register(BottomNavigation);
 searchContentProperty.register(BottomNavigation);
-elevationProperty.register(BottomNavigation);
-trackColorProperty.register(BottomNavigation);
-indicatorColorProperty.register(BottomNavigation);
 floatingViewProperty.register(BottomNavigation);
 floatingElevationProperty.register(BottomNavigation);

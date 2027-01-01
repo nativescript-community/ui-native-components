@@ -51,3 +51,31 @@ export const shapeProperty = new CssProperty<Style, string>({
     cssName: 'shape'
 });
 shapeProperty.register(Style);
+
+function colorConverter(value: string | Color) {
+    return !value || value instanceof Color ? (value as Color) : new Color(value);
+}
+/** The track of a control (slider, segmented bar, tab bar...). */
+export const trackColorProperty = new CssProperty<Style, Color>({
+    name: 'trackColor',
+    cssName: 'track-color',
+    equalityComparer: Color.equals,
+    valueConverter: colorConverter
+});
+trackColorProperty.register(Style);
+/** The thumb of a control (slider, segmented bar...). */
+export const thumbColorProperty = new CssProperty<Style, Color>({
+    name: 'thumbColor',
+    cssName: 'thumb-color',
+    equalityComparer: Color.equals,
+    valueConverter: colorConverter
+});
+thumbColorProperty.register(Style);
+/** The indicator of the chosen item of a control (tab bar...). */
+export const indicatorColorProperty = new CssProperty<Style, Color>({
+    name: 'indicatorColor',
+    cssName: 'indicator-color',
+    equalityComparer: Color.equals,
+    valueConverter: colorConverter
+});
+indicatorColorProperty.register(Style);
