@@ -236,11 +236,14 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     }
 
     /**
-     * Applies the `detents` option once the sheet is laid out (the available and the content heights are known)
+     * Applies the `detents` option once the sheet is laid out (the available and the content heights are known).
+     * With `estimatedParentHeight` it runs before the first layout, without the content height: the sheet is then laid out at its detent at once, and not at the
+     * default height of a bottom sheet to move to its detent a moment later.
      */
-    applyDetents(sheet: android.view.View, behavior: com.google.android.material.bottomsheet.BottomSheetBehavior<android.view.View>, options: BottomSheetOptions) {
-        const parentHeight = (sheet.getParent() as any as android.view.View).getHeight();
-        const contentHeight = this.measureContentHeight(parentHeight);
+    applyDetents(sheet: android.view.View, behavior: com.google.android.material.bottomsheet.BottomSheetBehavior<android.view.View>, options: BottomSheetOptions, estimatedParentHeight?: number) {
+        const early = estimatedParentHeight !== undefined;
+        const parentHeight = early ? estimatedParentHeight : (sheet.getParent() as any as android.view.View).getHeight();
+        const contentHeight = early ? parentHeight : this.measureContentHeight(parentHeight);
         const resolve = (detent: BottomSheetDetent) => {
             let height: number;
             if (detent === 'large') {
@@ -285,6 +288,9 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         }
         behavior.setState(this.stateForDetentIndex(options.initialDetentIndex || 0));
         this.updateDimForState(behavior.getState());
+        if (early) {
+            return;
+        }
         try {
             options.onDetentsMeasured?.(heights.map((height) => Math.round(Utils.layout.toDeviceIndependentPixels(height))));
         } catch (error) {
@@ -575,6 +581,11 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                 owner.enableNestedScrolling(view);
                 owner._onDetentChange = bottomSheetOptions.options?.onDetentChange;
                 if (bottomSheetOptions.options?.detents?.length) {
+                    // the height of a detent that does not depend on the content is known now: the sheet is laid out at it the first time
+                    const windowHeight = fragment.getActivity()?.getWindow()?.getDecorView()?.getHeight();
+                    if (windowHeight > 0 && !bottomSheetOptions.options.detents.includes('content')) {
+                        owner.applyDetents(view, behavior, bottomSheetOptions.options, windowHeight);
+                    }
                     // once laid out
                     view.post(
                         new java.lang.Runnable({
