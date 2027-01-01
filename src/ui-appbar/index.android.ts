@@ -798,7 +798,8 @@ export class AppPage extends Page {
         // the bar draws under the status bar: the AppBarLayout pads itself with the inset
         this.androidOverflowEdge = 'top';
         // the root does not pad itself with the status bar inset anymore: the AppBarLayout (and its background) does
-        const statusBarHeight = this.getStatusBarHeight();
+        // without a bar (actionBarHidden) the content draws under the status bar itself: a padded, empty AppBarLayout would push it down
+        const statusBarHeight = this.hasActionBar ? this.getStatusBarHeight() : 0;
         this._appBarLayout?.setPadding(0, statusBarHeight, 0, 0);
         const scrimParams = this._statusScrim.getLayoutParams();
         scrimParams.height = statusBarHeight;
