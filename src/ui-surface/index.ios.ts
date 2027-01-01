@@ -21,16 +21,24 @@ export class Surface extends LiquidGlass {
     public createNativeView() {
         const view = super.createNativeView() as UIVisualEffectView;
         this.mEffectView = view;
+        this.effectKey = '';
         this.updateEffect();
         return view;
     }
     private mEffectView: UIVisualEffectView;
+    private effectKey = '';
 
     private updateEffect() {
         const view = this.mEffectView;
         if (!view) {
             return;
         }
+        // variant, interactive and tint each call this when the view is set up: the effect is replaced only when one of them changed
+        const key = `${this.variant}|${!!this.interactive}|${this.tint?.argb}`;
+        if (key === this.effectKey) {
+            return;
+        }
+        this.effectKey = key;
         let effect: UIVisualEffect;
         if (this.variant === 'blur') {
             effect = UIBlurEffect.effectWithStyle(UIBlurEffectStyle.SystemThinMaterial);

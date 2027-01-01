@@ -10,6 +10,9 @@ export { SegmentedBarItem };
 const SHADOW_LAYER = 'ui-segmentedbar.shadow';
 const TRACK_TAG = 7301;
 const THUMB_TAG = 7302;
+// the thumb is inset from the track
+const THUMB_INSET = 2;
+const TRACK_OPACITY = 0.85;
 
 /**
  * Puts the title or the icon of the item at its position in the control.
@@ -149,13 +152,13 @@ export class SegmentedBar extends CoreSegmentedBar {
         if (track) {
             track.frame = control.bounds;
             track.layer.cornerRadius = height / 2;
-            track.alpha = 0.85;
+            track.alpha = TRACK_OPACITY;
         }
         const thumb = control.viewWithTag(THUMB_TAG);
         if (thumb && control.numberOfSegments > 0 && control.selectedSegmentIndex >= 0) {
             const segmentWidth = width / control.numberOfSegments;
-            const frame = CGRectMake(control.selectedSegmentIndex * segmentWidth + 2, 2, segmentWidth - 4, height - 4);
-            thumb.layer.cornerRadius = (height - 4) / 2;
+            const frame = CGRectMake(control.selectedSegmentIndex * segmentWidth + THUMB_INSET, THUMB_INSET, segmentWidth - 2 * THUMB_INSET, height - 2 * THUMB_INSET);
+            thumb.layer.cornerRadius = (height - 2 * THUMB_INSET) / 2;
             thumb.layer.shadowColor = UIColor.blackColor.CGColor;
             thumb.layer.shadowOpacity = 0.18;
             thumb.layer.shadowOffset = CGSizeMake(0, 1);
