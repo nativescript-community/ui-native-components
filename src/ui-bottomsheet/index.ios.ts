@@ -25,7 +25,8 @@ function detectCatalyst() {
 }
 // the build flag of the app, when it defines one
 declare const __CATALYST__: boolean | undefined;
-const isCatalyst = (typeof __CATALYST__ !== 'undefined' && !!__CATALYST__) || detectCatalyst();
+// a constant when the bundler defines __CATALYST__: the code behind `isCatalyst` is then removed from the other builds
+const isCatalyst = typeof __CATALYST__ !== 'undefined' ? !!__CATALYST__ : detectCatalyst();
 const CATALYST_GRABBER_AREA = { width: 120, height: 24 };
 const CATALYST_SCRIM_ALPHA = 0.32;
 // the scroll that closed a card goes on a moment: it must not close the one under it
@@ -352,7 +353,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
 
     _shouldBeginCatalystPan(recognizer: UIPanGestureRecognizer) {
         const card = (this.bottomSheetController as IMDLayoutViewController)?.catalystCard;
-        if (!card) {
+        if (!isCatalyst || !card) {
             return false;
         }
         if (recognizer.allowedScrollTypesMask) {
@@ -445,7 +446,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
 
     _onCatalystScroll(recognizer: UIPanGestureRecognizer) {
         const card = (this.bottomSheetController as IMDLayoutViewController)?.catalystCard;
-        if (!card) {
+        if (!isCatalyst || !card) {
             return;
         }
         const toDip = (value: number) => Utils.layout.toDeviceIndependentPixels(value);
