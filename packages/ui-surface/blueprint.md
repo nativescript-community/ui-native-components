@@ -45,7 +45,7 @@ A layout (a `GridLayout`): the children are laid out as usual.
 | `interactive` | iOS: the glass reacts to touches |
 | `tint` | iOS: tint of the glass |
 | `background-color`, `border-width`, `border-color`, `border-radius` | apply to the surface. The shape is a capsule by default |
-| `elevation` | Android: 6dp by default (0 for `clear`) |
+| `elevation` | The height of the shadow, in dp. Android: the elevation, 6 by default (0 for `clear`). iOS: no shadow when not set; the shadow is a layer of the glass view, outside of its shape only, so it follows the glass when it reacts to a touch. In a list the cell is not clipped, or it would cut the shadow |
 
 ## Svelte 5
 
