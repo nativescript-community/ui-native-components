@@ -25,9 +25,13 @@ function detectCatalyst() {
 }
 // the build flag of the app, when it defines one
 declare const __CATALYST__: boolean | undefined;
-const isCatalyst = (typeof __CATALYST__ !== 'undefined' && !!__CATALYST__) || detectCatalyst();
+// a constant when the bundler defines __CATALYST__: the code behind `isCatalyst` is then removed from the other builds
+const isCatalyst = typeof __CATALYST__ !== 'undefined' ? !!__CATALYST__ : detectCatalyst();
 const CATALYST_GRABBER_AREA = { width: 120, height: 24 };
 const CATALYST_SCRIM_ALPHA = 0.32;
+// the scroll that closed a card goes on a moment: it must not close the one under it
+const CATALYST_SCROLL_DISMISS_PAUSE = 800;
+let lastCatalystDismiss = 0;
 
 /**
  * iOS: native UISheetPresentationController (iOS 15+, custom detents for iOS 16+).
@@ -349,12 +353,12 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
 
     _shouldBeginCatalystPan(recognizer: UIPanGestureRecognizer) {
         const card = (this.bottomSheetController as IMDLayoutViewController)?.catalystCard;
-        if (!card) {
+        if (!isCatalyst || !card) {
             return false;
         }
         if (recognizer.allowedScrollTypesMask) {
-            // the wheel: only to open the card
-            return card.index < card.detents.length - 1;
+            // the wheel and the trackpad: open the card, or close it when the content is at its top
+            return card.index < card.detents.length - 1 || (this._catalystOptions?.dismissOnDraggingDownSheet !== false && Date.now() - lastCatalystDismiss > CATALYST_SCROLL_DISMISS_PAUSE);
         }
         const velocity = recognizer.velocityInView(recognizer.view);
         // the velocity is often still 0 here with a mouse: _onCatalystPan then leaves to the content what it must scroll
@@ -442,7 +446,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
 
     _onCatalystScroll(recognizer: UIPanGestureRecognizer) {
         const card = (this.bottomSheetController as IMDLayoutViewController)?.catalystCard;
-        if (!card) {
+        if (!isCatalyst || !card) {
             return;
         }
         const toDip = (value: number) => Utils.layout.toDeviceIndependentPixels(value);
@@ -458,11 +462,16 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         if (recognizer.state === UIGestureRecognizerState.Changed) {
             const delta = recognizer.translationInView(recognizer.view).y;
             recognizer.setTranslationInView(CGPointMake(0, 0), recognizer.view);
-            // content moving up = scrolling to its end: the card opens first
-            if (delta < 0 && toDip(card.dragHeight ?? this._visibleCatalystHeight(card)) < toDip(card.height) - 0.5) {
-                this._dragCatalystCard(card, toDip(card.dragHeight ?? this._visibleCatalystHeight(card)) - delta);
-                if (pan.scrollView) {
-                    pan.scrollView.contentOffset = CGPointMake(pan.scrollView.contentOffset.x, pan.startOffsetY);
+            const height = toDip(card.dragHeight ?? this._visibleCatalystHeight(card));
+            const scrollView = pan.scrollView;
+            const contentAtTop = !scrollView || scrollView.contentOffset.y <= -scrollView.adjustedContentInset.top + 1;
+            // content moving up = scrolling to its end: the card opens first. Moving down with the content at its top: the card closes
+            const opens = delta < 0 && height < toDip(card.height) - 0.5;
+            const closes = delta > 0 && (contentAtTop || card.dragHeight !== undefined) && this._catalystOptions?.dismissOnDraggingDownSheet !== false;
+            if (opens || closes) {
+                this._dragCatalystCard(card, height - delta);
+                if (scrollView) {
+                    scrollView.contentOffset = CGPointMake(scrollView.contentOffset.x, pan.startOffsetY);
                 }
             }
             return;
@@ -488,6 +497,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             this._onDismissAttempt?.();
             return false;
         }
+        lastCatalystDismiss = Date.now();
         this.closeBottomSheet();
         return true;
     }
