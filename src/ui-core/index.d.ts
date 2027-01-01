@@ -15,7 +15,7 @@ export interface ViewMaterialProperties {
     /**
      * @nativescript-community/ui-core {@link installMixins}.
      *
-     * Gets or sets the elevation of the view. Android only.
+     * Gets or sets the elevation of the view. Android only, except on the controls that draw their own shadow on iOS (`ui-surface`, `ui-segmentedbar`, `ui-bottom-navigation`).
      */
     elevation: number;
 
