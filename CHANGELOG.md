@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.17.0](https://github.com/nativescript-community/ui-native-components/compare/v1.16.0...v1.17.0) (2027-01-01)
+
+### Features
+
+* **ui-appbar:** add rootNavigationButton to choose where the iOS root navigation button shows ([1b35147](https://github.com/nativescript-community/ui-native-components/commit/1b351471d35b010dfa3142ede45cfa6c052bed3b))
+
+### Bug Fixes
+
+* **ui-appbar:** show the navigation button on the root page of a Frame on iOS ([3817677](https://github.com/nativescript-community/ui-native-components/commit/3817677577b3a411db771dbed96149da8c354d10)), closes [#74](https://github.com/nativescript-community/ui-native-components/issues/74)
+
 ## [1.16.0](https://github.com/nativescript-community/ui-native-components/compare/v1.15.0...v1.16.0) (2027-01-01)
 
 ### Features
