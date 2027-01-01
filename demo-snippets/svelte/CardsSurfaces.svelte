@@ -47,6 +47,29 @@
             </gridLayout>
             <label text={`last: ${last}`} />
 
+            <label class="title" text="elevation: the shadow of the surface (css `elevation` works too)" textWrap="true" />
+            <gridLayout height="140" backgroundColor="#ede7f6" style="border-radius: 24;">
+                <uisurface elevation="6" horizontalAlignment="center" verticalAlignment="center" padding="6">
+                    <label text="elevation 6" padding="10 20" />
+                </uisurface>
+                <uisurface elevation="14" horizontalAlignment="left" verticalAlignment="center" margin="0 0 0 16" padding="6">
+                    <label text="14" padding="10 16" />
+                </uisurface>
+            </gridLayout>
+
+            <label class="title" text="blur variant with a fading edge (iOS): content blurs as it goes under the header" textWrap="true" />
+            <gridLayout height="220" style="border-radius: 24;">
+                <scrollView>
+                    <stackLayout>
+                        {#each Array.from({ length: 12 }, (_, i) => i + 1) as row}
+                            <label text={`row ${row}`} padding="14 16" backgroundColor={row % 2 ? '#ffe0b2' : '#d0f0c0'} />
+                        {/each}
+                    </stackLayout>
+                </scrollView>
+                <uisurface variant="blur" blurEdge="top" blurSolid="0.4" height="90" isUserInteractionEnabled={false} verticalAlignment="top" />
+                <label text="Header over the blur" fontWeight="bold" margin="12 16" verticalAlignment="top" isUserInteractionEnabled={false} />
+            </gridLayout>
+
             <label class="title" text="glass buttons (iOS 26): variant glass / prominentGlass / clearGlass" textWrap="true" />
             <gridLayout height="120" style="background-image: linear-gradient(135deg, #ff7e5f, #6750a4); border-radius: 24;">
                 <stackLayout orientation="horizontal" horizontalAlignment="center" verticalAlignment="center">

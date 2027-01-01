@@ -83,6 +83,15 @@
                 {/each}
             </uisegmentedbar>
 
+            <label class="title" text="iOS glass: elevation, trackColor and thumbColor (no effect on Android)" textWrap="true" />
+            <gridLayout backgroundColor="#ede7f6" padding="16">
+                <uisegmentedbar elevation="6" trackColor="#d1c4e9" thumbColor="#ffffff" selectedIndex={index} on:selectedIndexChange={(e) => (index = e.value)}>
+                    {#each titles as title}
+                        <uisegmentedbaritem {title} />
+                    {/each}
+                </uisegmentedbar>
+            </gridLayout>
+
             <label class="title" text="explicit segment width (Grid=90, Hue=120)" />
             <uisegmentedbar horizontalAlignment="center" selectedIndex="0">
                 <uisegmentedbaritem title="Grid" width="90" />
