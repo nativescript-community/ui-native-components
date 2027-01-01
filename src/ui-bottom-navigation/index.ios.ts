@@ -664,6 +664,13 @@ export class BottomNavigation extends TabNavigationBase {
     public layoutNativeView(left: number, top: number, right: number, bottom: number): void {
         if (this.iosCustomPositioning) {
             super.layoutNativeView(left, top, right, bottom);
+            return;
+        }
+        // UIKit positions the controller view: it is the size of its superview. A Mac Catalyst window is created at the size of the screen and then resized, which the view does not follow by itself
+        const native = this.nativeViewProtected;
+        const parentBounds = native?.superview?.bounds;
+        if (parentBounds && !CGSizeEqualToSize(native.frame.size, parentBounds.size)) {
+            native.frame = parentBounds;
         }
     }
 
