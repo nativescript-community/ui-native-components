@@ -269,13 +269,20 @@ export class AppBar extends AppBarBase {
         });
     }
 
-    /** the system only shows the back item of a pushed page: the navigation button of the root page of a Frame (the one of a modal) becomes its first left item */
+    /**
+     * the system only shows the back item of a pushed page: the navigation button of the root page of a Frame is its first left item,
+     * by default on a presented Frame (a modal) only, see `rootNavigationButton`
+     */
     private showRootNavigationButton() {
         const button = this.navigationButton;
         const viewController = this.page?.ios as UIViewController;
         const navigationItem = viewController?.navigationItem;
         const navController = viewController?.navigationController;
         if (!button || button.visibility !== 'visible' || !navigationItem || !navController || navController.viewControllers.indexOfObject(viewController) !== 0) {
+            return;
+        }
+        const mode = this.rootNavigationButton || 'auto';
+        if (mode === 'never' || (mode === 'auto' && !navController.presentingViewController)) {
             return;
         }
         const barButtonItem = this.createBarButtonItem(button as unknown as AppBarItem);

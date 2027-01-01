@@ -18,6 +18,9 @@ export const sizeProperty = new Property<AppBarBase, AppBarSize>({ name: 'size',
 export const scrollBehaviorProperty = new Property<AppBarBase, AppBarScrollBehavior>({ name: 'scrollBehavior', defaultValue: 'none', valueChanged: changed });
 /** iOS: `leading` aligns the inline title of a small bar to the left (navigation item style `browser`), `center` is the system default. Android: the title of a small bar is always at the start */
 export type AppBarTitleAlignment = 'center' | 'leading';
+/** iOS: where the navigation button is shown on the root page of a Frame, where the system has no back item: `auto` (default) on a presented Frame (a modal), `always`, `never`. Android: ignored, the navigation icon of the toolbar is always shown */
+export type AppBarRootNavigationButton = 'auto' | 'always' | 'never';
+export const rootNavigationButtonProperty = new Property<AppBarBase, AppBarRootNavigationButton>({ name: 'rootNavigationButton', defaultValue: 'auto', valueChanged: changed });
 export const titleAlignmentProperty = new Property<AppBarBase, AppBarTitleAlignment>({ name: 'titleAlignment', defaultValue: 'center', valueChanged: changed });
 /**
  * Duration in ms of the cross dissolve (iOS) / fade (Android) of the title, the subtitle and the buttons when their text, color or font change while the bar is shown.
@@ -251,6 +254,8 @@ export interface AppBarProperties {
     searchPlacement: AppBarSearchPlacement;
     /** iOS: `leading` aligns the inline title of a small bar to the left. Android: ignored (always at the start) */
     titleAlignment: AppBarTitleAlignment;
+    /** iOS: where the `navigationButton` is shown on the root page of a Frame (the system only shows a back item on a pushed page): `auto` (default) on a presented Frame (a modal), `always`, `never`. Android: ignored, the navigation icon is always shown */
+    rootNavigationButton: AppBarRootNavigationButton;
     /** the scrolling view (collectionview, scrollview...) the bar follows. iOS: `setContentScrollView`. By default the first scrolling view found */
     scrollTarget: View;
     /** the `id` of the scrolling view the bar follows, used when `scrollTarget` is not set. Android: spares the search of the first scrolling view of the content, which is the default */
@@ -400,6 +405,7 @@ subtitleFontFamilyProperty.register(AppBarBase);
 subtitleFontSizeProperty.register(AppBarBase);
 subtitleFontWeightProperty.register(AppBarBase);
 titleAlignmentProperty.register(AppBarBase);
+rootNavigationButtonProperty.register(AppBarBase);
 formattedTitleProperty.register(AppBarBase);
 translucentProperty.register(AppBarBase);
 scrollTargetProperty.register(AppBarBase);
