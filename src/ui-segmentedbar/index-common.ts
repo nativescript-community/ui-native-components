@@ -21,6 +21,22 @@ export interface SegmentedBarProperties {
      * @default false
      */
     expressive: boolean;
+    /**
+     * iOS: the height of the shadow of the bar, in dp. The shadow is a layer of the parent under the bar, cut by the shape of the bar so that it does not show through the glass.
+     * No effect on Android (a `MaterialButtonToggleGroup` has no elevation of its own).
+     * @platform ios
+     */
+    elevation: number;
+    /**
+     * iOS 26: the color under the glass of the bar. The system control draws a translucent glass that shows what is behind the bar.
+     * @platform ios
+     */
+    trackColor: Color;
+    /**
+     * iOS 26: the color of the raised pill under the glass of the chosen segment.
+     * @platform ios
+     */
+    thumbColor: Color;
 }
 
 /**
@@ -178,3 +194,23 @@ export const expressiveProperty = new Property<SegmentedBarBase, boolean>({
     valueConverter: booleanConverter
 });
 expressiveProperty.register(SegmentedBarBase);
+
+/** iOS: the height of the shadow of the bar (dp). See `SegmentedBarProperties.elevation`. */
+export const elevationProperty = new Property<SegmentedBarBase, number>({ name: 'elevation', valueConverter: (value: any) => (value === undefined || value === null ? undefined : Number(value)) });
+elevationProperty.register(SegmentedBarBase);
+
+/** iOS: the color under the glass of the bar. */
+export const trackColorProperty = new Property<SegmentedBarBase, Color>({
+    name: 'trackColor',
+    equalityComparer: Color.equals,
+    valueConverter: (value: any) => (value instanceof Color ? value : new Color(value))
+});
+trackColorProperty.register(SegmentedBarBase);
+
+/** iOS: the color of the pill under the glass of the chosen segment. */
+export const thumbColorProperty = new Property<SegmentedBarBase, Color>({
+    name: 'thumbColor',
+    equalityComparer: Color.equals,
+    valueConverter: (value: any) => (value instanceof Color ? value : new Color(value))
+});
+thumbColorProperty.register(SegmentedBarBase);
