@@ -32,6 +32,8 @@ installMixins(); // adds the Material only properties to every View: elevation, 
 |---|---|
 | `installMixins()`, `themer` | Material only view properties (no-op on iOS) and the theme colors |
 | `cssProperty` | decorator to declare CSS properties |
+| `elevationProperty`, `trackColorProperty`, `thumbColorProperty`, `indicatorColorProperty` | the css properties shared by the controls (`elevation`, `track-color`, `thumb-color`, `indicator-color`): a control declares them with `@cssProperty` and implements `[property.setNative]` instead of defining its own |
+| `/elevation-shadow` | iOS: `ElevationShadow`, the shadow of a capsule as a layer under a glass or blur view, redrawn only when its frame or elevation changed |
 | `/formatted-text` | `createNativeFormattedText`, `renderFormattedTextToImageSource`: spans to `SpannableString`/`NSAttributedString` and to icons. Uses `@nativescript-community/text` when it is installed (optional) |
 | `/border-background` | `applyBorderBackground`: border and radius for controls whose core discards the background |
 | `/button-variant`, `/ios-button-configuration` | button variants and `UIButton.Configuration` helpers |

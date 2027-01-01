@@ -6,6 +6,8 @@ import { supportsGlass } from '@nativescript/core/utils/constants';
 import { SurfaceProperties, SurfaceVariant, blurEdgeProperty, blurSolidProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
 
 const SHADOW_LAYER = 'ui-surface.shadow';
+// only the buggy cores define `onMeasure` on LiquidGlass itself
+const CORE_MEASURES_WITHOUT_PADDING = Object.prototype.hasOwnProperty.call(LiquidGlass.prototype, 'onMeasure');
 export * from './index-common';
 
 /**
@@ -21,16 +23,24 @@ export class Surface extends LiquidGlass {
     public createNativeView() {
         const view = super.createNativeView() as UIVisualEffectView;
         this.mEffectView = view;
+        this.effectKey = '';
         this.updateEffect();
         return view;
     }
     private mEffectView: UIVisualEffectView;
+    private effectKey = '';
 
     private updateEffect() {
         const view = this.mEffectView;
         if (!view) {
             return;
         }
+        // variant, interactive and tint each call this when the view is set up: the effect is replaced only when one of them changed
+        const key = `${this.variant}|${!!this.interactive}|${this.tint?.argb}`;
+        if (key === this.effectKey) {
+            return;
+        }
+        this.effectKey = key;
         let effect: UIVisualEffect;
         if (this.variant === 'blur') {
             effect = UIBlurEffect.effectWithStyle(UIBlurEffectStyle.SystemThinMaterial);
@@ -47,9 +57,13 @@ export class Surface extends LiquidGlass {
         view.effect = effect;
     }
 
-    // The core LiquidGlass measures its content without the padding, but lays it out with the padding: the content overflows
-    // the surface (icons seem to be shifted down). The padding is taken from the available space and added back to the size.
+    // Old cores (before NativeScript#11562) override `onMeasure` of LiquidGlass to measure its content without the padding, but lay it out with the padding: the content overflows
+    // the surface (icons seem to be shifted down). There the padding is taken from the available space and added back to the size. A fixed core measures inside the padding itself.
     onMeasure(widthMeasureSpec: number, heightMeasureSpec: number): void {
+        if (!CORE_MEASURES_WITHOUT_PADDING) {
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+            return;
+        }
         const horizontal = this.effectivePaddingLeft + this.effectivePaddingRight + this.effectiveBorderLeftWidth + this.effectiveBorderRightWidth;
         const vertical = this.effectivePaddingTop + this.effectivePaddingBottom + this.effectiveBorderTopWidth + this.effectiveBorderBottomWidth;
         const reduce = (spec: number, amount: number) => {
