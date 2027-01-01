@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.17.1](https://github.com/nativescript-community/ui-native-components/compare/v1.17.0...v1.17.1) (2027-01-01)
+
+### Bug Fixes
+
+* **ui-bottom-navigation:** a tab picked in the Mac title bar over a pushed page is reported ([226c3b6](https://github.com/nativescript-community/ui-native-components/commit/226c3b69f9a170f0efb27e6447c40aafefb5431a))
+* **ui-bottom-navigation:** the controller view follows the size of its parent on ios ([e39ce3d](https://github.com/nativescript-community/ui-native-components/commit/e39ce3d8b75a930aaaa777e627b32ad2532b218b))
+* **ui-bottomsheet:** a trackpad or wheel scroll down closes the Mac card ([020887e](https://github.com/nativescript-community/ui-native-components/commit/020887ef448a60adc4720497af7d255bc8e1ee16))
+* **ui-bottomsheet:** android detents that do not depend on the content apply before the first layout ([9c30a80](https://github.com/nativescript-community/ui-native-components/commit/9c30a803ddabaa229bfc0c796da1805f948171db))
+
 ## [1.17.0](https://github.com/nativescript-community/ui-native-components/compare/v1.16.0...v1.17.0) (2027-01-01)
 
 ### Features
