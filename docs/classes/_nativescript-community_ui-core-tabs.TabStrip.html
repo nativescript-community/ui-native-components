@@ -8,11 +8,11 @@
 <div class="col-content">
 <div class="tsd-page-title">
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
-<li><a href="../modules/_nativescript-community_ui-bottom-navigation.html">@nativescript-community/ui-bottom-navigation</a></li>
+<li><a href="../modules/_nativescript-community_ui-core-tabs.html">@nativescript-community/ui-core-tabs</a></li>
 <li><a href="" aria-current="page">TabStrip</a></li></ul>
 <h1>Class TabStrip</h1></div>
-<section class="tsd-panel tsd-hierarchy" data-refl="2449">
-<h4>Hierarchy (<a href="../hierarchy.html#@nativescript-community/ui-bottom-navigation.TabStrip">View Summary</a>)</h4>
+<section class="tsd-panel tsd-hierarchy" data-refl="2294">
+<h4>Hierarchy (<a href="../hierarchy.html#@nativescript-community/ui-core-tabs.TabStrip">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="../interfaces/_nativescript-community_ui-core-tabs.TabStripProperties.html" class="tsd-signature-type tsd-kind-interface">TabStripProperties</a></li>
 <li class="tsd-hierarchy-item"><span class="tsd-signature-type">View</span>
@@ -108,7 +108,7 @@
 <h3 class="tsd-anchor-link" id="elevation"><span>elevation</span><a href="#elevation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">elevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>@nativescript-community/ui-core <a href="../functions/_nativescript-community_ui-core.installMixins.html" class="tsd-kind-function">installMixins</a>.</p>
-<p>Gets or sets the elevation of the view. Android only.</p>
+<p>Gets or sets the elevation of the view. Android only, except on the controls that draw their own shadow on iOS (<code>ui-surface</code>, <code>ui-segmentedbar</code>, <code>ui-bottom-navigation</code>).</p>
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in packages/ui-core/index.d.ts:20</li></ul></aside></section>
@@ -151,7 +151,7 @@ can be defined through css <code>highlight-color</code></p>
 <li>Defined in packages/ui-core-tabs/tab-strip/index.d.ts:25</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="items"><span>items</span><a href="#items" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">items</span><span class="tsd-signature-symbol">:</span> <a href="_nativescript-community_ui-bottom-navigation.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-signature"><span class="tsd-kind-property">items</span><span class="tsd-signature-symbol">:</span> <a href="_nativescript-community_ui-core-tabs.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span></div>
 <div class="tsd-comment tsd-typography"><p>the tab items</p>
 </div><aside class="tsd-sources">
 <p>Inherited from TabStripProperties.items</p>
@@ -282,13 +282,13 @@ can be defined through css <code>highlight-color</code></p>
 <h3 class="tsd-anchor-link" id="onitemschanged"><span>on<wbr/>Items<wbr/>Changed</span><a href="#onitemschanged" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="onitemschanged-1"><span class="tsd-kind-call-signature">onItemsChanged</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">oldItems</span><span class="tsd-signature-symbol">:</span> <a href="_nativescript-community_ui-bottom-navigation.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">newItems</span><span class="tsd-signature-symbol">:</span> <a href="_nativescript-community_ui-bottom-navigation.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#onitemschanged-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="onitemschanged-1"><span class="tsd-kind-call-signature">onItemsChanged</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">oldItems</span><span class="tsd-signature-symbol">:</span> <a href="_nativescript-community_ui-core-tabs.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">newItems</span><span class="tsd-signature-symbol">:</span> <a href="_nativescript-community_ui-core-tabs.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#onitemschanged-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">oldItems</span>: <a href="_nativescript-community_ui-bottom-navigation.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span></span></li>
-<li><span><span class="tsd-kind-parameter">newItems</span>: <a href="_nativescript-community_ui-bottom-navigation.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
+<li><span><span class="tsd-kind-parameter">oldItems</span>: <a href="_nativescript-community_ui-core-tabs.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span></span></li>
+<li><span><span class="tsd-kind-parameter">newItems</span>: <a href="_nativescript-community_ui-core-tabs.TabStripItem.html" class="tsd-signature-type tsd-kind-class">TabStripItem</a><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
 <li>Defined in packages/ui-core-tabs/tab-strip/index.d.ts:53</li></ul></aside></div></li></ul></section>

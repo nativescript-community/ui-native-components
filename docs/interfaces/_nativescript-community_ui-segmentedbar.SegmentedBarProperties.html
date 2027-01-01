@@ -15,8 +15,8 @@
 <div class="tsd-comment tsd-typography"><p>The attributes of a <code>&lt;segmentedbar&gt;</code> added to the core ones: the JSX typings of the svelte 5 binding are built from this
 interface, so a property is an element attribute when it is declared here.</p>
 </div></section>
-<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SegmentedBarProperties</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#apportionssegmentwidthsbycontent">apportionsSegmentWidthsByContent</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#expressive">expressive</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
-<section class="tsd-panel tsd-hierarchy" data-refl="2859">
+<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SegmentedBarProperties</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#apportionssegmentwidthsbycontent">apportionsSegmentWidthsByContent</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#elevation">elevation</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#expressive">expressive</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#thumbcolor">thumbColor</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#trackcolor">trackColor</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
+<section class="tsd-panel tsd-hierarchy" data-refl="2502">
 <h4>Hierarchy (<a href="../hierarchy.html#@nativescript-community/ui-segmentedbar.SegmentedBarProperties">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">SegmentedBarProperties</span>
@@ -32,7 +32,10 @@ interface, so a property is an element attribute when it is declared here.</p>
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-index-list"><a href="#apportionssegmentwidthsbycontent" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>apportions<wbr/>Segment<wbr/>Widths<wbr/>By<wbr/>Content</span></a>
+<a href="#elevation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a>
 <a href="#expressive" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>expressive</span></a>
+<a href="#thumbcolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>thumb<wbr/>Color</span></a>
+<a href="#trackcolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>track<wbr/>Color</span></a>
 </div></section></div></details></section></section>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
@@ -52,6 +55,18 @@ An explicit <code>width</code> of the bar or of a segment changes the result: th
 <ul>
 <li>Defined in packages/ui-segmentedbar/index-common.d.ts:14</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="elevation"><span>elevation</span><a href="#elevation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">elevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-comment tsd-typography"><p>iOS: the height of the shadow of the bar, in dp. The shadow is a layer of the parent under the bar, cut by the shape of the bar so that it does not show through the glass.
+No effect on Android (a <code>MaterialButtonToggleGroup</code> has no elevation of its own).</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-platform">
+<h4 class="tsd-anchor-link" id="platform">Platform<a href="#platform" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ios</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in packages/ui-segmentedbar/index-common.d.ts:26</li></ul></aside></section>
+<section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="expressive"><span>expressive</span><a href="#expressive" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">expressive</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>Android: a Material 3 Expressive connected button group (Material 1.13+): tonal buttons 2dp apart, the checked one fully round and the others with small inner corners, animated by the group.
@@ -64,7 +79,29 @@ Read when the native view is created. No effect on iOS.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-segmentedbar/index-common.d.ts:20</li></ul></aside></section></section></details></div>
+<li>Defined in packages/ui-segmentedbar/index-common.d.ts:20</li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="thumbcolor"><span>thumb<wbr/>Color</span><a href="#thumbcolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">thumbColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div>
+<div class="tsd-comment tsd-typography"><p>iOS 26: the color of the raised pill under the glass of the chosen segment.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-platform">
+<h4 class="tsd-anchor-link" id="platform-1">Platform<a href="#platform-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ios</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in packages/ui-segmentedbar/index-common.d.ts:36</li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="trackcolor"><span>track<wbr/>Color</span><a href="#trackcolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">trackColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div>
+<div class="tsd-comment tsd-typography"><p>iOS 26: the color under the glass of the bar. The system control draws a translucent glass that shows what is behind the bar.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-platform">
+<h4 class="tsd-anchor-link" id="platform-2">Platform<a href="#platform-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ios</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in packages/ui-segmentedbar/index-common.d.ts:31</li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -80,7 +117,7 @@ Read when the native view is created. No effect on iOS.</p>
 <h3>On This Page</h3></summary>
 <div class="tsd-accordion-details">
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
-<div><a href="#apportionssegmentwidthsbycontent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>apportions<wbr/>Segment<wbr/>Widths<wbr/>By<wbr/>Content</span></a><a href="#expressive"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>expressive</span></a></div></details></div></details></div>
+<div><a href="#apportionssegmentwidthsbycontent"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>apportions<wbr/>Segment<wbr/>Widths<wbr/>By<wbr/>Content</span></a><a href="#elevation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#expressive"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>expressive</span></a><a href="#thumbcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>thumb<wbr/>Color</span></a><a href="#trackcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>track<wbr/>Color</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://docs.nativescript.org" class="tsd-nav-link">Nativescript Doc</a></nav>
 <nav class="tsd-navigation"><a href="../modules.html">NativeScript augmented components: Material on Android, native UIKit on iOS</a>

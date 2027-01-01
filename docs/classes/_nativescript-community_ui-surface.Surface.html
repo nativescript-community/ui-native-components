@@ -15,7 +15,7 @@
 <div class="tsd-comment tsd-typography"><p>The attributes of a <code>&lt;uisurface&gt;</code>: the JSX typings of the svelte bindings are built from this interface, so a
 property is an element attribute when it is declared here. Merged into the <code>Surface</code> of each platform.</p>
 </div></section>
-<section class="tsd-panel tsd-hierarchy" data-refl="1252">
+<section class="tsd-panel tsd-hierarchy" data-refl="1101">
 <h4>Hierarchy (<a href="../hierarchy.html#@nativescript-community/ui-surface.Surface">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html" class="tsd-signature-type tsd-kind-interface">SurfaceProperties</a></li>
@@ -36,9 +36,11 @@ property is an element attribute when it is declared here. Merged into the <code
 </div></section>
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#bottomsheetnestedscrolling" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling?</span></a>
+<div class="tsd-index-list"><a href="#bluredge" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>blur<wbr/>Edge</span></a>
+<a href="#blursolid" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>blur<wbr/>Solid</span></a>
+<a href="#bottomsheetnestedscrolling" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling?</span></a>
 <a href="#dynamicelevationoffset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a>
-<a href="#elevation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a>
+<a href="#elevation" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a>
 <a href="#interactive" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>interactive</span></a>
 <a href="#ripplecolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a>
 <a href="#ripplecoloralpha" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a>
@@ -72,6 +74,36 @@ property is an element attribute when it is declared here. Merged into the <code
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="bluredge"><span>blur<wbr/>Edge</span><a href="#bluredge" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">blurEdge</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;top&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;bottom&quot;</span></div>
+<div class="tsd-comment tsd-typography"><p>iOS, <code>variant=&quot;blur&quot;</code>: the blur is full at this edge and fades out toward the opposite one, so content blurs as it goes under a header or a footer.
+Set <code>isUserInteractionEnabled</code> to false on the surface to let the touches through to the content under it.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-platform">
+<h4 class="tsd-anchor-link" id="platform">Platform<a href="#platform" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ios</p>
+</div></div><aside class="tsd-sources">
+<p>Inherited from <a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html">SurfaceProperties</a>.<a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html#bluredge">blurEdge</a></p>
+<ul>
+<li>Defined in packages/ui-surface/index-common.d.ts:29</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="blursolid"><span>blur<wbr/>Solid</span><a href="#blursolid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">blurSolid</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-comment tsd-typography"><p>iOS, <code>variant=&quot;blur&quot;</code> with <code>blurEdge</code>: the part of the surface (0 to 1, from the edge) that stays fully blurred before the fade.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-platform">
+<h4 class="tsd-anchor-link" id="platform-1">Platform<a href="#platform-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ios</p>
+</div>
+<div class="tsd-tag-default">
+<h4 class="tsd-anchor-link" id="default">Default<a href="#default" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-7">0</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>Inherited from <a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html">SurfaceProperties</a>.<a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html#blursolid">blurSolid</a></p>
+<ul>
+<li>Defined in packages/ui-surface/index-common.d.ts:35</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="bottomsheetnestedscrolling"><code class="tsd-tag">Optional</code><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling</span><a href="#bottomsheetnestedscrolling" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">bottomSheetNestedScrolling</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
@@ -85,12 +117,13 @@ property is an element attribute when it is declared here. Merged into the <code
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in packages/ui-core/index.d.ts:27</li></ul></aside></section>
-<section class="tsd-panel tsd-member">
+<section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="elevation"><span>elevation</span><a href="#elevation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">elevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>@nativescript-community/ui-core <a href="../functions/_nativescript-community_ui-core.installMixins.html" class="tsd-kind-function">installMixins</a>.</p>
-<p>Gets or sets the elevation of the view. Android only.</p>
+<p>Gets or sets the elevation of the view. Android only, except on the controls that draw their own shadow on iOS (<code>ui-surface</code>, <code>ui-segmentedbar</code>, <code>ui-bottom-navigation</code>).</p>
 </div><aside class="tsd-sources">
+<p>Inherited from <a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html">SurfaceProperties</a>.<a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html#elevation">elevation</a></p>
 <ul>
 <li>Defined in packages/ui-core/index.d.ts:20</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
@@ -100,7 +133,7 @@ property is an element attribute when it is declared here. Merged into the <code
 </div><aside class="tsd-sources">
 <p>Inherited from <a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html">SurfaceProperties</a>.<a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html#interactive">interactive</a></p>
 <ul>
-<li>Defined in packages/ui-surface/index-common.d.ts:14</li></ul></aside></section>
+<li>Defined in packages/ui-surface/index-common.d.ts:15</li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ripplecolor"><span>ripple<wbr/>Color</span><a href="#ripplecolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">rippleColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div>
@@ -124,15 +157,15 @@ property is an element attribute when it is declared here. Merged into the <code
 </div><aside class="tsd-sources">
 <p>Inherited from <a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html">SurfaceProperties</a>.<a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html#tint">tint</a></p>
 <ul>
-<li>Defined in packages/ui-surface/index-common.d.ts:16</li></ul></aside></section>
+<li>Defined in packages/ui-surface/index-common.d.ts:17</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="variant"><span>variant</span><a href="#variant" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">variant</span><span class="tsd-signature-symbol">:</span> <a href="../types/_nativescript-community_ui-surface.SurfaceVariant.html" class="tsd-signature-type tsd-kind-type-alias">SurfaceVariant</a></div>
-<div class="tsd-comment tsd-typography"><p><code>regular</code> (default) or <code>clear</code></p>
+<div class="tsd-comment tsd-typography"><p><code>regular</code> (default), <code>clear</code> or <code>blur</code></p>
 </div><aside class="tsd-sources">
 <p>Inherited from <a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html">SurfaceProperties</a>.<a href="../interfaces/_nativescript-community_ui-surface.SurfaceProperties.html#variant">variant</a></p>
 <ul>
-<li>Defined in packages/ui-surface/index-common.d.ts:12</li></ul></aside></section></section></details>
+<li>Defined in packages/ui-surface/index-common.d.ts:13</li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -242,7 +275,7 @@ property is an element attribute when it is declared here. Merged into the <code
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
 <div><a href="#constructor" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
-<div><a href="#bottomsheetnestedscrolling"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling</span></a><a href="#dynamicelevationoffset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a><a href="#elevation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#interactive" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>interactive</span></a><a href="#ripplecolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a><a href="#ripplecoloralpha"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a><a href="#tint" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tint</span></a><a href="#variant" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>variant</span></a></div></details>
+<div><a href="#bluredge" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>blur<wbr/>Edge</span></a><a href="#blursolid" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>blur<wbr/>Solid</span></a><a href="#bottomsheetnestedscrolling"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling</span></a><a href="#dynamicelevationoffset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a><a href="#elevation" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#interactive" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>interactive</span></a><a href="#ripplecolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a><a href="#ripplecoloralpha"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a><a href="#tint" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>tint</span></a><a href="#variant" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>variant</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
 <div><a href="#_getrootfragmentmanager"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>_<wbr/>get<wbr/>Root<wbr/>Fragment<wbr/>Manager</span></a><a href="#clearfocus"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clear<wbr/>Focus</span></a><a href="#closebottomsheet"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>close<wbr/>Bottom<wbr/>Sheet</span></a><a href="#getbottomsheetdetentindex"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span></a><a href="#requestfocus"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>request<wbr/>Focus</span></a><a href="#setbottomsheetdetentindex"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span></a><a href="#setbottomsheetdraglocked"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bottom<wbr/>Sheet<wbr/>Drag<wbr/>Locked</span></a><a href="#showbottomsheet"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>show<wbr/>Bottom<wbr/>Sheet</span></a></div></details></div></details></div>
 <div class="site-menu">

@@ -15,7 +15,7 @@
 <div class="tsd-comment tsd-typography"><p>The attributes of a <code>&lt;segmentedbar&gt;</code> added to the core ones: the JSX typings of the svelte 5 binding are built from this
 interface, so a property is an element attribute when it is declared here.</p>
 </div></section>
-<section class="tsd-panel tsd-hierarchy" data-refl="1186">
+<section class="tsd-panel tsd-hierarchy" data-refl="992">
 <h4>Hierarchy (<a href="../hierarchy.html#@nativescript-community/ui-segmentedbar.SegmentedBar">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="../interfaces/_nativescript-community_ui-segmentedbar.SegmentedBarProperties.html" class="tsd-signature-type tsd-kind-interface">SegmentedBarProperties</a></li>
@@ -39,10 +39,12 @@ interface, so a property is an element attribute when it is declared here.</p>
 <div class="tsd-index-list"><a href="#apportionssegmentwidthsbycontent" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>apportions<wbr/>Segment<wbr/>Widths<wbr/>By<wbr/>Content</span></a>
 <a href="#bottomsheetnestedscrolling" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling?</span></a>
 <a href="#dynamicelevationoffset" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a>
-<a href="#elevation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a>
+<a href="#elevation" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a>
 <a href="#expressive" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>expressive</span></a>
 <a href="#ripplecolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a>
 <a href="#ripplecoloralpha" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a>
+<a href="#thumbcolor" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>thumb<wbr/>Color</span></a>
+<a href="#trackcolor" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>track<wbr/>Color</span></a>
 </div></section>
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
@@ -99,12 +101,13 @@ An explicit <code>width</code> of the bar or of a segment changes the result: th
 </div><aside class="tsd-sources">
 <ul>
 <li>Defined in packages/ui-core/index.d.ts:27</li></ul></aside></section>
-<section class="tsd-panel tsd-member">
+<section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="elevation"><span>elevation</span><a href="#elevation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">elevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>@nativescript-community/ui-core <a href="../functions/_nativescript-community_ui-core.installMixins.html" class="tsd-kind-function">installMixins</a>.</p>
-<p>Gets or sets the elevation of the view. Android only.</p>
+<p>Gets or sets the elevation of the view. Android only, except on the controls that draw their own shadow on iOS (<code>ui-surface</code>, <code>ui-segmentedbar</code>, <code>ui-bottom-navigation</code>).</p>
 </div><aside class="tsd-sources">
+<p>Inherited from <a href="../interfaces/_nativescript-community_ui-segmentedbar.SegmentedBarProperties.html">SegmentedBarProperties</a>.<a href="../interfaces/_nativescript-community_ui-segmentedbar.SegmentedBarProperties.html#elevation">elevation</a></p>
 <ul>
 <li>Defined in packages/ui-core/index.d.ts:20</li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
@@ -137,7 +140,31 @@ Read when the native view is created. No effect on iOS.</p>
 <p>Gets or sets the ripple-color alpha of the view.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in packages/ui-core/index.d.ts:41</li></ul></aside></section></section></details>
+<li>Defined in packages/ui-core/index.d.ts:41</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="thumbcolor"><span>thumb<wbr/>Color</span><a href="#thumbcolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">thumbColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div>
+<div class="tsd-comment tsd-typography"><p>iOS 26: the color of the raised pill under the glass of the chosen segment.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-platform">
+<h4 class="tsd-anchor-link" id="platform">Platform<a href="#platform" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ios</p>
+</div></div><aside class="tsd-sources">
+<p>Inherited from <a href="../interfaces/_nativescript-community_ui-segmentedbar.SegmentedBarProperties.html">SegmentedBarProperties</a>.<a href="../interfaces/_nativescript-community_ui-segmentedbar.SegmentedBarProperties.html#thumbcolor">thumbColor</a></p>
+<ul>
+<li>Defined in packages/ui-segmentedbar/index-common.d.ts:36</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="trackcolor"><span>track<wbr/>Color</span><a href="#trackcolor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">trackColor</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Color</span></div>
+<div class="tsd-comment tsd-typography"><p>iOS 26: the color under the glass of the bar. The system control draws a translucent glass that shows what is behind the bar.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-platform">
+<h4 class="tsd-anchor-link" id="platform-1">Platform<a href="#platform-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>ios</p>
+</div></div><aside class="tsd-sources">
+<p>Inherited from <a href="../interfaces/_nativescript-community_ui-segmentedbar.SegmentedBarProperties.html">SegmentedBarProperties</a>.<a href="../interfaces/_nativescript-community_ui-segmentedbar.SegmentedBarProperties.html#trackcolor">trackColor</a></p>
+<ul>
+<li>Defined in packages/ui-segmentedbar/index-common.d.ts:31</li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -247,7 +274,7 @@ Read when the native view is created. No effect on iOS.</p>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
 <div><a href="#constructor" class="tsd-is-external"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
-<div><a href="#apportionssegmentwidthsbycontent" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>apportions<wbr/>Segment<wbr/>Widths<wbr/>By<wbr/>Content</span></a><a href="#bottomsheetnestedscrolling"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling</span></a><a href="#dynamicelevationoffset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a><a href="#elevation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#expressive" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>expressive</span></a><a href="#ripplecolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a><a href="#ripplecoloralpha"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a></div></details>
+<div><a href="#apportionssegmentwidthsbycontent" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>apportions<wbr/>Segment<wbr/>Widths<wbr/>By<wbr/>Content</span></a><a href="#bottomsheetnestedscrolling"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bottom<wbr/>Sheet<wbr/>Nested<wbr/>Scrolling</span></a><a href="#dynamicelevationoffset"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>dynamic<wbr/>Elevation<wbr/>Offset</span></a><a href="#elevation" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#expressive" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>expressive</span></a><a href="#ripplecolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color</span></a><a href="#ripplecoloralpha"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>ripple<wbr/>Color<wbr/>Alpha</span></a><a href="#thumbcolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>thumb<wbr/>Color</span></a><a href="#trackcolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>track<wbr/>Color</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
 <div><a href="#_getrootfragmentmanager"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>_<wbr/>get<wbr/>Root<wbr/>Fragment<wbr/>Manager</span></a><a href="#clearfocus"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clear<wbr/>Focus</span></a><a href="#closebottomsheet"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>close<wbr/>Bottom<wbr/>Sheet</span></a><a href="#getbottomsheetdetentindex"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span></a><a href="#requestfocus"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>request<wbr/>Focus</span></a><a href="#setbottomsheetdetentindex"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bottom<wbr/>Sheet<wbr/>Detent<wbr/>Index</span></a><a href="#setbottomsheetdraglocked"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Bottom<wbr/>Sheet<wbr/>Drag<wbr/>Locked</span></a><a href="#showbottomsheet"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>show<wbr/>Bottom<wbr/>Sheet</span></a></div></details></div></details></div>
 <div class="site-menu">
