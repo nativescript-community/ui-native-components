@@ -214,6 +214,26 @@ class BNTabBarControllerDelegateImpl extends NSObject implements UITabBarControl
     }
 }
 
+/**
+ * Mac Catalyst: the tabs are in the title bar, and UIKit does not call the delegate for a tab picked there while a page pushed over the tab bar controller covers it
+ * (the controller still changes its selection): its `selectedIndex` is observed instead
+ */
+@NativeClass
+class BNSelectionObserver extends NSObject {
+    _owner: WeakRef<BottomNavigation>;
+    public static initWithOwner(owner: WeakRef<BottomNavigation>): BNSelectionObserver {
+        const observer = BNSelectionObserver.new() as BNSelectionObserver;
+        observer._owner = owner;
+        return observer;
+    }
+    observeValueForKeyPathOfObjectChangeContext(keyPath: string, object: any, change: NSDictionary<string, any>, context: any) {
+        const owner = this._owner.get();
+        if (owner && owner.selectedIndex !== owner.viewController.selectedIndex && owner.mItemControllers.length === owner.viewController.viewControllers?.count) {
+            owner.selectedIndex = owner.viewController.selectedIndex;
+        }
+    }
+}
+
 @NativeClass
 class BNNavigationControllerDelegateImpl extends NSObject implements UINavigationControllerDelegate {
     public static ObjCProtocols = [UINavigationControllerDelegate];
@@ -391,6 +411,7 @@ export class BottomNavigation extends TabNavigationBase {
     public viewController: MDTabBarControllerImpl;
     private mDelegate: BNTabBarControllerDelegateImpl;
     private mMoreNavigationControllerDelegate: BNNavigationControllerDelegateImpl;
+    private mSelectionObserver: BNSelectionObserver;
     private mIconsCache = {};
     private mSelectedItemColor: Color;
     private mUnSelectedItemColor: Color;
@@ -414,11 +435,19 @@ export class BottomNavigation extends TabNavigationBase {
         if (!this.tabStrip) {
             this.viewController.tabBar.hidden = true;
         }
+        if (NSProcessInfo.processInfo.macCatalystApp) {
+            this.mSelectionObserver = BNSelectionObserver.initWithOwner(new WeakRef(this));
+            this.viewController.addObserverForKeyPathOptionsContext(this.mSelectionObserver, 'selectedIndex', NSKeyValueObservingOptions.New, null);
+        }
     }
 
     disposeNativeView() {
         this.floatingView?.off(View.layoutChangedEvent, this.mBarStyleHandler);
         this.mBarStyle.clear();
+        if (this.mSelectionObserver) {
+            this.viewController.removeObserverForKeyPath(this.mSelectionObserver, 'selectedIndex');
+            this.mSelectionObserver = null;
+        }
         this.mDelegate = null;
         this.mMoreNavigationControllerDelegate = null;
         super.disposeNativeView();
