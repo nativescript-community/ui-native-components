@@ -1,5 +1,5 @@
 import { TabNavigationBaseProperties } from '@nativescript-community/ui-core-tabs/tab-navigation-base';
-import { EventData, View } from '@nativescript/core';
+import { Color, EventData, View } from '@nativescript/core';
 import { BottomAccessory } from './bottom-accessory';
 
 /**
@@ -60,4 +60,35 @@ export interface BottomNavigationProperties extends TabNavigationBaseProperties 
      * @default false
      */
     iosCustomPositioning: boolean;
+
+    /**
+     * iOS: the height of the shadow of the tab bar, in dp. The shadow is a layer of the parent under the bar, cut by its capsule so that it does not show through the glass.
+     * @platform ios
+     */
+    elevation: number;
+
+    /**
+     * iOS 26: the color under the glass of the tab bar, which otherwise shows what is behind it.
+     * @platform ios
+     */
+    trackColor: Color;
+
+    /**
+     * iOS 26: the color of the lozenge under the glass of the chosen item (the system draws it grey and has no color for it).
+     * @platform ios
+     */
+    indicatorColor: Color;
+
+    /**
+     * iOS: a view floating over the tab bar (a mini player). Its shadow, `floatingElevation` high, is drawn under the shadow of the bar: the shadow of the view itself would fall on the bar.
+     * The view is not a child of the navigation.
+     * @platform ios
+     */
+    floatingView: View;
+
+    /**
+     * iOS: the height of the shadow of `floatingView`, in dp.
+     * @platform ios
+     */
+    floatingElevation: number;
 }

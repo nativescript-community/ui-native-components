@@ -125,6 +125,11 @@ The tab bar of iOS 26 minimizes on scroll, can host an accessory and a search ta
 | Property | |
 |---|---|
 | `minimizeBehavior` | `automatic`, `never`, `onScrollDown`, `onScrollUp`: the content must scroll (a ScrollView, a ListView, a CollectionView...) |
+| `elevation` | iOS: the height of the shadow of the tab bar, in dp: a layer of the parent under the bar, cut by its capsule so that it does not show through the glass |
+| `trackColor` | iOS 26: the color under the glass of the tab bar, which otherwise shows what is behind it |
+| `indicatorColor` | iOS 26: the color of the lozenge under the glass of the chosen item (the system draws it grey and has no color for it) |
+| `floatingView` | iOS: a view floating over the tab bar (a mini player, not a child of the navigation): its shadow, `floatingElevation` high, is drawn under the shadow of the bar, the shadow of the view itself would fall on the bar |
+| `floatingElevation` | iOS: the height of the shadow of `floatingView`, in dp |
 | `accessory` / `<BottomAccessory>` | a view above the tab bar. It stays interactive |
 | `searchTab`, `searchHint` | iOS 18+: adds a search tab at the end. On iOS 26 it is a separate glass button which expands to a search field in the bar |
 | `<BottomSearchContent>` | the content of the search tab (the results) |
