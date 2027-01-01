@@ -4,6 +4,7 @@ import { supportsGlass } from '@nativescript/core/utils/constants';
 import { SurfaceProperties, SurfaceVariant, elevationProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
 
 const SHADOW_LAYER = 'ui-surface.shadow';
+const MAX_CELL_DEPTH = 8;
 export * from './index-common';
 
 /**
@@ -71,6 +72,23 @@ export class Surface extends LiquidGlass {
             view.layer.cornerCurve = 'continuous';
         }
         this.updateShadow();
+        if (this.elevation) {
+            this.unclipCell();
+        }
+    }
+
+    // A list cell clips what falls outside of it, and the shadow does: the views between the glass and the cell must not clip either
+    private unclipCell() {
+        const chain: UIView[] = [];
+        let current = this.nativeViewProtected?.superview;
+        while (current && chain.length < MAX_CELL_DEPTH) {
+            chain.push(current);
+            if (current instanceof UICollectionViewCell || current instanceof UITableViewCell) {
+                chain.forEach((view) => (view.clipsToBounds = false));
+                return;
+            }
+            current = current.superview;
+        }
     }
 
     // The shadow is a layer inside the glass view, under what the view draws, and it only shows outside of the shape (a layer shadow of the glass itself would show through it as a grey fill).
@@ -99,7 +117,7 @@ export class Surface extends LiquidGlass {
         }
         layer.masksToBounds = false;
         // a capsule like the glass: layer.cornerRadius is 0 when the style has a border-radius, and the cut-out of the shadow would be a rectangle
-        const { width, height } = view.bounds.size;
+        const { height, width } = view.bounds.size;
         const shape = UIBezierPath.bezierPathWithRoundedRectCornerRadius(CGRectMake(0, 0, width, height), Math.min(width, height) / 2);
         shadow.frame = view.bounds;
         shadow.shadowColor = UIColor.blackColor.CGColor;

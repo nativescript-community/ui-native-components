@@ -19,6 +19,7 @@ export interface SurfaceProperties {
     /**
      * The height of the shadow, in dp. Android: the elevation of the surface (6 when not set, 0 for `clear`). iOS: no shadow when not set; the shadow is a layer of the glass view
      * (outside of its shape only, a layer shadow would show through the glass), so it moves and scales with the glass when it reacts to a touch.
+     * In a list the cell is not clipped, or it would cut the shadow at its edge.
      */
     elevation: number;
 }
