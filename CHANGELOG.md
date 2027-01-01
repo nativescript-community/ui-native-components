@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.0](https://github.com/nativescript-community/ui-native-components/compare/v1.15.0...v1.16.0) (2027-01-01)
+
+### Features
+
+* **ui-bottom-navigation:** elevation, trackColor, indicatorColor and floatingView on iOS ([526a28b](https://github.com/nativescript-community/ui-native-components/commit/526a28b26dd95201062b5222e745edc31e075f99))
+* **ui-segmentedbar:** elevation, trackColor and thumbColor on iOS ([3071848](https://github.com/nativescript-community/ui-native-components/commit/3071848bd61d58b4a6934f363ca79c00d4515375))
+* **ui-surface:** blur variant with a fading edge on iOS ([e9eb92d](https://github.com/nativescript-community/ui-native-components/commit/e9eb92d5aaa41178b8cabd83de1c0639401b9fe0))
+* **ui-surface:** elevation property ([23dcd49](https://github.com/nativescript-community/ui-native-components/commit/23dcd4939671e380ef0360706ac611aa2d70cd97))
+* **ui-surface:** unclip the list cell of a surface with an elevation ([bec6101](https://github.com/nativescript-community/ui-native-components/commit/bec610117ee17297389b69ca794d8fb62e6acee3))
+
+### Bug Fixes
+
+* **ios:** the glass effect is replaced only when it changed, named constants in the segmented bar, docs of the shared css properties ([740db8e](https://github.com/nativescript-community/ui-native-components/commit/740db8e8bcba8dadbef5e28ec2fcf43b3d8c188a))
+* **ui-appbar:** android: a hidden bar does not pad the content by the status bar ([210a828](https://github.com/nativescript-community/ui-native-components/commit/210a8282555a7c43b76c8be3927db00e5e9ff78c))
+* **ui-bottom-navigation:** iOS 26 tab bar did not load, and an accessory removed with its view stayed set ([f724547](https://github.com/nativescript-community/ui-native-components/commit/f7245474a46828cd30f9514abe38c0c7d69891c2))
+* **ui-surface:** the padding workaround of onMeasure applies only to cores that still need it ([8711a8f](https://github.com/nativescript-community/ui-native-components/commit/8711a8f6341483b996cc61f49b5a6d1b0bd1acbf)), references [NativeScript#11562](https://github.com/NativeScript/issues/11562)
+* **ui-surface:** the shadow is a capsule like the glass ([a818da5](https://github.com/nativescript-community/ui-native-components/commit/a818da5754d2eecc1c412452bafe6ac396ec82ef))
+* **ui-surface:** the shadow is not clipped when the style is applied again ([43dc3ef](https://github.com/nativescript-community/ui-native-components/commit/43dc3efefa3b8e583f7c69ef4cfaaa1a93044343))
+
 ## [1.15.0](https://github.com/nativescript-community/ui-native-components/compare/v1.14.0...v1.15.0) (2026-12-31)
 
 ### Features

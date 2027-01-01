@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.0](https://github.com/nativescript-community/ui-native-components/compare/v1.15.0...v1.16.0) (2027-01-01)
+
+### Features
+
+* **ui-bottom-navigation:** elevation, trackColor, indicatorColor and floatingView on iOS ([526a28b](https://github.com/nativescript-community/ui-native-components/commit/526a28b26dd95201062b5222e745edc31e075f99))
+
 ## [1.15.0](https://github.com/nativescript-community/ui-native-components/compare/v1.14.0...v1.15.0) (2026-12-31)
 
 **Note:** Version bump only for package @nativescript-community/ui-bottom-navigation

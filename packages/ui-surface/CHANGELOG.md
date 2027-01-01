@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.0](https://github.com/nativescript-community/ui-native-components/compare/v1.15.0...v1.16.0) (2027-01-01)
+
+### Features
+
+* **ui-surface:** blur variant with a fading edge on iOS ([e9eb92d](https://github.com/nativescript-community/ui-native-components/commit/e9eb92d5aaa41178b8cabd83de1c0639401b9fe0))
+* **ui-surface:** unclip the list cell of a surface with an elevation ([bec6101](https://github.com/nativescript-community/ui-native-components/commit/bec610117ee17297389b69ca794d8fb62e6acee3))
+
 ## [1.15.0](https://github.com/nativescript-community/ui-native-components/compare/v1.14.0...v1.15.0) (2026-12-31)
 
 **Note:** Version bump only for package @nativescript-community/ui-surface

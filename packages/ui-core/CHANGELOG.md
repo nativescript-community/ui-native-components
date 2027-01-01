@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.16.0](https://github.com/nativescript-community/ui-native-components/compare/v1.15.0...v1.16.0) (2027-01-01)
+
+### Bug Fixes
+
+* **ios:** the glass effect is replaced only when it changed, named constants in the segmented bar, docs of the shared css properties ([740db8e](https://github.com/nativescript-community/ui-native-components/commit/740db8e8bcba8dadbef5e28ec2fcf43b3d8c188a))
+
 ## [1.15.0](https://github.com/nativescript-community/ui-native-components/compare/v1.14.0...v1.15.0) (2026-12-31)
 
 **Note:** Version bump only for package @nativescript-community/ui-core
