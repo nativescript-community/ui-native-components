@@ -1,7 +1,7 @@
 import { Color, Utils } from '@nativescript/core';
 import { LiquidGlass } from '@nativescript/core/ui/layouts/liquid-glass';
 import { supportsGlass } from '@nativescript/core/utils/constants';
-import { SurfaceProperties, SurfaceVariant, elevationProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
+import { SurfaceProperties, SurfaceVariant, blurEdgeProperty, blurSolidProperty, elevationProperty, interactiveProperty, tintProperty, variantProperty } from './index-common';
 
 const SHADOW_LAYER = 'ui-surface.shadow';
 const MAX_CELL_DEPTH = 8;
@@ -28,7 +28,9 @@ export class Surface extends LiquidGlass {
             return;
         }
         let effect: UIVisualEffect;
-        if (supportsGlass()) {
+        if (this.variant === 'blur') {
+            effect = UIBlurEffect.effectWithStyle(UIBlurEffectStyle.SystemThinMaterial);
+        } else if (supportsGlass()) {
             const glass = (global as any).UIGlassEffect.effectWithStyle(this.variant === 'clear' ? 1 : 0);
             glass.interactive = !!this.interactive;
             if (this.tint) {
@@ -66,12 +68,13 @@ export class Surface extends LiquidGlass {
     onLayout(left: number, top: number, right: number, bottom: number): void {
         super.onLayout(left, top, right, bottom);
         const view = this.nativeViewProtected;
-        if (view && !this.borderRadius) {
+        if (view && !this.borderRadius && this.variant !== 'blur') {
             const height = Utils.layout.toDeviceIndependentPixels(bottom - top);
             view.layer.cornerRadius = height / 2;
             view.layer.cornerCurve = 'continuous';
         }
         this.updateShadow();
+        this.updateBlurMask();
         if (this.elevation) {
             this.unclipCell();
         }
@@ -134,8 +137,37 @@ export class Surface extends LiquidGlass {
         shadow.mask = mask;
     }
 
+    // A system blur view takes its mask as a view: its layer mask is ignored
+    private updateBlurMask() {
+        const view = this.nativeViewProtected;
+        if (!view) {
+            return;
+        }
+        if (this.variant !== 'blur' || !this.blurEdge) {
+            view.maskView = null;
+            return;
+        }
+        const top = this.blurEdge === 'top';
+        const gradient = CAGradientLayer.layer();
+        gradient.frame = view.bounds;
+        gradient.colors = NSArray.arrayWithArray([UIColor.blackColor.CGColor, UIColor.blackColor.CGColor, UIColor.clearColor.CGColor]);
+        gradient.locations = NSArray.arrayWithArray([0, this.blurSolid ?? 0, 1]);
+        gradient.startPoint = CGPointMake(0.5, top ? 0 : 1);
+        gradient.endPoint = CGPointMake(0.5, top ? 1 : 0);
+        const mask = UIView.alloc().initWithFrame(view.bounds);
+        mask.layer.addSublayer(gradient);
+        view.maskView = mask;
+    }
+
     [variantProperty.setNative](value: SurfaceVariant) {
         this.updateEffect();
+        this.updateBlurMask();
+    }
+    [blurEdgeProperty.setNative]() {
+        this.updateBlurMask();
+    }
+    [blurSolidProperty.setNative]() {
+        this.updateBlurMask();
     }
     [interactiveProperty.setNative](value: boolean) {
         this.updateEffect();
@@ -151,3 +183,5 @@ variantProperty.register(Surface);
 interactiveProperty.register(Surface);
 tintProperty.register(Surface);
 elevationProperty.register(Surface);
+blurEdgeProperty.register(Surface);
+blurSolidProperty.register(Surface);
