@@ -194,23 +194,3 @@ export const expressiveProperty = new Property<SegmentedBarBase, boolean>({
     valueConverter: booleanConverter
 });
 expressiveProperty.register(SegmentedBarBase);
-
-/** iOS: the height of the shadow of the bar (dp). See `SegmentedBarProperties.elevation`. */
-export const elevationProperty = new Property<SegmentedBarBase, number>({ name: 'elevation', valueConverter: (value: any) => (value === undefined || value === null ? undefined : Number(value)) });
-elevationProperty.register(SegmentedBarBase);
-
-/** iOS: the color under the glass of the bar. */
-export const trackColorProperty = new Property<SegmentedBarBase, Color>({
-    name: 'trackColor',
-    equalityComparer: Color.equals,
-    valueConverter: (value: any) => (value instanceof Color ? value : new Color(value))
-});
-trackColorProperty.register(SegmentedBarBase);
-
-/** iOS: the color of the pill under the glass of the chosen segment. */
-export const thumbColorProperty = new Property<SegmentedBarBase, Color>({
-    name: 'thumbColor',
-    equalityComparer: Color.equals,
-    valueConverter: (value: any) => (value instanceof Color ? value : new Color(value))
-});
-thumbColorProperty.register(SegmentedBarBase);

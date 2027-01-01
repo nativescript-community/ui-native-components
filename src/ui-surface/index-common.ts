@@ -20,7 +20,7 @@ export interface SurfaceProperties {
     /**
      * The height of the shadow, in dp. Android: the elevation of the surface (6 when not set, 0 for `clear`). iOS: no shadow when not set; the shadow is a layer of the glass view
      * (outside of its shape only, a layer shadow would show through the glass), so it moves and scales with the glass when it reacts to a touch.
-     * In a list the cell is not clipped, or it would cut the shadow at its edge.
+     * It can be set from css (`elevation: 6`). The shadow is outside of the view: a parent that clips (a layout with `clipToBounds`, the items of a `CollectionView` with `clipChildren`) cuts it.
      */
     elevation: number;
     /**
@@ -46,8 +46,6 @@ export const variantProperty = new Property<any, SurfaceVariant>({ name: 'varian
 export const interactiveProperty = new Property<any, boolean>({ name: 'interactive', defaultValue: false, valueConverter: (v: any) => v === true || v === 'true' });
 /** iOS: tint of the glass. Android: ignored (use `background-color`) */
 export const tintProperty = new Property<any, Color>({ name: 'tint', equalityComparer: Color.equals, valueConverter: (v) => new Color(v) });
-/** The height of the shadow (dp). See `SurfaceProperties.elevation`. */
-export const elevationProperty = new Property<any, number>({ name: 'elevation', valueConverter: (v: any) => (v === undefined || v === null ? undefined : Number(v)) });
 /** iOS: the edge where the blur is full. See `SurfaceProperties.blurEdge`. */
 export const blurEdgeProperty = new Property<any, 'top' | 'bottom'>({ name: 'blurEdge' });
 /** iOS: the part of the surface that stays fully blurred. See `SurfaceProperties.blurSolid`. */
