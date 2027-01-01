@@ -264,8 +264,31 @@ export class AppBar extends AppBarBase {
         this.applyCollapsedItems();
         this.applyWithTransition(() => {
             super.update();
+            this.showRootNavigationButton();
             this.applyAppBar();
         });
+    }
+
+    /** the system only shows the back item of a pushed page: the navigation button of the root page of a Frame (the one of a modal) becomes its first left item */
+    private showRootNavigationButton() {
+        const button = this.navigationButton;
+        const viewController = this.page?.ios as UIViewController;
+        const navigationItem = viewController?.navigationItem;
+        const navController = viewController?.navigationController;
+        if (!button || button.visibility !== 'visible' || !navigationItem || !navController || navController.viewControllers.indexOfObject(viewController) !== 0) {
+            return;
+        }
+        const barButtonItem = this.createBarButtonItem(button as unknown as AppBarItem);
+        if (!barButtonItem) {
+            return;
+        }
+        const items = NSMutableArray.new<UIBarButtonItem>();
+        items.addObject(barButtonItem);
+        const leftItems = navigationItem.leftBarButtonItems;
+        for (let index = 0; leftItems && index < leftItems.count; index++) {
+            items.addObject(leftItems.objectAtIndex(index));
+        }
+        navigationItem.setLeftBarButtonItemsAnimated(items, false);
     }
 
     // @ts-ignore
