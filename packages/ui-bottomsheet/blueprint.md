@@ -60,6 +60,8 @@ Options of `showBottomSheet`:
 | `onWillDismiss()` (return `false` to prevent), `onDismissAttempt()` | veto of the user dismissal. Android cannot veto the drag down: use `dismissOnDraggingDownSheet: false` |
 | `dismissOnBackgroundTap`, `dismissOnDraggingDownSheet`, `dismissOnBackButton` | dismissal |
 | `grabber`, `cornerRadius`, `transparent`, `backgroundOpacity`, `disableDimBackground`, `canTouchBehind` | look |
+| `backgroundColor`, `grabberColor` | the colour of the sheet surface and of the drag handle, also while the sheet is shown: see [Surface colours](#surface-colours). The handle colour is Android and Catalyst only |
+| `avoidKeyboard` | the sheet rises above the soft keyboard: see [Keyboard](#keyboard) |
 | `peekHeight`, `skipCollapsedState` | legacy: use `detents` |
 | `scrollExpands`, `edgeAttachedInCompactHeight` | iOS only |
 | `trackingScrollView`, `windowSoftInputMode`, `keepStatusBarStyle` | Android only |
@@ -69,6 +71,35 @@ Options of `showBottomSheet`:
 | `onHandle(handle)` | a read-only, live handle: `view`, and on Android `behavior`, `window`, `state`, `detentCount`, `detentHeights` |
 
 A scrollable content (`ScrollView`, `ListView`, `@nativescript-community/ui-collectionview`) scrolls before the sheet moves on both platforms.
+
+### Surface colours
+
+On Android the sheet is the Material `design_bottom_sheet`: a rounded shape, the drag handle strip and the padding under the content, filled with the surface tone of the *system* theme. An app whose own theme differs from the system one (or that has its own palette) can give the colours:
+
+```ts
+view.showBottomSheet({
+    view: content,
+    detents: ['content'],
+    backgroundColor: '#ffffff',
+    grabberColor: '#8a8a8a'
+});
+```
+
+`backgroundColor` fills the shape (the rounded corners stay) and is applied again after the layouts that follow, `backgroundOpacity` still applies on top of it. On iOS it is the background of the sheet controller. `transparent` wins. The handle of an iOS sheet is drawn by the system and has no colour option (`userInterfaceStyle` makes it light or dark); the handle of the Catalyst card has one.
+
+The colours can change while the sheet is shown (the app theme flips under it). Call `updateBottomSheetAppearance` on the view of the sheet or on any view in it; what is not given is left as it is:
+
+```ts
+content.updateBottomSheetAppearance({ backgroundColor: dark ? '#1c1b1f' : '#ffffff', grabberColor: dark ? '#938f99' : '#79747e' });
+```
+
+### Keyboard
+
+`avoidKeyboard: true` keeps the content above the soft keyboard. Without it the library does nothing for the keyboard (`windowSoftInputMode` is the activity's, and on Android 15+ a sheet no longer resizes for the keyboard).
+
+- Android: the sheet is made as tall as the keyboard covers more (peek height, minimum height and maximum height of the detents), anchored at the bottom, so it grows upward and is back when the keyboard hides. A sheet already at its maximum keeps it and its scrollable content has the room that is left. The keyboard height is read from the window insets; where the window still resizes by itself the insets are consumed and nothing more is done. The window resizes for the keyboard (`adjustResize`) unless `windowSoftInputMode` says otherwise. Needs `detents`.
+- iOS: the content is measured in the room the keyboard leaves and the detents follow the content, so use `'content'` (or `'large'`) detents; the focused field is scrolled into view when the content scrolls. A floating or split keyboard does not cover a sheet and counts 0.
+- Mac Catalyst: nothing (no soft keyboard).
 
 On Android the sheet turns nested scrolling on for the scroll views of its content when it opens. A scroll view that has nothing to scroll must not take part in it, or the sheet cannot be dragged from its content: set `view.bottomSheetNestedScrolling = false` (in svelte: `<scrollview bottomSheetNestedScrolling={false}>`). It can be changed while the sheet is shown, and `true` turns it on for a view the library does not know.
 

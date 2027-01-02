@@ -1,6 +1,6 @@
 import { applyMixins } from '@nativescript-community/ui-core';
 import { AndroidActivityBackPressedEventData, Application, Color, Utils, View, fromObject } from '@nativescript/core';
-import { BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, StateBottomSheet, ViewWithBottomSheetBase } from './index-common';
+import { BottomSheetAppearance, BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, StateBottomSheet, ViewWithBottomSheetBase } from './index-common';
 
 export { ViewWithBottomSheetBase } from './index-common';
 
@@ -76,6 +76,11 @@ const NATIVE_STATE_NAMES: Record<number, BottomSheetNativeState> = { 1: 'draggin
 
 const DRAG_HANDLE_MARGIN = 28;
 const GRABBER_TAG = 'ui-bottomsheet-grabber';
+const KEYBOARD_TAG = 'ui-bottomsheet-keyboard';
+
+function toAndroidColor(color: Color | string) {
+    return (color instanceof Color ? color : new Color(color)).android as number;
+}
 
 /**
  * Android: the detents are the stops of BottomSheetBehavior (collapsed, half expanded, expanded).
@@ -93,6 +98,11 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     _previousNavigationBarColor: number;
     _maxHeightPx: number | undefined;
     _bottomSheetNestedScrolling: boolean | undefined;
+    _bottomSheetView: android.view.View;
+    _appearance: BottomSheetAppearance = {};
+    // the part of the soft keyboard that is over the sheet, in pixels (`avoidKeyboard`)
+    _keyboardLift = 0;
+    _keyboardLayoutListener: android.view.ViewTreeObserver.OnGlobalLayoutListener;
 
     get bottomSheetNestedScrolling() {
         return this._bottomSheetNestedScrolling;
@@ -288,6 +298,10 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         }
         behavior.setState(this.stateForDetentIndex(options.initialDetentIndex || 0));
         this.updateDimForState(behavior.getState());
+        if (this._keyboardLift > 0) {
+            // the keyboard was up before the sheet was sized
+            this.liftForKeyboard();
+        }
         if (early) {
             return;
         }
@@ -353,6 +367,168 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         }
     }
 
+    /**
+     * Writes `backgroundColor` and `grabberColor` on the native sheet. Material draws the sheet as a MaterialShapeDrawable (the rounded top) filled with the surface tone of the theme, and tints it:
+     * the shape stays, only its fill changes, and the tint of the style is removed or it would be drawn over the new fill.
+     */
+    applyAppearance() {
+        const sheet = this._bottomSheetView;
+        const { backgroundColor, grabberColor } = this._appearance;
+        if (!sheet || this._bottomSheetOptions?.transparent === true) {
+            return;
+        }
+        try {
+            if (grabberColor !== undefined) {
+                const handle = (sheet as android.view.ViewGroup).findViewWithTag(GRABBER_TAG);
+                if (handle instanceof android.widget.ImageView) {
+                    handle.setImageTintList(android.content.res.ColorStateList.valueOf(toAndroidColor(grabberColor)));
+                }
+            }
+            if (backgroundColor !== undefined) {
+                const fill = toAndroidColor(backgroundColor);
+                const background = sheet.getBackground();
+                if (background instanceof com.google.android.material.shape.MaterialShapeDrawable) {
+                    background.setFillColor(android.content.res.ColorStateList.valueOf(fill));
+                    androidx.core.view.ViewCompat.setBackgroundTintList(sheet, null);
+                } else {
+                    sheet.setBackgroundColor(fill);
+                    const opacity = this._bottomSheetOptions?.backgroundOpacity;
+                    if (opacity) {
+                        sheet.getBackground()?.setAlpha(opacity * 255);
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('ui-bottomsheet: appearance not applied', error);
+        }
+    }
+
+    /**
+     * The appearance is written now and once more when the layout that follows is done: Material and the library touch the background after the sheet is shown.
+     */
+    scheduleAppearance() {
+        const sheet = this._bottomSheetView;
+        if (!sheet || (this._appearance.backgroundColor === undefined && this._appearance.grabberColor === undefined)) {
+            return;
+        }
+        this.applyAppearance();
+        sheet.post(new java.lang.Runnable({ run: () => this.applyAppearance() }));
+    }
+
+    updateBottomSheetAppearance(appearance: BottomSheetAppearance) {
+        if (!this._bottomSheetOptions) {
+            // called from a view in the sheet
+            (this.parent as ViewWithBottomSheet)?.updateBottomSheetAppearance?.(appearance);
+            return;
+        }
+        if (appearance.backgroundColor !== undefined) {
+            this._appearance.backgroundColor = appearance.backgroundColor;
+        }
+        if (appearance.grabberColor !== undefined) {
+            this._appearance.grabberColor = appearance.grabberColor;
+        }
+        this.scheduleAppearance();
+    }
+
+    /**
+     * `avoidKeyboard`: the keyboard height is read from the window insets reaching the sheet, on a view of our own (the sheet and its content keep their own inset listeners).
+     * A window that still resizes for the keyboard (below API 35, or `adjustResize` without edge to edge) consumes the keyboard insets: the lift is then 0 and nothing is done.
+     */
+    setupKeyboardAvoidance(fragment: com.nativescript.ui.bottomsheet.BottomSheetDialogFragment, sheet: android.view.View) {
+        const group = sheet as android.view.ViewGroup;
+        if (group.findViewWithTag(KEYBOARD_TAG)) {
+            // the fragment starts again when the app comes back
+            return;
+        }
+        const compat = androidx.core.view.ViewCompat;
+        const types = androidx.core.view.WindowInsetsCompat.Type;
+        const watcher = new android.view.View(fragment.getActivity());
+        watcher.setTag(KEYBOARD_TAG);
+        group.addView(watcher, new android.widget.FrameLayout.LayoutParams(0, 0));
+        const that = new WeakRef(this);
+        compat.setOnApplyWindowInsetsListener(
+            watcher,
+            new androidx.core.view.OnApplyWindowInsetsListener({
+                onApplyWindowInsets(_view, insets) {
+                    const lift = Math.max(0, insets.getInsets(types.ime()).bottom - insets.getInsets(types.systemBars()).bottom);
+                    that.get()?.onKeyboardLift(lift);
+                    return insets;
+                }
+            })
+        );
+        // The content scrolls while the keyboard squeezes it (the focused field is brought into view while the sheet is still small) and a scroll view does not bring its offset back into range
+        // when the sheet grows again: every layout does it, or the top of the content would stay scrolled out of a sheet that has the room.
+        const scroller = this.nativeViewProtected instanceof android.widget.ScrollView ? (this.nativeViewProtected as android.widget.ScrollView) : null;
+        if (scroller) {
+            this._keyboardLayoutListener = new android.view.ViewTreeObserver.OnGlobalLayoutListener({
+                onGlobalLayout() {
+                    const child = scroller.getChildAt(0);
+                    const room = scroller.getHeight() - scroller.getPaddingTop() - scroller.getPaddingBottom();
+                    const end = child ? Math.max(0, child.getMeasuredHeight() - room) : 0;
+                    if (scroller.getScrollY() > end) {
+                        scroller.scrollTo(scroller.getScrollX(), end);
+                    }
+                }
+            });
+            scroller.getViewTreeObserver().addOnGlobalLayoutListener(this._keyboardLayoutListener);
+        }
+        compat.requestApplyInsets(watcher);
+    }
+
+    teardownKeyboardAvoidance() {
+        this._keyboardLift = 0;
+        try {
+            const scroller = this.nativeViewProtected;
+            if (this._keyboardLayoutListener && scroller instanceof android.view.View) {
+                scroller.getViewTreeObserver().removeOnGlobalLayoutListener(this._keyboardLayoutListener);
+            }
+            const watcher = (this._bottomSheetView as android.view.ViewGroup)?.findViewWithTag(KEYBOARD_TAG);
+            if (watcher) {
+                androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(watcher, null);
+            }
+        } catch (error) {
+            // the view is gone
+        }
+        this._keyboardLayoutListener = null;
+    }
+
+    onKeyboardLift(lift: number) {
+        if (lift === this._keyboardLift) {
+            return;
+        }
+        this._keyboardLift = lift;
+        // the insets are dispatched during a layout pass: the sheet is sized after it
+        this._bottomSheetView?.post(new java.lang.Runnable({ run: () => this.liftForKeyboard() }));
+    }
+
+    /**
+     * The library sizes a sheet once, when its first layout is done: the peek height, the minimum height and the height cap come from the detents. The keyboard covers the bottom of the sheet and nothing
+     * makes it taller (Material only pads it, on API 35+ where the window no longer resizes), so the content is squeezed and hides behind the keyboard. The content is on top of the sheet: a sheet that is
+     * `lift` pixels taller, with the same bottom anchor, grows upward and carries it above the keyboard (a sheet at its cap keeps the cap, its scrollable content has the room above the padding).
+     * Called with no keyboard it puts back the sizes of `applyDetents`. Without `detents` the heights are not known and nothing is done.
+     */
+    liftForKeyboard() {
+        const sheet = this._bottomSheetView;
+        const behavior = this._bottomSheetBehavior;
+        const heights = this._detentHeights;
+        const lift = this._keyboardLift;
+        const coordinator = sheet?.getParent() as any as android.view.View;
+        if (!sheet || !behavior || !heights?.length || !coordinator) {
+            return;
+        }
+        try {
+            const room = coordinator.getHeight();
+            // the padding Material keeps under the content for the bars is missing from the heights: with the keyboard up the content would scroll by it
+            const extra = lift > 0 ? Math.max(lift, sheet.getPaddingBottom()) : 0;
+            const grown = Math.min(heights[heights.length - 1] + extra, room);
+            sheet.setMinimumHeight(grown);
+            behavior.setMaxHeight(grown < room ? grown : -1);
+            behavior.setPeekHeight(Math.min(heights[0] + extra, room));
+        } catch (error) {
+            console.error('ui-bottomsheet: sheet not lifted for the keyboard', error);
+        }
+    }
+
     applyCornerRadius(sheet: android.view.View, radius: number) {
         const background = sheet.getBackground();
         if (background instanceof com.google.android.material.shape.MaterialShapeDrawable) {
@@ -373,6 +549,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
 
     protected _showNativeBottomSheet(parent: View, options: BottomSheetOptions) {
         this._bottomSheetOptions = options;
+        this._appearance = { backgroundColor: options.backgroundColor, grabberColor: options.grabberColor };
         this._commonShowNativeBottomSheet(parent, options);
         try {
             options.onHandle?.(this.createBottomSheetHandle());
@@ -473,7 +650,10 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                     } else {
                         // the dialog seems to not follow the default activity softInputMode,
                         // thus set we set it here.
-                        window.setSoftInputMode((owner._context as androidx.appcompat.app.AppCompatActivity).getWindow().getAttributes().softInputMode);
+                        const activityMode = (owner._context as androidx.appcompat.app.AppCompatActivity).getWindow().getAttributes().softInputMode;
+                        const LayoutParams = android.view.WindowManager.LayoutParams;
+                        // avoidKeyboard: the window resizes where it can (adjustPan only shifts it), the state of the keyboard is the activity's
+                        window.setSoftInputMode(bottomSheetOptions.options?.avoidKeyboard ? (activityMode & ~LayoutParams.SOFT_INPUT_MASK_ADJUST) | LayoutParams.SOFT_INPUT_ADJUST_RESIZE : activityMode);
                     }
                     return owner.nativeViewProtected;
                 }
@@ -487,6 +667,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                 }
                 const contentViewId = getId('design_bottom_sheet');
                 const view = fragment.getDialog().findViewById(contentViewId);
+                owner._bottomSheetView = view;
                 const transparent = bottomSheetOptions.options?.transparent === true;
                 if (transparent) {
                     // we need delay it just a bit or it wont work
@@ -606,6 +787,12 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                     // the background is set after the start
                     setTimeout(() => owner.applyCornerRadius(view, bottomSheetOptions.options.cornerRadius), 0);
                 }
+                if (bottomSheetOptions.options?.avoidKeyboard) {
+                    owner.setupKeyboardAvoidance(fragment, view);
+                }
+                // after the grabber is added; the background is set after the start
+                owner.scheduleAppearance();
+                setTimeout(() => owner.applyAppearance(), 0);
 
                 const onChangeState = bottomSheetOptions.options?.onChangeState;
                 if (onChangeState || bottomSheetOptions.options?.onDetentChange || bottomSheetOptions.options?.largestUndimmedDetentIndex !== undefined) {
@@ -646,6 +833,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             onDismiss(fragment: com.nativescript.ui.bottomsheet.BottomSheetDialogFragment, dialog: android.content.DialogInterface): void {
                 const owner = that?.get();
                 if (owner) {
+                    owner.teardownKeyboardAvoidance();
                     owner._bottomSheetCloseIgnore = true;
                     if (owner._previousNavigationBarColor !== undefined) {
                         fragment.getActivity()?.getWindow().setNavigationBarColor(owner._previousNavigationBarColor);

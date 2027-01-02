@@ -5,9 +5,9 @@
  */
 
 import { View, ViewBase } from '@nativescript/core';
-import { BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, ShownBottomSheetData } from './index-common';
+import { BottomSheetAppearance, BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, ShownBottomSheetData } from './index-common';
 
-export { BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, ShownBottomSheetData };
+export { BottomSheetAppearance, BottomSheetDetent, BottomSheetHandle, BottomSheetNativeState, BottomSheetOptions, ShownBottomSheetData };
 
 export declare abstract class ViewWithBottomSheetBase extends View {
     // used when triggering the closing of the bottomsheet
@@ -95,6 +95,12 @@ export declare abstract class ViewWithBottomSheetBase extends View {
     public setBottomSheetDragLocked(locked: boolean): void;
 
     /**
+     * Changes the colour of the surface and of the drag handle of the shown sheet, for a theme that changes while the sheet is open. What is not given is left as it is.
+     * Can be called from any view in the sheet.
+     */
+    public updateBottomSheetAppearance(appearance: BottomSheetAppearance): void;
+
+    /**
      * (Android only) Whether this view takes part in the nested scrolling of the sheet, which is what lets a scrolled child and the drag of the sheet hand the touches to each other.
      * `undefined` (default): the library decides, it turns it on for ScrollView, ListView, WebView and the `trackingScrollView` when the sheet opens.
      * `false`: never. A scroll view that has nothing to scroll should be set to `false`, or the sheet cannot be dragged from its content.
@@ -113,6 +119,7 @@ declare module '@nativescript/core/ui/core/view' {
         setBottomSheetDetentIndex(index: number, animated?: boolean): void;
         getBottomSheetDetentIndex(): number;
         setBottomSheetDragLocked(locked: boolean): void;
+        updateBottomSheetAppearance(appearance: BottomSheetAppearance): void;
         bottomSheetNestedScrolling?: boolean;
     }
 }
