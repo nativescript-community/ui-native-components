@@ -171,7 +171,7 @@ function layoutView(controller: IMDLayoutViewController, owner: View): void {
 
     const widthSpec = Utils.layout.makeMeasureSpec(safeAreaWidth, Utils.layout.EXACTLY);
     const windowSize = getWindowSizePixels(controller);
-    // `avoidKeyboard`: the content is measured in what the keyboard leaves of the window (below the top safe area, which the sheet never covers) and the sheet is that much taller, so the content sits above the keyboard
+    // `avoidKeyboard`: the content is measured in what the keyboard leaves of the window (below the top safe area, which the sheet never covers). UIKit lifts the sheet above the keyboard by itself: no keyboard height in the detent
     const keyboard = controller.keyboardHeight > 0 ? Utils.layout.toDevicePixels(controller.keyboardHeight) : 0;
     const topInset = keyboard > 0 ? Utils.layout.toDevicePixels(controller.presentingViewController?.view?.window?.safeAreaInsets?.top ?? 0) : 0;
     const heightSpec = Utils.layout.makeMeasureSpec(keyboard > 0 ? Math.max(0, windowSize.height - keyboard - topInset) : windowSize.height, Utils.layout.AT_MOST);
@@ -265,7 +265,7 @@ function layoutView(controller: IMDLayoutViewController, owner: View): void {
             );
         }
     }
-    controller.preferredContentSize = CGSizeMake(Utils.layout.toDeviceIndependentPixels(effectiveWidth), Utils.layout.toDeviceIndependentPixels(effectiveHeight + keyboard));
+    controller.preferredContentSize = CGSizeMake(Utils.layout.toDeviceIndependentPixels(effectiveWidth), Utils.layout.toDeviceIndependentPixels(effectiveHeight));
 
     if (owner.parent) {
         owner.parent._layoutParent();
