@@ -550,6 +550,10 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     protected _showNativeBottomSheet(parent: View, options: BottomSheetOptions) {
         this._bottomSheetOptions = options;
         this._appearance = { backgroundColor: options.backgroundColor, grabberColor: options.grabberColor };
+        if (options.avoidKeyboard) {
+            // a NativeScript layout pads its bottom by the keyboard insets, and the sheet already makes room for them: the content would be left with no room for its children
+            this.androidOverflowEdge = 'bottom';
+        }
         this._commonShowNativeBottomSheet(parent, options);
         try {
             options.onHandle?.(this.createBottomSheetHandle());
