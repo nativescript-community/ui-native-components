@@ -6,7 +6,7 @@
     let sheet;
 </script>
 
-<stackLayout class="sheet" on:loaded={(e) => (sheet = e.object)}>
+<stackLayout padding="28 16 16 16" on:loaded={(e) => (sheet = e.object)}>
     <label text={title} fontSize="20" fontWeight="bold" />
     <uitextfield variant="outline" hint="Type here" />
     {#if steps > 1}
@@ -22,8 +22,3 @@
     <uibutton text="close" on:tap={() => closeBottomSheet()} />
 </stackLayout>
 
-<style>
-    .sheet {
-        padding: 16;
-    }
-</style>

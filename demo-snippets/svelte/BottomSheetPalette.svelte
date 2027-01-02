@@ -13,7 +13,7 @@
     }
 </script>
 
-<stackLayout class="sheet" backgroundColor={palette.backgroundColor} on:loaded={(e) => (sheet = e.object)}>
+<stackLayout padding="28 16 16 16" backgroundColor={palette.backgroundColor} on:loaded={(e) => (sheet = e.object)}>
     <label text="Surface colours" fontSize="20" fontWeight="bold" color={palette.text} />
     <label text={`app palette: ${dark ? 'dark' : 'light'}, the sheet follows it live`} textWrap="true" color={palette.text} />
     <gridLayout rows="auto" columns="*,*">
@@ -22,8 +22,3 @@
     </gridLayout>
 </stackLayout>
 
-<style>
-    .sheet {
-        padding: 16;
-    }
-</style>
