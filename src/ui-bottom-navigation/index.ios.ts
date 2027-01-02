@@ -59,7 +59,9 @@ class MDTabBarControllerImpl extends UITabBarController {
 
     public viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews();
-        this._owner?.get()?.updateBarStyle();
+        const owner = this._owner?.get();
+        owner?.updateBarStyle();
+        owner?.updateChildSafeArea();
     }
 
     public viewDidDisappear(animated: boolean): void {
@@ -228,7 +230,7 @@ class BNSelectionObserver extends NSObject {
     }
     observeValueForKeyPathOfObjectChangeContext(keyPath: string, object: any, change: NSDictionary<string, any>, context: any) {
         const owner = this._owner.get();
-        if (owner && owner.selectedIndex !== owner.viewController.selectedIndex && owner.mItemControllers.length === owner.viewController.viewControllers?.count) {
+        if (owner && !owner.mReselecting && owner.selectedIndex !== owner.viewController.selectedIndex && owner.mItemControllers.length === owner.viewController.viewControllers?.count) {
             owner.selectedIndex = owner.viewController.selectedIndex;
         }
     }
@@ -412,6 +414,8 @@ export class BottomNavigation extends TabNavigationBase {
     private mDelegate: BNTabBarControllerDelegateImpl;
     private mMoreNavigationControllerDelegate: BNNavigationControllerDelegateImpl;
     private mSelectionObserver: BNSelectionObserver;
+    /** true while the selection is moved and put back by `updateChildSafeArea`: the observer must not take it for a choice of the person */
+    mReselecting = false;
     private mIconsCache = {};
     private mSelectedItemColor: Color;
     private mUnSelectedItemColor: Color;
@@ -638,6 +642,30 @@ export class BottomNavigation extends TabNavigationBase {
     }
     [searchHintProperty.setNative](value: string) {
         this.updateSearchController();
+    }
+
+    /**
+     * Mac Catalyst: the tabs are in the title bar, which comes after the first layout. The selected tab is not given the inset of the bar until a tab is selected, so its content
+     * stays under the bar. Selecting another tab and back gives it, without a change for the person (no tab is loaded, `selectedIndexChanged` is not sent).
+     */
+    updateChildSafeArea() {
+        if (!NSProcessInfo.processInfo.macCatalystApp || this.mReselecting) {
+            return;
+        }
+        const controller = this.viewController;
+        const selectedView = controller.selectedViewController?.viewIfLoaded;
+        const count = controller.viewControllers?.count ?? 0;
+        if (!selectedView || count < 2 || selectedView.safeAreaInsets.top >= controller.view.safeAreaInsets.top) {
+            return;
+        }
+        const index = controller.selectedIndex;
+        this.mReselecting = true;
+        try {
+            controller.selectedIndex = (index + 1) % count;
+            controller.selectedIndex = index;
+        } finally {
+            this.mReselecting = false;
+        }
     }
 
     updateBarStyle() {
