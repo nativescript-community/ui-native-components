@@ -523,7 +523,13 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             const grown = Math.min(heights[heights.length - 1] + extra, room);
             sheet.setMinimumHeight(grown);
             behavior.setMaxHeight(grown < room ? grown : -1);
-            behavior.setPeekHeight(Math.min(heights[0] + extra, room));
+            // Material already adds the keyboard inset to the peek height: adding the lift too would put a collapsed sheet (3 detents) above the others
+            behavior.setPeekHeight(Math.min(heights[0], room));
+            if (heights.length === 3) {
+                // the other stops are offsets from the top: the same lift keeps them above the collapsed one
+                behavior.setHalfExpandedRatio(Math.min(0.99, Math.max(0.01, (heights[1] + lift) / room)));
+                behavior.setExpandedOffset(room - Math.min(heights[2] + lift, room));
+            }
         } catch (error) {
             console.error('ui-bottomsheet: sheet not lifted for the keyboard', error);
         }
