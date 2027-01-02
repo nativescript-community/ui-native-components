@@ -7,6 +7,7 @@
     import { appearanceOf, paletteOf } from './sheet-palette';
 
     let dark = false;
+    let avoidKeyboard = true;
     let system = Application.systemAppearance();
     let result = '';
     let detent = '';
@@ -28,22 +29,22 @@
             userInterfaceStyle: dark ? 'dark' : 'light',
             ...appearanceOf(dark)
         });
-    const openContentField = () => open({ view: BottomSheetField, props: { title: 'avoidKeyboard, content' }, detents: ['content'], avoidKeyboard: true });
+    const openContentField = () => open({ view: BottomSheetField, props: { title: `avoidKeyboard ${avoidKeyboard}, content` }, detents: ['content'], avoidKeyboard });
     const openThreeDetents = () =>
         open({
             view: BottomSheetField,
-            props: { title: 'avoidKeyboard, 3 detents', rows: 8, steps: 3 },
+            props: { title: `avoidKeyboard ${avoidKeyboard}, 3 detents`, rows: 8, steps: 3 },
             detents: [{ fraction: 0.3 }, { fraction: 0.6 }, 'large'],
             initialDetentIndex: 0,
-            avoidKeyboard: true,
+            avoidKeyboard,
             onDetentChange: (index) => (detent = `${index}`)
         });
     const openTwoDetents = () =>
         open({
             view: BottomSheetField,
-            props: { title: 'avoidKeyboard, 2 detents', rows: 6, steps: 2 },
+            props: { title: `avoidKeyboard ${avoidKeyboard}, 2 detents`, rows: 6, steps: 2 },
             detents: ['content', 'large'],
-            avoidKeyboard: true,
+            avoidKeyboard,
             onDetentChange: (index) => (detent = `${index}`)
         });
     const openLater = () => {
@@ -62,7 +63,8 @@
             <uibutton text="flip the app palette" on:tap={() => (dark = !dark)} />
             <uibutton text="sheet with backgroundColor and grabberColor, flips live" on:tap={openPalette} />
 
-            <label class="section" text="avoidKeyboard: tap the field in the sheet" color={palette.text} textWrap="true" />
+            <label class="section" text={`avoidKeyboard ${avoidKeyboard ? 'on' : 'off'}: tap the field in the sheet`} color={palette.text} textWrap="true" />
+            <uibutton text="switch avoidKeyboard" variant="outline" on:tap={() => (avoidKeyboard = !avoidKeyboard)} />
             <uibutton text="detents: content" on:tap={openContentField} />
             <uibutton text="detents: content, large" on:tap={openTwoDetents} />
             <uibutton text="detents: 0.3, 0.6, large" on:tap={openThreeDetents} />
