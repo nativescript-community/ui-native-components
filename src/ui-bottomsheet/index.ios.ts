@@ -343,8 +343,8 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     }
 
     /**
-     * `avoidKeyboard`: the height of the keyboard docked at the bottom of the screen goes to the layout of the sheet, which measures the content above it and makes the detent that much taller
-     * (a floating or split keyboard of an iPad covers no sheet: 0). UIKit moves nothing of a page sheet by itself.
+     * `avoidKeyboard`: the height of the keyboard docked at the bottom of the screen goes to the layout of the sheet, which measures the content in the room above it
+     * (a floating or split keyboard of an iPad covers no sheet: 0). UIKit lifts the sheet above the keyboard by itself, so the detent does not grow.
      */
     private trackKeyboard(controller: IMDLayoutViewController) {
         const onKeyboard = (notification: NSNotification) => {

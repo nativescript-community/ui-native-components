@@ -523,7 +523,13 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             const grown = Math.min(heights[heights.length - 1] + extra, room);
             sheet.setMinimumHeight(grown);
             behavior.setMaxHeight(grown < room ? grown : -1);
-            behavior.setPeekHeight(Math.min(heights[0] + extra, room));
+            // Material already adds the keyboard inset to the peek height: adding the lift too would put a collapsed sheet (3 detents) above the others
+            behavior.setPeekHeight(Math.min(heights[0], room));
+            if (heights.length === 3) {
+                // the other stops are offsets from the top: the same lift keeps them above the collapsed one
+                behavior.setHalfExpandedRatio(Math.min(0.99, Math.max(0.01, (heights[1] + lift) / room)));
+                behavior.setExpandedOffset(room - Math.min(heights[2] + lift, room));
+            }
         } catch (error) {
             console.error('ui-bottomsheet: sheet not lifted for the keyboard', error);
         }
@@ -550,6 +556,10 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     protected _showNativeBottomSheet(parent: View, options: BottomSheetOptions) {
         this._bottomSheetOptions = options;
         this._appearance = { backgroundColor: options.backgroundColor, grabberColor: options.grabberColor };
+        if (options.avoidKeyboard) {
+            // a NativeScript layout pads its bottom by the keyboard insets, and the sheet already makes room for them: the content would be left with no room for its children
+            this.androidOverflowEdge = 'bottom';
+        }
         this._commonShowNativeBottomSheet(parent, options);
         try {
             options.onHandle?.(this.createBottomSheetHandle());
