@@ -58,10 +58,11 @@ class MDTabBarControllerImpl extends UITabBarController {
     }
 
     public viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews();
         const owner = this._owner?.get();
-        owner?.updateBarStyle();
+        // first: once the controller is observed (KVO), the runtime sends `super.viewDidLayoutSubviews` to this override again, and the code after it never runs
         owner?.updateChildSafeArea();
+        super.viewDidLayoutSubviews();
+        owner?.updateBarStyle();
     }
 
     public viewDidDisappear(animated: boolean): void {
@@ -655,7 +656,7 @@ export class BottomNavigation extends TabNavigationBase {
         const controller = this.viewController;
         const selectedView = controller.selectedViewController?.viewIfLoaded;
         const count = controller.viewControllers?.count ?? 0;
-        if (!selectedView || count < 2 || selectedView.safeAreaInsets.top >= controller.view.safeAreaInsets.top) {
+        if (!selectedView || count < 2 || selectedView.safeAreaInsets.top >= (controller.view.window?.safeAreaInsets.top ?? 0)) {
             return;
         }
         const index = controller.selectedIndex;
