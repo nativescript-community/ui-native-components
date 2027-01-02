@@ -171,7 +171,10 @@ function layoutView(controller: IMDLayoutViewController, owner: View): void {
 
     const widthSpec = Utils.layout.makeMeasureSpec(safeAreaWidth, Utils.layout.EXACTLY);
     const windowSize = getWindowSizePixels(controller);
-    const heightSpec = Utils.layout.makeMeasureSpec(windowSize.height, Utils.layout.AT_MOST);
+    // `avoidKeyboard`: the content is measured in what the keyboard leaves of the window (below the top safe area, which the sheet never covers) and the sheet is that much taller, so the content sits above the keyboard
+    const keyboard = controller.keyboardHeight > 0 ? Utils.layout.toDevicePixels(controller.keyboardHeight) : 0;
+    const topInset = keyboard > 0 ? Utils.layout.toDevicePixels(controller.presentingViewController?.view?.window?.safeAreaInsets?.top ?? 0) : 0;
+    const heightSpec = Utils.layout.makeMeasureSpec(keyboard > 0 ? Math.max(0, windowSize.height - keyboard - topInset) : windowSize.height, Utils.layout.AT_MOST);
 
     // reset _cachedFrame or it will wrongly move the view on subsequent layouts
     // (owner as any)._cachedFrame = null;
@@ -262,7 +265,7 @@ function layoutView(controller: IMDLayoutViewController, owner: View): void {
             );
         }
     }
-    controller.preferredContentSize = CGSizeMake(Utils.layout.toDeviceIndependentPixels(effectiveWidth), Utils.layout.toDeviceIndependentPixels(effectiveHeight));
+    controller.preferredContentSize = CGSizeMake(Utils.layout.toDeviceIndependentPixels(effectiveWidth), Utils.layout.toDeviceIndependentPixels(effectiveHeight + keyboard));
 
     if (owner.parent) {
         owner.parent._layoutParent();
@@ -328,6 +331,8 @@ export declare class IMDLayoutViewController extends UIViewController {
     ignoreTopSafeArea: boolean;
     onLayoutCallback?: () => void;
     catalystCard?: CatalystCard;
+    /** `avoidKeyboard`: the height in dip of the keyboard docked at the bottom of the screen, 0 without */
+    keyboardHeight: number;
 }
 
 @NativeClass
@@ -338,6 +343,7 @@ export class MDLayoutViewController extends UIViewController {
     nsAnimated: boolean;
     _trackingScrollView: UIScrollView;
     catalystCard?: CatalystCard;
+    keyboardHeight = 0;
     /**
      * called after each layout pass, once preferredContentSize was updated
      */

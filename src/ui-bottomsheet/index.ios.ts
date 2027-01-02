@@ -1,6 +1,6 @@
-import { Application, Page, Trace, Utils, View, fromObject } from '@nativescript/core';
+import { Application, Color, Page, Trace, Utils, View, fromObject } from '@nativescript/core';
 import { applyMixins } from '@nativescript-community/ui-core';
-import { BottomSheetOptions } from './index-common';
+import { BottomSheetAppearance, BottomSheetOptions } from './index-common';
 import { StateBottomSheet, ViewWithBottomSheetBase } from './index-common';
 import { CatalystCard, IMDLayoutViewController, MDLayoutViewController, getCatalystDetentHeights, getPresentingController, setCatalystVisibleHeight } from './ios-layout';
 
@@ -27,6 +27,33 @@ function detectCatalyst() {
 declare const __CATALYST__: boolean | undefined;
 // a constant when the bundler defines __CATALYST__: the code behind `isCatalyst` is then removed from the other builds
 const isCatalyst = typeof __CATALYST__ !== 'undefined' ? !!__CATALYST__ : detectCatalyst();
+function toUIColor(color: Color | string): UIColor {
+    return (color instanceof Color ? color : new Color(color)).ios as UIColor;
+}
+
+function firstResponderOf(root: UIView): UIView | null {
+    if (root.isFirstResponder) {
+        return root;
+    }
+    for (let index = 0; index < root.subviews.count; index++) {
+        const found = firstResponderOf(root.subviews.objectAtIndex(index));
+        if (found) {
+            return found;
+        }
+    }
+    return null;
+}
+
+function scrollFocusedFieldIntoView(root: UIView) {
+    const field = firstResponderOf(root);
+    let scroller: UIView | null = field?.superview;
+    while (scroller && !(scroller instanceof UIScrollView)) {
+        scroller = scroller.superview;
+    }
+    if (field && scroller instanceof UIScrollView) {
+        scroller.scrollRectToVisibleAnimated(scroller.convertRectFromView(field.bounds, field), true);
+    }
+}
 const CATALYST_GRABBER_AREA = { width: 120, height: 24 };
 const CATALYST_SCRIM_ALPHA = 0.32;
 // the scroll that closed a card goes on a moment: it must not close the one under it
@@ -166,6 +193,10 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     _catalystTarget: CatalystCardTarget;
     _catalystOptions: BottomSheetOptions;
     _catalystPan: { startHeight: number; scrollView: UIScrollView; startOffsetY: number };
+    _bottomSheetOptions: BottomSheetOptions;
+    _appearance: BottomSheetAppearance = {};
+    _keyboardObservers: { name: string; observer: any }[];
+    _keyboardTimer: ReturnType<typeof setTimeout>;
 
     _onOutsideTap() {
         const sheet = this.bottomSheetController?.sheetPresentationController;
@@ -183,6 +214,8 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
     bottomSheetController: UIViewController;
     protected _showNativeBottomSheet(parent: View, options: BottomSheetOptions) {
         options.context = options.context || {};
+        this._bottomSheetOptions = options;
+        this._appearance = { backgroundColor: options.backgroundColor, grabberColor: options.grabberColor };
         let rootView = Application.getRootView();
         if (rootView.parent) {
             rootView = rootView.parent as any;
@@ -245,6 +278,9 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             if (sheet) {
                 this.configureSheet(sheet, controller, options, parentController);
             }
+            if (options.avoidKeyboard) {
+                this.trackKeyboard(controller);
+            }
         }
         controller.nsAnimated = true;
         parentController.presentViewControllerAnimatedCompletion(controller, true, null);
@@ -254,7 +290,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             controller.view.backgroundColor = UIColor.clearColor;
         } else {
             if (!(this instanceof Page)) {
-                controller.view.backgroundColor = UIColor.systemBackgroundColor;
+                controller.view.backgroundColor = this.surfaceColor();
             }
             if (options.backgroundOpacity && controller.view.backgroundColor) {
                 controller.view.backgroundColor = controller.view.backgroundColor.colorWithAlphaComponent(options.backgroundOpacity);
@@ -270,6 +306,72 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
             this.bindingContext = fromObject(options.context);
             this._raiseShownBottomSheetEvent();
         }
+    }
+
+    /** `backgroundColor`, else the colour of the system. */
+    private surfaceColor() {
+        return this._appearance.backgroundColor !== undefined ? toUIColor(this._appearance.backgroundColor) : UIColor.systemBackgroundColor;
+    }
+
+    updateBottomSheetAppearance(appearance: BottomSheetAppearance) {
+        const controller = this.bottomSheetController as IMDLayoutViewController;
+        if (!controller) {
+            // called from a view in the sheet
+            (this.parent as ViewWithBottomSheet)?.updateBottomSheetAppearance?.(appearance);
+            return;
+        }
+        if (appearance.backgroundColor !== undefined) {
+            this._appearance.backgroundColor = appearance.backgroundColor;
+        }
+        if (appearance.grabberColor !== undefined) {
+            this._appearance.grabberColor = appearance.grabberColor;
+        }
+        const options = this._bottomSheetOptions;
+        if (!options || options.transparent === true) {
+            return;
+        }
+        const card = controller.catalystCard;
+        // the handle of a sheet is drawn by the system: only the one of the Catalyst card has a colour
+        const grabber = card?.grabberArea?.subviews?.objectAtIndex(0);
+        if (grabber && this._appearance.grabberColor !== undefined) {
+            grabber.backgroundColor = toUIColor(this._appearance.grabberColor);
+        }
+        const surface = card ? (this.nativeViewProtected as UIView) : !(this instanceof Page) ? controller.view : null;
+        if (surface instanceof UIView && this._appearance.backgroundColor !== undefined) {
+            surface.backgroundColor = options.backgroundOpacity ? this.surfaceColor().colorWithAlphaComponent(options.backgroundOpacity) : this.surfaceColor();
+        }
+    }
+
+    /**
+     * `avoidKeyboard`: the height of the keyboard docked at the bottom of the screen goes to the layout of the sheet, which measures the content above it and makes the detent that much taller
+     * (a floating or split keyboard of an iPad covers no sheet: 0). UIKit moves nothing of a page sheet by itself.
+     */
+    private trackKeyboard(controller: IMDLayoutViewController) {
+        const onKeyboard = (notification: NSNotification) => {
+            const frame = (notification.userInfo?.objectForKey(UIKeyboardFrameEndUserInfoKey) as NSValue | undefined)?.CGRectValue;
+            const screen = UIScreen.mainScreen.bounds.size.height;
+            const docked = !!frame && frame.size.height > 0 && frame.origin.y < screen && frame.origin.y + frame.size.height >= screen - 1;
+            const height = docked ? screen - frame.origin.y : 0;
+            if (height === controller.keyboardHeight) {
+                return;
+            }
+            controller.keyboardHeight = height;
+            // the detent follows the content height, written when the controller lays out
+            controller.view.setNeedsLayout();
+            clearTimeout(this._keyboardTimer);
+            if (height > 0) {
+                // a UIScrollView does not bring the focused field into view by itself: once the sheet has grown (the duration of the keyboard)
+                const duration = (notification.userInfo?.objectForKey(UIKeyboardAnimationDurationUserInfoKey) as NSNumber | undefined)?.doubleValue ?? 0.25;
+                this._keyboardTimer = setTimeout(() => scrollFocusedFieldIntoView(controller.view), duration * 1000 + 50);
+            }
+        };
+        this._keyboardObservers = [UIKeyboardWillChangeFrameNotification, UIKeyboardWillHideNotification].map((name) => ({ name, observer: Application.ios.addNotificationObserver(name, onKeyboard) }));
+    }
+
+    private stopKeyboard() {
+        clearTimeout(this._keyboardTimer);
+        this._keyboardObservers?.forEach(({ name, observer }) => Application.ios.removeNotificationObserver(observer, name));
+        this._keyboardObservers = null;
     }
 
     private configureCatalystCard(controller: IMDLayoutViewController, options: BottomSheetOptions, parentController: UIViewController) {
@@ -299,7 +401,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         if (options.transparent !== true && options.grabber !== false) {
             const area = UIView.alloc().initWithFrame(CGRectMake(0, 0, CATALYST_GRABBER_AREA.width, CATALYST_GRABBER_AREA.height));
             const grabber = UIView.alloc().initWithFrame(CGRectMake((CATALYST_GRABBER_AREA.width - 36) / 2, 6, 36, 5));
-            grabber.backgroundColor = UIColor.tertiaryLabelColor;
+            grabber.backgroundColor = this._appearance.grabberColor !== undefined ? toUIColor(this._appearance.grabberColor) : UIColor.tertiaryLabelColor;
             grabber.layer.cornerRadius = 2.5;
             area.addSubview(grabber);
             area.addGestureRecognizer(UITapGestureRecognizer.alloc().initWithTargetAction(this._catalystTarget, 'grabberTapped'));
@@ -335,7 +437,7 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
         if (options.transparent === true || !(nativeView instanceof UIView)) {
             return;
         }
-        nativeView.backgroundColor = UIColor.systemBackgroundColor;
+        nativeView.backgroundColor = this.surfaceColor();
         if (options.backgroundOpacity) {
             nativeView.backgroundColor = nativeView.backgroundColor.colorWithAlphaComponent(options.backgroundOpacity);
         }
@@ -697,6 +799,8 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
 
     _bottomSheetClosed() {
         // super already called we are just a mixin
+        this.stopKeyboard();
+        this._bottomSheetOptions = null;
         if (this.bottomSheetController) {
             const sheet = this.bottomSheetController.sheetPresentationController;
             if (sheet) {

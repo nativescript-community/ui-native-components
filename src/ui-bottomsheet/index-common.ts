@@ -62,7 +62,25 @@ export interface BottomSheetHandle {
     readonly detentHeights?: readonly number[];
 }
 
-export interface BottomSheetOptions {
+/**
+ * The surface of a sheet, as `BottomSheetOptions` takes it when the sheet opens and `updateBottomSheetAppearance` takes it while the sheet is shown.
+ */
+export interface BottomSheetAppearance {
+    /**
+     * The colour of the sheet surface.
+     * Android: fills the Material shape of the sheet (the rounded top, the drag handle strip and the padding under the content), which the library otherwise leaves in the Material 3 surface tone of the system theme;
+     * it is applied again after the later layouts, and `backgroundOpacity` still applies on top of it.
+     * iOS: the background of the sheet controller (what shows around and under the content). Catalyst: the card.
+     * Ignored with `transparent`. Default: the one of the theme.
+     */
+    backgroundColor?: Color | string;
+    /**
+     * The colour of the drag handle. Android and Catalyst only: the handle of an iOS sheet is drawn by the system (use `userInterfaceStyle` to make it light or dark). Default: the one of the theme.
+     */
+    grabberColor?: Color | string;
+}
+
+export interface BottomSheetOptions extends BottomSheetAppearance {
     view: string | View; // View instance to be shown in bottom sheet. Or the name of the module to load starting from the application root.
     context?: any; // Any context you want to pass to the view shown in bottom sheet. This same context will be available in the arguments of the shownInBottomSheet event handler.
     animated?: boolean; // An optional parameter specifying whether to show the sheet view with animation.
@@ -83,6 +101,7 @@ export interface BottomSheetOptions {
     onDetentsMeasured?: (heightsDp: number[]) => void; // (Android only) called once the sheet is laid out and its `detents` are applied, with the height in dip of each detent from the smallest. Not called without `detents`
     onHandle?: (handle: BottomSheetHandle) => void; // called as soon as the sheet is asked for, with a read-only handle to it (on iOS the handle only has `view`)
     peekHeight?: number; // optional parameter to set the collapsed sheet height. To work on iOS you need to set trackingScrollView.
+    avoidKeyboard?: boolean; // the sheet grows by the height of the soft keyboard and stays anchored at the bottom, so the content is not hidden by the keyboard. Android: needs `detents`, the window resizes by itself below API 35; the keyboard is then read from the window insets. iOS: the content is measured above the keyboard and the detents follow it. Default: false
     ignoreKeyboardHeight?: boolean; //(iOS only) A Boolean value that controls whether the height of the keyboard should affect the bottom sheet's frame when the keyboard shows on the screen. (Default: true)
     onChangeState?: onChangeStateBottomSheet; // One works to be called on the scroll of the sheet. Parameters: state (CLOSED, DRAGGING, DRAGGING, COLLAPSED) and slideOffset is the new offset of this bottom sheet within [-1,1] range. Offset increases as this bottom sheet is moving upward. From 0 to 1 the sheet is between collapsed and expanded states and from -1 to 0 it is between hidden and collapsed states.
     canTouchBehind?: boolean; //(Android only) allows to interact with the screen behind the sheet. For it to work properly need dismissOnBackgroundTap set to true
@@ -171,6 +190,11 @@ export abstract class ViewWithBottomSheetBase extends View {
      * Locks the sheet in place: its content gets every drag, as when it reorders a list
      */
     public abstract setBottomSheetDragLocked(locked: boolean): void;
+
+    /**
+     * Changes the surface of the shown sheet (see `BottomSheetAppearance`): what is not given is left as it is. Can be called from any view in the sheet.
+     */
+    public abstract updateBottomSheetAppearance(appearance: BottomSheetAppearance): void;
 
     protected _commonShowNativeBottomSheet(parent: View, options: BottomSheetOptions) {
         this._getRootModalViews().push(this);
