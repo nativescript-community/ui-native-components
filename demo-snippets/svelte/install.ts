@@ -28,6 +28,7 @@ import { TextView } from '@nativescript-community/ui-textview';
 import BottomNavigation from './BottomNavigation.svelte';
 import BottomNavigationBar from './BottomNavigationBar.svelte';
 import BottomSheet from './BottomSheet.svelte';
+import BottomSheetKeyboard from './BottomSheetKeyboard.svelte';
 import Buttons from './Buttons.svelte';
 import CheckBoxes from './CheckBoxes.svelte';
 import CardsSurfaces from './CardsSurfaces.svelte';
@@ -99,6 +100,7 @@ export const demos = [
     { name: 'Dialogs', path: 'Dialogs', component: Dialogs },
     { name: 'Dialogs stacked with modals', path: 'DialogsStacked', component: DialogsStacked },
     { name: 'Bottom sheet', path: 'BottomSheet', component: BottomSheet },
+    { name: 'Bottom sheet colours and keyboard', path: 'BottomSheetKeyboard', component: BottomSheetKeyboard },
     { name: 'Tabs', path: 'Tabs', component: Tabs },
     { name: 'Bottom navigation', path: 'BottomNavigation', component: BottomNavigation },
     { name: 'Bottom navigation bar', path: 'BottomNavigationBar', component: BottomNavigationBar },
