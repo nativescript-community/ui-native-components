@@ -834,6 +834,8 @@ export class ViewWithBottomSheet extends ViewWithBottomSheetBase {
                 const owner = that?.get();
                 if (owner) {
                     owner.teardownKeyboardAvoidance();
+                    // the native sheet is gone: do not keep it alive through the view
+                    owner._bottomSheetView = null;
                     owner._bottomSheetCloseIgnore = true;
                     if (owner._previousNavigationBarColor !== undefined) {
                         fragment.getActivity()?.getWindow().setNavigationBarColor(owner._previousNavigationBarColor);

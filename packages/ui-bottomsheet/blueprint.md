@@ -72,6 +72,8 @@ Options of `showBottomSheet`:
 
 A scrollable content (`ScrollView`, `ListView`, `@nativescript-community/ui-collectionview`) scrolls before the sheet moves on both platforms.
 
+On Android the sheet turns nested scrolling on for the scroll views of its content when it opens. A scroll view that has nothing to scroll must not take part in it, or the sheet cannot be dragged from its content: set `view.bottomSheetNestedScrolling = false` (in svelte: `<scrollview bottomSheetNestedScrolling={false}>`). It can be changed while the sheet is shown, and `true` turns it on for a view the library does not know.
+
 ### Surface colours
 
 On Android the sheet is the Material `design_bottom_sheet`: a rounded shape, the drag handle strip and the padding under the content, filled with the surface tone of the *system* theme. An app whose own theme differs from the system one (or that has its own palette) can give the colours:
@@ -100,8 +102,6 @@ content.updateBottomSheetAppearance({ backgroundColor: dark ? '#1c1b1f' : '#ffff
 - Android: the sheet is made as tall as the keyboard covers more (peek height, minimum height and maximum height of the detents), anchored at the bottom, so it grows upward and is back when the keyboard hides. A sheet already at its maximum keeps it and its scrollable content has the room that is left. The keyboard height is read from the window insets; where the window still resizes by itself the insets are consumed and nothing more is done. The window resizes for the keyboard (`adjustResize`) unless `windowSoftInputMode` says otherwise. Needs `detents`.
 - iOS: the content is measured in the room the keyboard leaves and the detents follow the content, so use `'content'` (or `'large'`) detents; the focused field is scrolled into view when the content scrolls. A floating or split keyboard does not cover a sheet and counts 0.
 - Mac Catalyst: nothing (no soft keyboard).
-
-On Android the sheet turns nested scrolling on for the scroll views of its content when it opens. A scroll view that has nothing to scroll must not take part in it, or the sheet cannot be dragged from its content: set `view.bottomSheetNestedScrolling = false` (in svelte: `<scrollview bottomSheetNestedScrolling={false}>`). It can be changed while the sheet is shown, and `true` turns it on for a view the library does not know.
 
 {{ load:../../tools/readme/demos-and-development.md }}
 {{ load:../../tools/readme/questions.md }}
