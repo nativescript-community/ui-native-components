@@ -53,6 +53,20 @@ export class Switch extends SwitchBase {
         this.notify<SwitchToggleEventData>({ eventName: SwitchBase.toggleEvent, object: this, value: requested });
     }
 
+    // The core iOS switch recolours the track when `checked` changes, from `backgroundColor` for the on track: here the on track is `onBackgroundColor`, and with an
+    // `offBackgroundColor` set the core implementation read an undefined color and threw, before `checkedChange` was sent: the tap switched the thumb only.
+    _onCheckedPropertyChanged(newValue: boolean) {
+        if (newValue) {
+            this._addVisualState('checked');
+        } else {
+            this._removeVisualState('checked');
+        }
+        const color = newValue ? this.onBackgroundColor : this.offBackgroundColor;
+        if (color || this.offBackgroundColor || this.onBackgroundColor) {
+            this['setNativeBackgroundColor'](color ?? null);
+        }
+    }
+
     [onBackgroundColorProperty.setNative](value) {
         if (value) {
             this.nativeViewProtected.onTintColor = value instanceof Color ? value.ios : value;
