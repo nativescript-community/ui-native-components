@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.18.0](https://github.com/nativescript-community/ui-native-components/compare/v1.17.1...v1.18.0) (2027-01-02)
+
+### Features
+
+* **ui-bottomsheet:** backgroundColor, grabberColor, updateBottomSheetAppearance and avoidKeyboard ([bee3999](https://github.com/nativescript-community/ui-native-components/commit/bee39995839569b738c6fd0ab79711861d01623a))
+
+### Bug Fixes
+
+* **ui-bottomsheet:** avoidKeyboard keeps the three detents of an Android sheet in order ([34de638](https://github.com/nativescript-community/ui-native-components/commit/34de6386a9fbd709c803b18741734431ad749797))
+* **ui-bottomsheet:** avoidKeyboard on Android keeps the room of the content layout ([8384b72](https://github.com/nativescript-community/ui-native-components/commit/8384b724d4194ea558935d3b9f0b7a78a156eefa))
+* **ui-bottomsheet:** avoidKeyboard on iOS does not add the keyboard to the detent ([171a187](https://github.com/nativescript-community/ui-native-components/commit/171a187e49816252ec690de615eabb79f129ca07))
+* **ui-bottomsheet:** keep the nested scrolling paragraph with its section, release the native sheet view on dismiss ([d9faf5b](https://github.com/nativescript-community/ui-native-components/commit/d9faf5b485a51539d97fd81a4ebebd0b62d5912a))
+
 ## [1.17.1](https://github.com/nativescript-community/ui-native-components/compare/v1.17.0...v1.17.1) (2027-01-01)
 
 ### Bug Fixes
